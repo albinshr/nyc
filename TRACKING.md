@@ -4,7 +4,7 @@
 
 Build a small static trip website for December 31, 2026 through January 6, 2027. Use the Hong Kong trip site as the architectural model, but keep this version simpler: three pages, vanilla HTML/CSS/JavaScript, no dependencies, no framework, no build step.
 
-The published site may include flight details and prices. The user approved public trip content. Confirmation numbers remain sensitive in practice; do not add more of them than the user supplied.
+The repository and published site are public. The user approved public trip content and public repository visibility so GitHub Pages can deploy on the current plan. Confirmation numbers remain sensitive in practice; do not add more of them than the user supplied.
 
 ## Locked facts
 
@@ -78,6 +78,10 @@ Days classes: `day-chips`, `day-chip`, `active`, `day-detail`, `day-head`, `day-
 Ideas classes: `idea-group`, `idea-row`, `idea-main`, `idea-title`, `idea-meta`, `idea-note`, `done`.
 
 Checkbox keys use `nyc:check:{iso}:{index}` for day items and `nyc:idea:{id}` for ideas.
+
+## Deployment
+
+GitHub Pages is enabled at `https://albinshr.github.io/nyc/` with workflow deployment. Deploys must wait for the validation job to pass.
 
 ## Verification
 
