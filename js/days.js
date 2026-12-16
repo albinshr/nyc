@@ -223,8 +223,9 @@
   days.forEach((day, i) => {
     const b = el("button", "day-chip");
     b.type = "button";
+    const shortDay = day.day && day.day.length > 3 ? day.day.slice(0, 3) : day.day;
     const label = (day.date || day.iso || "Day") +
-      (day.day ? " · " + day.day : "");
+      (shortDay ? " · " + shortDay : "");
     b.appendChild(document.createTextNode(label));
     if (items(day).length) {
       chipProgs[i] = el("span", "day-chip-prog");

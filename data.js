@@ -164,7 +164,7 @@ const TRIP = {
       date: "Jan 6",
       day: "Wednesday",
       base: "New York",
-      stay: null,
+      stay: "None — flying home",
       theme: "Fly home",
       notes: "Exact departure time for EWR depends on the lodging neighborhood, which is still unknown. Keep the morning clear.",
       checklist: [
@@ -216,7 +216,7 @@ const TRIP = {
       title: "Area 53",
       area: "DUMBO or East Williamsburg, Brooklyn",
       bucket: "want",
-      note: "The DUMBO location pairs with the Plymouth St lamp workshop. The East Williamsburg Adventure Park pairs with the other lamp workshop; exact venue depends on the booking.",
+      note: "DUMBO is laser tag and mini bowling; it pairs with the Plymouth St lamp workshop. East Williamsburg is the Adventure Park and pairs with the other lamp workshop. Exact venue depends on the booking.",
       url: "https://area53nyc.com/",
       reservation: true
     },

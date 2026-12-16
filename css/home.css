@@ -145,10 +145,6 @@ a.ticket-row:hover {
   text-decoration: none;
 }
 
-.ticket-row:first-of-type {
-  border-top: 1px solid var(--line);
-}
-
 .ticket-index {
   grid-column: 1;
   grid-row: 1;
@@ -232,6 +228,10 @@ a:hover .link-arrow,
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.home-section > .flight-card + .flight-card {
+  margin-top: 0.75rem;
 }
 
 .flight-card-head {
