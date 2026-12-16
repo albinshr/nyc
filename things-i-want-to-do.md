@@ -1,26 +1,33 @@
 # Things I Want to Do
 
-Add checkboxes as ideas come up. Example: `- [ ] Walk across the Brooklyn Bridge`.
+Use `- [ ]` for open items and `- [x]` for done items.
 
 ## Must do
 
+- [ ] Be in New York at midnight on New Year's Eve
+
 ## Want to do
 
-- [ ] Museum of the Moving Image — Queens
-- [ ] Mercer Labs interactive museum — Brooklyn
-- [ ] Mosaic Turkish lamp workshop
-- [ ] Area 53
-- [ ] 9/11 Museum — Twin Towers
-- [ ] Shop Wrecked
-- [ ] Brooklyn Flea Market
-- [ ] Battery Park — Miffy and Hello Kitty statues
-- [ ] A spa
-- [ ] Chinatown
-- [ ] Thirteen Crosby — SoHo
-- [ ] Cat café
+- [ ] Museum of the Moving Image — Astoria, Queens
+- [ ] Mercer Labs interactive museum — FiDi, Manhattan
+- [ ] Mosaic Turkish lamp workshop — DUMBO or East Williamsburg
+- [ ] Area 53 — DUMBO or East Williamsburg
+- [ ] 9/11 Museum — World Trade Center, FiDi
+- [ ] Chelsea Flea or Artists & Fleas — Brooklyn Flea substitutes
+- [ ] Miffy and Hello Kitty statues — 17 State St near Battery Park
+- [ ] Bathhouse or AIRE Ancient Baths — pick one spa
+- [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo
+- [ ] Meow Parlour or Brooklyn Cat Cafe — pick one cat café unless both are wanted
 
 ## Food and drink
 
+- [ ] Chinatown food crawl
+
 ## Maybe
+
+- [ ] Shop Wrecked — unresolved; possibly The Wrecking Club, but confirm what was meant
+- [ ] Brooklyn Flea Market — DUMBO season ends before the trip, so do not plan around it
+- [ ] BAPS Akshardham — easiest on Monday, January 4 if Niagara is skipped
+- [ ] Niagara Falls — only realistic as a flight-based long day or overnight, most naturally January 4-5
 
 ## Done
