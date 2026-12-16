@@ -1,0 +1,143 @@
+.idea-group {
+  margin-bottom: clamp(2.25rem, 8vw, 4rem);
+  padding-top: clamp(1.5rem, 5vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+main > .idea-group:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.idea-group > h2 {
+  margin-bottom: 1rem;
+}
+
+.idea-group > ul,
+.idea-group > ol,
+ul.idea-group,
+ol.idea-group {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.idea-row {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 180ms var(--ease);
+}
+
+.idea-row label {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.7rem;
+  align-items: flex-start;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.idea-row input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--amber);
+}
+
+.idea-row > .badge {
+  flex: 0 0 auto;
+  margin-top: 0.05rem;
+  text-decoration: none;
+}
+
+.idea-row > a.badge:hover {
+  color: var(--amber);
+  text-decoration: none;
+}
+
+.idea-main {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.idea-title {
+  min-width: 0;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+a.idea-title,
+.idea-title a {
+  color: inherit;
+  text-decoration-color: var(--line);
+}
+
+a.idea-title:hover,
+.idea-title a:hover {
+  color: var(--amber);
+  text-decoration-color: var(--amber-line);
+}
+
+.idea-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.55rem;
+  align-items: center;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.idea-meta .badge {
+  margin-right: 0.1rem;
+}
+
+.idea-note {
+  min-width: 0;
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.idea-row.done,
+.idea-row.done .idea-title,
+.idea-row.done .idea-meta,
+.idea-row.done .idea-note {
+  text-decoration-line: none;
+}
+
+.idea-row.done {
+  color: var(--text);
+  opacity: 0.62;
+}
+
+.idea-row.done:focus-within {
+  opacity: 1;
+}
+
+.idea-row.done .idea-title,
+.idea-row.done .idea-meta,
+.idea-row.done .idea-note {
+  color: inherit;
+}
+
+@media (max-width: 26rem) {
+  .idea-row,
+  .idea-row label {
+    gap: 0.55rem;
+  }
+}

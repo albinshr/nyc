@@ -1,0 +1,244 @@
+.day-chips {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.25rem 0.25rem 0.65rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.day-chip {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 2.45rem;
+  padding: 0.5rem 0.8rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.day-chip:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.day-chip::after {
+  content: "";
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.25rem;
+  left: 0.65rem;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease);
+}
+
+.day-chip.active {
+  border-color: var(--amber-line);
+  color: var(--text);
+  background: var(--amber-soft);
+}
+
+.day-chip.active::after {
+  transform: scaleX(1);
+}
+
+.day-chip-prog {
+  margin-left: 0.35rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-chip.active .day-chip-prog {
+  color: inherit;
+}
+
+.day-detail {
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  touch-action: pan-y;
+}
+
+.day-detail.leaving {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.day-detail.entering {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.day-detail.reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.day-detail.reveal.in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.day-detail.reveal.leaving {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.day-detail.reveal.entering {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.day-detail > :last-child {
+  margin-bottom: 0;
+}
+
+.day-head {
+  display: flex;
+  gap: 0.7rem 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.day-head > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.day-head h2,
+.day-head h3,
+.day-head h4 {
+  min-width: 0;
+  margin-bottom: 0;
+  overflow-wrap: break-word;
+}
+
+.day-head p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.day-head h2,
+.day-head h3 {
+  color: var(--text);
+  font-size: clamp(1.05rem, 4vw, 1.25rem);
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.day-progress {
+  flex: 0 0 auto;
+  padding-top: 0.15rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.day-detail > .muted {
+  font-size: 0.92rem;
+}
+
+.day-detail .checklist {
+  margin-top: 0.85rem;
+}
+
+.day-detail .checklist li {
+  padding-left: 0.75rem;
+  border-left: 2px solid transparent;
+}
+
+.day-detail .checklist li.day-must {
+  border-left-color: var(--danger);
+}
+
+.day-detail .checklist li.day-choice {
+  border-left-color: var(--line);
+}
+
+.day-must .time,
+.day-must.time {
+  color: var(--danger);
+}
+
+.day-must .task,
+.day-must.task {
+  font-weight: 600;
+}
+
+.day-choice .task,
+.day-choice.task {
+  color: var(--muted);
+}
+
+.day-choice .time,
+.day-choice.time {
+  color: var(--muted);
+}
+
+.checklist .task .badge {
+  margin-left: 0.25rem;
+  vertical-align: 0.05em;
+}
+
+.day-notes {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.day-notes ul,
+.day-notes ol {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 22rem) {
+  .day-detail {
+    padding: 0.95rem;
+  }
+
+  .day-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .day-progress {
+    padding-top: 0;
+  }
+
+  .day-detail .checklist label {
+    gap: 0.55rem;
+  }
+}
