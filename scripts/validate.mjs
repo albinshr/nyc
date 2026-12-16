@@ -1,0 +1,348 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+
+const requiredFiles = [
+  "index.html",
+  "days.html",
+  "ideas.html",
+  "data.js",
+  "styles.css",
+  "css/home.css",
+  "css/days.css",
+  "css/ideas.css",
+  "js/home.js",
+  "js/days.js",
+  "js/ideas.js"
+];
+
+const htmlFiles = ["index.html", "days.html", "ideas.html"];
+const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js"];
+const requiredTripKeys = [
+  "title",
+  "dates",
+  "route",
+  "confirmation",
+  "lodging",
+  "flights",
+  "cost",
+  "days",
+  "ideas",
+  "sideTrips"
+];
+const requiredDayFields = [
+  "iso",
+  "date",
+  "day",
+  "base",
+  "stay",
+  "theme",
+  "notes",
+  "checklist"
+];
+
+let localReferenceCount = 0;
+
+function errorMessage(error) {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isFile(relativePath) {
+  try {
+    return fs.statSync(path.join(root, relativePath)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+function readRepoFile(relativePath) {
+  try {
+    return fs.readFileSync(path.join(root, relativePath), "utf8");
+  } catch (error) {
+    errors.push(`Unable to read ${relativePath}: ${errorMessage(error)}`);
+    return null;
+  }
+}
+
+function validateRequiredFiles() {
+  for (const relativePath of requiredFiles) {
+    const absolutePath = path.join(root, relativePath);
+    if (!fs.existsSync(absolutePath)) {
+      errors.push(`Missing required file: ${relativePath}`);
+    } else if (!fs.statSync(absolutePath).isFile()) {
+      errors.push(`Required path is not a file: ${relativePath}`);
+    }
+  }
+}
+
+function validateData() {
+  if (!isFile("data.js")) return;
+
+  const source = readRepoFile("data.js");
+  if (source === null) return;
+
+  let trip;
+  try {
+    trip = vm.runInNewContext(`${source}\nTRIP`, Object.create(null), {
+      filename: "data.js",
+      timeout: 1000
+    });
+  } catch (error) {
+    errors.push(`data.js must evaluate and expose a global lexical TRIP: ${errorMessage(error)}`);
+    return;
+  }
+
+  if (!isRecord(trip)) {
+    errors.push("data.js: TRIP must evaluate to an object");
+    return;
+  }
+
+  for (const key of requiredTripKeys) {
+    if (!(key in trip) || trip[key] === undefined) {
+      errors.push(`data.js: missing required top-level key "${key}"`);
+    }
+  }
+
+  for (const key of ["flights", "days", "ideas", "sideTrips"]) {
+    if (key in trip && trip[key] !== undefined && !Array.isArray(trip[key])) {
+      errors.push(`data.js: "${key}" must be an array`);
+    }
+  }
+
+  if ("dates" in trip && trip.dates !== undefined) {
+    if (!isRecord(trip.dates)) {
+      errors.push("data.js: \"dates\" must be an object");
+    } else {
+      const countdownTarget = trip.dates.countdownTarget;
+      if (typeof countdownTarget !== "string" || Number.isNaN(Date.parse(countdownTarget))) {
+        errors.push("data.js: dates.countdownTarget must be a date string that Date.parse understands");
+      }
+    }
+  }
+
+  if (!Array.isArray(trip.days)) return;
+
+  trip.days.forEach((day, index) => {
+    const label = `data.js: days[${index}]`;
+    if (!isRecord(day)) {
+      errors.push(`${label} must be an object`);
+      return;
+    }
+
+    for (const field of requiredDayFields) {
+      if (!(field in day) || day[field] === undefined) {
+        errors.push(`${label} is missing required field "${field}"`);
+      }
+    }
+
+    if ("checklist" in day && day.checklist !== undefined) {
+      if (!Array.isArray(day.checklist)) {
+        errors.push(`${label}.checklist must be an array`);
+      } else {
+        day.checklist.forEach((item, itemIndex) => {
+          const itemLabel = `${label}.checklist[${itemIndex}]`;
+          if (!isRecord(item)) {
+            errors.push(`${itemLabel} must be an object`);
+            return;
+          }
+          if (typeof item.task !== "string" || item.task.trim() === "") {
+            errors.push(`${itemLabel}.task must be a non-empty string`);
+          }
+          if ("t" in item && item.t !== null && typeof item.t !== "string") {
+            errors.push(`${itemLabel}.t must be a string or null`);
+          }
+          if ("must" in item && item.must !== undefined && typeof item.must !== "boolean") {
+            errors.push(`${itemLabel}.must must be a boolean when present`);
+          }
+        });
+      }
+    }
+  });
+}
+
+function attributeReferences(html) {
+  const withoutComments = html.replace(/<!--[\s\S]*?-->/g, "");
+  const references = [];
+  const tagPattern = /<\s*([A-Za-z][\w:-]*)\b([^<>]*)>/g;
+  const attributePattern = /([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
+
+  for (const tagMatch of withoutComments.matchAll(tagPattern)) {
+    const tagName = tagMatch[1].toLowerCase();
+    const attributeText = tagMatch[2];
+
+    for (const attributeMatch of attributeText.matchAll(attributePattern)) {
+      const attributeName = attributeMatch[1].toLowerCase();
+      if (attributeName !== "href" && attributeName !== "src") continue;
+
+      references.push({
+        tag: tagName,
+        attribute: attributeName,
+        value: attributeMatch[2] ?? attributeMatch[3] ?? attributeMatch[4] ?? ""
+      });
+    }
+  }
+
+  return references;
+}
+
+function stripQueryAndFragment(value) {
+  const queryIndex = value.indexOf("?");
+  const fragmentIndex = value.indexOf("#");
+  let end = value.length;
+
+  if (queryIndex !== -1) end = Math.min(end, queryIndex);
+  if (fragmentIndex !== -1) end = Math.min(end, fragmentIndex);
+
+  return value.slice(0, end);
+}
+
+function referenceKind(decodedPath) {
+  const lowercasePath = decodedPath.toLowerCase();
+  if (lowercasePath.endsWith(".css")) return "stylesheet";
+  if (lowercasePath.endsWith(".js")) return "script";
+  return "local reference";
+}
+
+function validateReference(htmlFile, reference) {
+  const rawValue = reference.value.trim();
+  if (!rawValue || rawValue.startsWith("#") || rawValue.startsWith("?")) return;
+
+  const lowercaseValue = rawValue.toLowerCase();
+  const location = `${htmlFile}: <${reference.tag}> ${reference.attribute}`;
+
+  if (
+    lowercaseValue.startsWith("http://") ||
+    lowercaseValue.startsWith("https://") ||
+    lowercaseValue.startsWith("//")
+  ) {
+    errors.push(`${location} uses an external http(s) asset: ${rawValue}`);
+    return;
+  }
+
+  const schemeMatch = rawValue.match(/^([A-Za-z][A-Za-z\d+.-]*):/);
+  if (schemeMatch) {
+    const scheme = schemeMatch[1].toLowerCase();
+    if (scheme === "mailto" || scheme === "tel" || scheme === "data") return;
+    errors.push(`${location} uses unsupported URL scheme "${scheme}:" in ${rawValue}`);
+    return;
+  }
+
+  const localPath = stripQueryAndFragment(rawValue);
+  if (!localPath) return;
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(localPath);
+  } catch {
+    errors.push(`${location} has invalid percent encoding: ${rawValue}`);
+    return;
+  }
+
+  if (decodedPath.includes("\0")) {
+    errors.push(`${location} contains a null byte: ${rawValue}`);
+    return;
+  }
+
+  const htmlDirectory = path.dirname(path.join(root, htmlFile));
+  const target = decodedPath.startsWith("/")
+    ? path.resolve(root, decodedPath.slice(1))
+    : path.resolve(htmlDirectory, decodedPath);
+  const repositoryRelativeTarget = path.relative(root, target);
+
+  if (
+    repositoryRelativeTarget === ".." ||
+    repositoryRelativeTarget.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(repositoryRelativeTarget)
+  ) {
+    errors.push(`${location} resolves outside the repository: ${rawValue}`);
+    return;
+  }
+
+  localReferenceCount += 1;
+
+  if (!fs.existsSync(target)) {
+    errors.push(
+      `${location} references a missing ${referenceKind(decodedPath)}: ${rawValue} (expected ${repositoryRelativeTarget})`
+    );
+    return;
+  }
+
+  const targetStat = fs.statSync(target);
+  if (targetStat.isDirectory()) {
+    if (!fs.existsSync(path.join(target, "index.html"))) {
+      errors.push(`${location} resolves to a directory without index.html: ${rawValue}`);
+    }
+  } else if (!targetStat.isFile()) {
+    errors.push(`${location} does not resolve to a regular file: ${rawValue}`);
+  }
+}
+
+function validateHtmlFiles() {
+  for (const htmlFile of htmlFiles) {
+    if (!isFile(htmlFile)) continue;
+
+    const source = readRepoFile(htmlFile);
+    if (source === null) continue;
+
+    for (const reference of attributeReferences(source)) {
+      validateReference(htmlFile, reference);
+    }
+  }
+}
+
+function validatePageScripts() {
+  for (const scriptFile of pageScripts) {
+    if (!isFile(scriptFile)) continue;
+
+    const source = readRepoFile(scriptFile);
+    if (source === null) continue;
+
+    try {
+      new vm.Script(source, { filename: scriptFile });
+    } catch (error) {
+      errors.push(`${scriptFile}: JavaScript syntax error: ${errorMessage(error)}`);
+    }
+
+    if (source.includes("innerHTML")) {
+      errors.push(`${scriptFile}: uses innerHTML; render with createElement and textContent instead`);
+    }
+  }
+}
+
+function validateReadme() {
+  if (!isFile("README.md")) {
+    errors.push("Missing required file: README.md (it must mention TRACKING.md)");
+    return;
+  }
+
+  const source = readRepoFile("README.md");
+  if (source !== null && !source.includes("TRACKING.md")) {
+    errors.push("README.md must mention TRACKING.md");
+  }
+}
+
+validateRequiredFiles();
+validateData();
+validateHtmlFiles();
+validatePageScripts();
+validateReadme();
+
+if (errors.length > 0) {
+  console.error(`Static site validation failed with ${errors.length} problem${errors.length === 1 ? "" : "s"}:`);
+  for (const error of errors) {
+    console.error(`  - ${error}`);
+  }
+  process.exit(1);
+}
+
+console.log(
+  `Static site validation passed: ${requiredFiles.length} required files, ${localReferenceCount} local HTML references, data contract OK.`
+);
