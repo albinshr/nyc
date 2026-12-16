@@ -20,9 +20,9 @@
 
 .home-hero {
   position: relative;
+  margin-bottom: 0;
   padding-block: clamp(3rem, 11vw, 5rem) clamp(2rem, 7vw, 3.5rem);
   border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(2rem, 7vw, 3.5rem);
 }
 
 .home-hero:has(.home-meta) {
