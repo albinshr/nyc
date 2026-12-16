@@ -108,12 +108,13 @@
     cd.setAttribute("role", "timer");
     const dNum = el("span", "cd-num", "0");
     const dUnit = el("span", "cd-unit", "d");
+    const dGap = el("span", null, " ");
     const hNum = el("span", "cd-num", "00");
     const mNum = el("span", "cd-num", "00");
     const sNum = el("span", "cd-num", "00");
     cd.appendChild(dNum);
     cd.appendChild(dUnit);
-    cd.appendChild(document.createTextNode(" "));
+    cd.appendChild(dGap);
     cd.appendChild(hNum);
     cd.appendChild(el("span", "cd-sep", ":"));
     cd.appendChild(mNum);
@@ -145,6 +146,7 @@
       const s = totalSec % 60;
       dNum.hidden = d === 0;
       dUnit.hidden = d === 0;
+      dGap.hidden = d === 0;
       dNum.textContent = String(d);
       hNum.textContent = pad2(h);
       mNum.textContent = pad2(m);

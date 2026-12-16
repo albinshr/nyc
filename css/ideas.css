@@ -51,17 +51,6 @@ ol.idea-group {
   accent-color: var(--amber);
 }
 
-.idea-row > .badge {
-  flex: 0 0 auto;
-  margin-top: 0.05rem;
-  text-decoration: none;
-}
-
-.idea-row > a.badge:hover {
-  color: var(--amber);
-  text-decoration: none;
-}
-
 .idea-link {
   flex: 0 0 auto;
   max-width: 9rem;
@@ -157,5 +146,23 @@ a.idea-title:hover,
   .idea-row,
   .idea-row label {
     gap: 0.55rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .idea-row {
+    flex-wrap: wrap;
+  }
+
+  .idea-row label {
+    flex-basis: 100%;
+  }
+
+  .idea-link {
+    flex: 1 1 100%;
+    max-width: none;
+    padding-top: 0.35rem;
+    padding-left: 1.55rem;
+    text-align: left;
   }
 }

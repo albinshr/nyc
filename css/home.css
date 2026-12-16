@@ -25,6 +25,10 @@
   margin-bottom: clamp(2rem, 7vw, 3.5rem);
 }
 
+.home-hero:has(.home-meta) {
+  border-bottom: 0;
+}
+
 .home-hero h1 {
   max-width: 12ch;
 }
@@ -42,16 +46,6 @@
   letter-spacing: -0.03em;
   line-height: 1.05;
   overflow-wrap: anywhere;
-}
-
-.home-countdown small,
-.home-countdown .muted {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .cd-num,
@@ -73,45 +67,13 @@
 }
 
 .home-meta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   margin-top: clamp(1.4rem, 5vw, 2rem);
+  margin-bottom: 0;
   padding-block: 0.75rem;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.92rem;
-}
-
-.home-meta:has(> *) {
-  padding-block: 0;
-  border-bottom: 0;
-  color: var(--text);
-  font-size: 1rem;
-}
-
-.home-meta > * {
-  min-width: 0;
-  margin: 0;
-  padding-block: 0.75rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.home-meta dt {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.home-meta dd {
-  margin: 0.15rem 0 0;
-  font-weight: 600;
-}
-
-.home-meta p {
-  margin: 0;
 }
 
 .home-section {
@@ -176,26 +138,6 @@ a.ticket-row:hover {
   display: block;
   font-size: 0.88rem;
   line-height: 1.45;
-}
-
-.ticket-row h3,
-.ticket-row h4,
-.ticket-row p {
-  min-width: 0;
-}
-
-.ticket-row h3,
-.ticket-row h4 {
-  margin-bottom: 0.2rem;
-}
-
-.ticket-row p {
-  margin-bottom: 0.2rem;
-  font-size: 0.9rem;
-}
-
-.ticket-row p:last-child {
-  margin-bottom: 0;
 }
 
 .ticket-row > .link-arrow {
@@ -268,45 +210,9 @@ a:hover .link-arrow,
   font-size: 0.84rem;
 }
 
-.flight-card h3,
-.flight-card h4 {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.6rem;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 0;
-}
-
 .flight-card p {
   margin-bottom: 0;
   font-size: 0.9rem;
-}
-
-.flight-card strong {
-  font-weight: 600;
-}
-
-.flight-card .time {
-  color: var(--text);
-  font-size: 0.86rem;
-}
-
-.flight-card dl {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.35rem 0.9rem;
-  margin-bottom: 0;
-  font-size: 0.9rem;
-}
-
-.flight-card dt {
-  color: var(--muted);
-}
-
-.flight-card dd {
-  margin: 0;
-  overflow-wrap: break-word;
 }
 
 .home-cost-line {
@@ -324,16 +230,13 @@ a:hover .link-arrow,
   list-style: none;
 }
 
-.decision-list > li,
-.decision-list > article,
-.decision-list > div {
+.decision-list > li {
   min-width: 0;
   padding-block: 1rem;
   border-bottom: 1px solid var(--line);
 }
 
-.decision-list h3,
-.decision-list h4 {
+.decision-list h3 {
   margin-bottom: 0.3rem;
 }
 
@@ -371,17 +274,7 @@ a:hover .link-arrow,
   font-weight: 600;
 }
 
-.decision-list .badge {
-  margin-block: 0.15rem;
-  margin-right: 0.35rem;
-}
-
 @media (min-width: 34rem) {
-  .home-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.5rem;
-  }
-
   .flight-card {
     padding: 1.15rem;
   }

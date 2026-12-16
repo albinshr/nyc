@@ -216,8 +216,8 @@
       enterTimer = setTimeout(() => {
         enterTimer = null;
         detail.classList.remove("entering");
-      }, 180);
-    }, 140);
+      }, 20);
+    }, 100);
   }
 
   days.forEach((day, i) => {

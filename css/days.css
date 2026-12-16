@@ -69,6 +69,14 @@
   color: inherit;
 }
 
+.day-chip-done:not(.active) {
+  border-color: var(--amber-line);
+}
+
+.day-chip-done:not(.active) .day-chip-prog {
+  color: var(--amber);
+}
+
 .day-detail {
   min-width: 0;
   padding: clamp(1rem, 4vw, 1.35rem);
@@ -77,13 +85,14 @@
   background: var(--surface);
   opacity: 1;
   transform: translateX(0);
-  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
-  touch-action: pan-y;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+  touch-action: pan-y pinch-zoom;
 }
 
 .day-detail.leaving {
   opacity: 0;
   transform: translateX(-8px);
+  transition-duration: 100ms;
 }
 
 .day-detail.entering {
@@ -132,25 +141,17 @@
 }
 
 .day-head h2,
-.day-head h3,
-.day-head h4 {
+.day-head h3 {
   min-width: 0;
   margin-bottom: 0;
+  color: var(--text);
+  font-size: clamp(1.05rem, 4vw, 1.25rem);
+  line-height: 1.3;
   overflow-wrap: break-word;
 }
 
-.day-head p {
-  margin: 0.25rem 0 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.day-head h2,
 .day-head h3 {
-  color: var(--text);
-  font-size: clamp(1.05rem, 4vw, 1.25rem);
   letter-spacing: 0.03em;
-  line-height: 1.3;
 }
 
 .day-progress {
@@ -220,11 +221,6 @@
   margin-left: 0.35rem;
 }
 
-.checklist .task .badge {
-  margin-left: 0.25rem;
-  vertical-align: 0.05em;
-}
-
 .day-notes {
   margin-top: 1rem;
   padding-top: 0.85rem;
@@ -254,6 +250,15 @@
   }
 
   .day-detail .checklist label {
+    flex-wrap: wrap;
     gap: 0.55rem;
+  }
+
+  .day-detail .checklist .task {
+    flex-basis: calc(100% - 5rem);
+  }
+
+  .day-detail .checklist label > .badge {
+    margin-left: 4.5rem;
   }
 }
