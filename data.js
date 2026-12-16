@@ -294,9 +294,9 @@ const TRIP = {
     },
     {
       id: "chinatown",
-      title: "Chinatown",
+      title: "Chinatown food crawl",
       area: "Chinatown, Manhattan",
-      bucket: "want",
+      bucket: "food",
       note: "Flexible neighborhood walk and meal stop. Safer Jan 1 option because it does not depend on a museum holiday schedule.",
       url: null,
       reservation: false
