@@ -1,0 +1,352 @@
+const TRIP = {
+  title: "New York — New Year's Trip",
+  dates: {
+    startISO: "2026-12-31",
+    endISO: "2027-01-06",
+    label: "Dec 31 — Jan 6",
+    nights: 6,
+    countdownTarget: "2027-01-01T00:00:00-05:00"
+  },
+  route: "SEA → EWR → SEA",
+  confirmation: "M9FTJJ",
+  lodging: {
+    name: "Matthew's place",
+    status: "likely",
+    area: null,
+    note: "Not confirmed; neighborhood unknown."
+  },
+  flights: [
+    {
+      id: "ua1900",
+      number: "UA1900",
+      dateISO: "2026-12-31",
+      day: "Thursday",
+      from: "Seattle, WA (SEA)",
+      to: "Newark, NJ / New York, NY (EWR)",
+      depart: "6:00 AM",
+      arrive: "2:18 PM",
+      duration: "5 hr 18 min",
+      className: "United Economy (N)",
+      stops: "Nonstop"
+    },
+    {
+      id: "ua1330",
+      number: "UA1330",
+      dateISO: "2027-01-06",
+      day: "Wednesday",
+      from: "Newark, NJ / New York, NY (EWR)",
+      to: "Seattle, WA (SEA)",
+      depart: "7:45 AM",
+      arrive: "11:06 AM",
+      duration: "6 hr 21 min",
+      className: "United Economy (N)",
+      stops: "Nonstop"
+    }
+  ],
+  cost: {
+    perPerson: 303.05,
+    travelers: 2,
+    total: 606.1,
+    currency: "USD"
+  },
+  days: [
+    {
+      iso: "2026-12-31",
+      date: "Dec 31",
+      day: "Thursday",
+      base: "New York",
+      stay: "Matthew's place (likely, not confirmed)",
+      theme: "Arrive and reach midnight",
+      notes: "Official ball-drop pens are unrealistic after the 2:18 PM arrival. Choose a distant view or ticketed venue before the trip; no venue is selected.",
+      checklist: [
+        { t: "06:00", task: "Depart SEA on UA1900.", must: true },
+        { t: "14:18", task: "Arrive at EWR and travel toward lodging." },
+        { t: "16:00", task: "Drop bags and reset; exact timing depends on the lodging neighborhood." },
+        { t: "17:30", task: "Eat early near the chosen midnight plan." },
+        { t: "20:00", task: "Go to the selected distant-view spot or ticketed venue." },
+        { t: "23:30", task: "Be in place for midnight in New York.", must: true }
+      ]
+    },
+    {
+      iso: "2027-01-01",
+      date: "Jan 1",
+      day: "Friday",
+      base: "New York",
+      stay: "Matthew's place (likely, not confirmed)",
+      theme: "Flexible holiday downtown",
+      notes: "New Year's Day hours for 2026/27 are not published yet. Many museums close or reduce hours, so outdoor stops and neighborhood walks are safer.",
+      checklist: [
+        { t: "10:00", task: "Late breakfast near lodging." },
+        { t: "11:00", task: "Walk Chinatown and stop for lunch when ready." },
+        { t: "13:30", task: "Walk NoLita/SoHo; check whether Thirteen Crosby is open." },
+        { t: "15:00", task: "Visit the outdoor 9/11 Memorial plaza." },
+        { t: "16:00", task: "Check the Tom Sachs statues at 17 State St; verify the installation before the trip." },
+        { t: "16:30", task: "Walk Battery Park." },
+        { t: "18:30", task: "Dinner in Chinatown or near lodging." }
+      ]
+    },
+    {
+      iso: "2027-01-02",
+      date: "Jan 2",
+      day: "Saturday",
+      base: "New York",
+      stay: "Matthew's place (likely, not confirmed)",
+      theme: "Astoria museum and indoor market",
+      notes: "Museum of the Moving Image normally opens Saturday 11 AM-6 PM, but holiday hours for this trip week are not published yet. Artists & Fleas is the indoor substitute for Brooklyn Flea; Chelsea Flea is the outdoor substitute.",
+      checklist: [
+        { t: "09:45", task: "Head to Astoria." },
+        { t: "11:00", task: "Visit the Museum of the Moving Image; confirm holiday hours before going." },
+        { t: "13:30", task: "Lunch in Astoria." },
+        { t: "15:00", task: "Browse Artists & Fleas in Williamsburg; verify the weekend schedule." },
+        { t: "18:00", task: "Dinner in Williamsburg or near lodging." }
+      ]
+    },
+    {
+      iso: "2027-01-03",
+      date: "Jan 3",
+      day: "Sunday",
+      base: "New York",
+      stay: "Matthew's place (likely, not confirmed)",
+      theme: "Lower Manhattan tickets",
+      notes: "Mercer Labs and the 9/11 Museum are close together in FiDi. Both need advance or timed tickets; confirm exact holiday hours before booking.",
+      checklist: [
+        { t: "09:15", task: "Arrive in the World Trade Center area." },
+        { t: "09:30", task: "Visit the 9/11 Museum if timed tickets are booked." },
+        { t: "12:30", task: "Walk the outdoor memorial plaza and break for lunch." },
+        { t: "14:00", task: "Visit Mercer Labs at 21 Dey St if timed tickets are booked." },
+        { t: "16:00", task: "Walk toward Battery Park; use the statues as a backup if they were missed on Jan 1." },
+        { t: "18:30", task: "Dinner in FiDi, Chinatown, or near lodging." }
+      ]
+    },
+    {
+      iso: "2027-01-04",
+      date: "Jan 4",
+      day: "Monday",
+      base: "New York",
+      stay: "Matthew's place (likely, not confirmed)",
+      theme: "Choose city, BAPS, or Niagara",
+      notes: "City remains the primary plan. BAPS is easiest today if Niagara is skipped. Niagara only fits as a flight-based day trip or a Jan 4-5 overnight, and that overnight conflicts with BAPS. Niagara transport needs advance booking.",
+      checklist: [
+        { t: "08:00", task: "Start the pre-chosen module: city, BAPS, or Niagara." },
+        { t: "08:30", task: "City plan: confirm timed tickets and head toward Brooklyn.", choice: "city" },
+        { t: "08:30", task: "BAPS plan: leave for Robbinsville; allow roughly 2-2.5 hours door-to-door each way.", choice: "baps" },
+        { t: "08:30", task: "Niagara plan: use a flight-based module or start the overnight; land travel is too slow for a day trip.", choice: "niagara" },
+        { t: "11:00", task: "Visit BAPS Akshardham; it is open 9 AM-7:30 PM and closed Tuesdays.", choice: "baps" },
+        { t: "12:00", task: "City plan: mosaic lamp workshop in DUMBO if booked.", choice: "city" },
+        { t: "13:30", task: "BAPS plan: begin the return to New York.", choice: "baps" },
+        { t: "14:30", task: "City plan: Area 53 DUMBO nearby.", choice: "city" },
+        { t: "16:00", task: "BAPS plan: arrive back in New York, depending on transport.", choice: "baps" },
+        { t: "17:00", task: "Niagara plan: see winter viewpoints, then overnight in Niagara Falls or Buffalo if booked.", choice: "niagara" },
+        { t: "18:30", task: "City plan: dinner in Brooklyn or near lodging.", choice: "city" }
+      ]
+    },
+    {
+      iso: "2027-01-05",
+      date: "Jan 5",
+      day: "Tuesday",
+      base: "New York",
+      stay: "Matthew's place (likely, not confirmed)",
+      theme: "Flexible city day or Niagara return",
+      notes: "In the city-first plan, this is the open day for a spa, shopping, and a cat cafe. City items also apply after a BAPS day; only a Niagara overnight displaces them. BAPS is closed on Tuesdays.",
+      checklist: [
+        { t: "08:30", task: "Niagara plan: see winter viewpoints; boat attractions are closed.", choice: "niagara" },
+        { t: "10:00", task: "City plan: use a booked spa slot at Bathhouse or AIRE.", choice: "city" },
+        { t: "11:00", task: "Niagara plan: begin the return through Buffalo or the chosen transport.", choice: "niagara" },
+        { t: "13:30", task: "City plan: lunch near the spa location.", choice: "city" },
+        { t: "15:00", task: "City plan: browse Thirteen Crosby at 4A Prince St.", choice: "city" },
+        { t: "16:30", task: "City plan: visit Meow Parlour if reserved.", choice: "city" },
+        { t: "18:00", task: "Niagara plan: be back in New York; no transport is booked.", choice: "niagara" },
+        { t: "19:00", task: "Pack for the early flight and keep dinner simple." }
+      ]
+    },
+    {
+      iso: "2027-01-06",
+      date: "Jan 6",
+      day: "Wednesday",
+      base: "New York",
+      stay: null,
+      theme: "Fly home",
+      notes: "Exact departure time for EWR depends on the lodging neighborhood, which is still unknown. Keep the morning clear.",
+      checklist: [
+        { t: "04:45", task: "Leave for EWR; adjust after lodging is confirmed." },
+        { t: "07:45", task: "Depart EWR on UA1330.", must: true },
+        { t: "11:06", task: "Arrive at SEA." }
+      ]
+    }
+  ],
+  ideas: [
+    {
+      id: "midnight-in-nyc",
+      title: "Be in New York at midnight",
+      area: "New York",
+      bucket: "must",
+      note: "The main trip goal. Official ball-drop pens are unrealistic after a 2:18 PM arrival; choose a distant view or ticketed venue. No venue is selected; book ahead if the choice is ticketed.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "museum-of-the-moving-image",
+      title: "Museum of the Moving Image",
+      area: "Astoria, Queens",
+      bucket: "want",
+      note: "Normal hours are Thu 2-6, Fri 2-8, and Sat-Sun 11-6; closed Mon-Wed. Jan 2 or Jan 3 are the safe trip days, subject to holiday hours.",
+      url: "https://movingimage.org/visit/",
+      reservation: false
+    },
+    {
+      id: "mercer-labs",
+      title: "Mercer Labs",
+      area: "FiDi, Manhattan",
+      bucket: "want",
+      note: "Correct location is 21 Dey St in FiDi, not Brooklyn. Sun-Thu 10-8, Fri-Sat 10-10; timed tickets.",
+      url: "https://mercerlabs.com/",
+      reservation: true
+    },
+    {
+      id: "mosaic-lamp-workshop",
+      title: "Mosaic Turkish lamp workshop",
+      area: "DUMBO, Brooklyn",
+      bucket: "want",
+      note: "Mosaic Art Studio at 195 Plymouth St is a good fit. Book a timed workshop; it pairs with Area 53 DUMBO. Another lamp workshop and Area 53 Adventure Park pair in East Williamsburg.",
+      url: "https://mosaicartstudio.us/products/mosaic-workshops-in-brooklyn-ny",
+      reservation: true
+    },
+    {
+      id: "area-53",
+      title: "Area 53",
+      area: "DUMBO or East Williamsburg, Brooklyn",
+      bucket: "want",
+      note: "The DUMBO location pairs with the Plymouth St lamp workshop. The East Williamsburg Adventure Park pairs with the other lamp workshop; exact venue depends on the booking.",
+      url: "https://area53nyc.com/",
+      reservation: true
+    },
+    {
+      id: "september-11-museum",
+      title: "9/11 Museum",
+      area: "World Trade Center, Manhattan",
+      bucket: "want",
+      note: "Generally open Wed-Mon plus select Tuesdays and often closed Tuesdays. Free Monday 5:30-7 PM tickets are released Monday at 7 AM, first come.",
+      url: "https://www.911memorial.org/visit/visit-museum-1",
+      reservation: true
+    },
+    {
+      id: "shop-wrecked",
+      title: "Shop Wrecked",
+      area: null,
+      bucket: "maybe",
+      note: "Unresolved. Probably The Wrecking Club, but that is not confirmed; verify what was meant before planning.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "brooklyn-flea",
+      title: "Brooklyn Flea Market",
+      area: "DUMBO, Brooklyn",
+      bucket: "maybe",
+      note: "The DUMBO season ended before the trip. Do not plan around it; use Chelsea Flea or Artists & Fleas instead.",
+      url: "https://www.brooklynflea.com/",
+      reservation: false
+    },
+    {
+      id: "chelsea-flea",
+      title: "Chelsea Flea",
+      area: "Chelsea, Manhattan",
+      bucket: "want",
+      note: "Year-round weekend substitute at 29 W 25th St. It is outdoors, so check the exact schedule and weather before going.",
+      url: "https://www.chelseaflea.com/",
+      reservation: false
+    },
+    {
+      id: "artists-and-fleas",
+      title: "Artists & Fleas Williamsburg",
+      area: "Williamsburg, Brooklyn",
+      bucket: "want",
+      note: "Indoor weekend substitute at 70 N 7th St. Verify the holiday schedule before going.",
+      url: "https://www.artistsandfleas.com/williamsburg/",
+      reservation: false
+    },
+    {
+      id: "battery-park-statues",
+      title: "Miffy and Hello Kitty statues",
+      area: "Battery Park, Manhattan",
+      bucket: "want",
+      note: "Tom Sachs statues at 17 State St near Battery Park. Outdoor and free; the installation end is unannounced, so verify before the trip.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "bathhouse",
+      title: "Bathhouse",
+      area: "Williamsburg, Brooklyn / Flatiron, Manhattan",
+      bucket: "want",
+      note: "One spa option. Williamsburg and Flatiron locations; book a day-pass check-in or treatment. Choose one spa, not both.",
+      url: "https://bathhouse.com/",
+      reservation: true
+    },
+    {
+      id: "aire-ancient-baths",
+      title: "AIRE Ancient Baths",
+      area: "Tribeca, Manhattan",
+      bucket: "want",
+      note: "Alternative spa option at 88 Franklin St. Advance booking is required. Choose one spa, not both.",
+      url: "https://beaire.com/en/aire-ancient-baths-newyork-tribeca",
+      reservation: true
+    },
+    {
+      id: "chinatown",
+      title: "Chinatown",
+      area: "Chinatown, Manhattan",
+      bucket: "want",
+      note: "Flexible neighborhood walk and meal stop. Safer Jan 1 option because it does not depend on a museum holiday schedule.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "thirteen-crosby",
+      title: "Thirteen Crosby",
+      area: "NoLita/SoHo, Manhattan",
+      bucket: "want",
+      note: "4A Prince St on the NoLita/SoHo border. Generally daily 11:30 AM-7:30 PM; check holiday hours.",
+      url: "https://thirteen-crosby.com/",
+      reservation: false
+    },
+    {
+      id: "meow-parlour",
+      title: "Meow Parlour",
+      area: "Lower East Side, Manhattan",
+      bucket: "want",
+      note: "Cat cafe at 43 Essex St. Reservations are the reliable way to guarantee entry. Choose one cat cafe unless both are wanted.",
+      url: "https://www.meowparlour.com/",
+      reservation: true
+    },
+    {
+      id: "brooklyn-cat-cafe",
+      title: "Brooklyn Cat Cafe",
+      area: "Brooklyn Heights, Brooklyn",
+      bucket: "want",
+      note: "Cat cafe at 76 Montague St. Reservations are needed; check current weekly hours. Choose one cat cafe unless both are wanted.",
+      url: "https://catcafebk.com/",
+      reservation: true
+    }
+  ],
+  sideTrips: [
+    {
+      id: "baps",
+      title: "BAPS Swaminarayan Akshardham",
+      fit: "Easiest on Mon Jan 4 if Niagara is skipped. Closed Tuesdays, so Jan 5 does not fit.",
+      transport: "Roughly 2-2.5 hours door-to-door each way from NYC. Public transit usually means NJ Transit to Princeton Junction or Hamilton plus rideshare, or Suburban Transit 300 to Hightstown plus rideshare; verify exact schedules.",
+      tradeoff: "Consumes most of Jan 4 and replaces the city/Brooklyn plan that day. It conflicts with a Jan 4-5 Niagara overnight.",
+      note: "Open 9 AM-7:30 PM, closed Tuesdays. Free timed reservations may be required on weekends or federal holidays; verify current rules before leaving.",
+      url: "https://usa.akshardham.org/visit"
+    },
+    {
+      id: "niagara",
+      title: "Niagara Falls",
+      fit: "Not practical as a land day trip. It fits only as a long flight-based day trip or an overnight via Buffalo; Jan 4-5 is the natural overnight slot.",
+      transport: "Train, bus, or driving is roughly 8-11 hours each way. Flights use Buffalo Niagara International Airport, about 25 miles from the falls, plus a separate transfer.",
+      tradeoff: "An overnight uses both flexible days, conflicts with BAPS on Jan 4, and adds a second flight module before the fixed Jan 6 departure.",
+      note: "Winter boat attractions are closed. No flight, hotel, or ground transport is booked.",
+      url: "https://www.niagarafallsusa.com/planning-tools/transportation/"
+    }
+  ]
+};
