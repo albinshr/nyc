@@ -129,6 +129,7 @@ const TRIP = {
       checklist: [
         { t: "08:00", task: "Start the pre-chosen module: city, BAPS, or Niagara." },
         { t: "08:30", task: "City plan: confirm timed tickets and head toward Brooklyn.", choice: "city" },
+        { t: "09:30", task: "City plan: train or ride to Wingate Park for outdoor calisthenics; skip it if weather makes the bars unusable.", choice: "city" },
         { t: "08:30", task: "BAPS plan: leave for Robbinsville; allow roughly 2-2.5 hours door-to-door each way.", choice: "baps" },
         { t: "08:30", task: "Niagara plan: use a flight-based module or start the overnight; land travel is too slow for a day trip.", choice: "niagara" },
         { t: "11:00", task: "Visit BAPS Akshardham; it is open 9 AM-7:30 PM and closed Tuesdays.", choice: "baps" },
@@ -263,6 +264,15 @@ const TRIP = {
       bucket: "want",
       note: "Indoor weekend substitute at 70 N 7th St. Verify the holiday schedule before going.",
       url: "https://www.artistsandfleas.com/williamsburg/",
+      reservation: false
+    },
+    {
+      id: "wingate-park-calisthenics",
+      title: "Wingate Park calisthenics",
+      area: "East Flatbush, Brooklyn",
+      bucket: "want",
+      note: "Well known in NYC street-workout culture; Team Wingate trained here. NYC Parks lists fitness equipment at Brooklyn Ave & Rutland Rd. Outdoor and weather dependent.",
+      url: "https://www.nycgovparks.org/parks/wingate-park",
       reservation: false
     },
     {
