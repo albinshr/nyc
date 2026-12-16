@@ -191,6 +191,12 @@
       title: "Ideas",
       desc: "Everything we might do — the parking lot, not the plan.",
     },
+    {
+      href: "booking.html",
+      index: "03",
+      title: "Book time",
+      desc: "Open windows for people to claim time with Albin.",
+    },
   ];
   ticketRows.forEach((row) => {
     const a = el("a", "ticket-row reveal");

@@ -339,6 +339,54 @@ const TRIP = {
       reservation: true
     }
   ],
+  booking: {
+    apiBase: "https://nyc-trip-booking.howmanyprompts.workers.dev",
+    timezone: "New York time",
+    slots: [
+      {
+        id: "jan1-evening",
+        date: "Jan 1",
+        day: "Friday",
+        time: "8:00–10:00 PM",
+        area: "Lower Manhattan or near lodging"
+      },
+      {
+        id: "jan2-evening",
+        date: "Jan 2",
+        day: "Saturday",
+        time: "7:00–9:30 PM",
+        area: "Williamsburg or near lodging"
+      },
+      {
+        id: "jan3-evening",
+        date: "Jan 3",
+        day: "Sunday",
+        time: "7:00–9:30 PM",
+        area: "FiDi, Chinatown, or near lodging"
+      },
+      {
+        id: "jan4-evening",
+        date: "Jan 4",
+        day: "Monday",
+        time: "7:00–9:30 PM",
+        area: "Depends on the city, BAPS, or Niagara choice"
+      },
+      {
+        id: "jan5-afternoon",
+        date: "Jan 5",
+        day: "Tuesday",
+        time: "2:00–5:00 PM",
+        area: "Flexible city afternoon"
+      },
+      {
+        id: "jan5-evening",
+        date: "Jan 5",
+        day: "Tuesday",
+        time: "6:00–8:00 PM",
+        area: "Near lodging; early night before the flight"
+      }
+    ]
+  },
   sideTrips: [
     {
       id: "baps",

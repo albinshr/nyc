@@ -10,18 +10,22 @@ const requiredFiles = [
   "index.html",
   "days.html",
   "ideas.html",
+  "booking.html",
   "data.js",
   "styles.css",
   "css/home.css",
   "css/days.css",
   "css/ideas.css",
+  "css/booking.css",
   "js/home.js",
   "js/days.js",
-  "js/ideas.js"
+  "js/ideas.js",
+  "js/booking.js",
+  "api/worker/index.js"
 ];
 
-const htmlFiles = ["index.html", "days.html", "ideas.html"];
-const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js"];
+const htmlFiles = ["index.html", "days.html", "ideas.html", "booking.html"];
+const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js", "js/booking.js"];
 const requiredTripKeys = [
   "title",
   "dates",
@@ -32,8 +36,10 @@ const requiredTripKeys = [
   "cost",
   "days",
   "ideas",
+  "booking",
   "sideTrips"
 ];
+const requiredBookingSlotFields = ["id", "date", "day", "time", "area"];
 const requiredDayFields = [
   "iso",
   "date",
@@ -83,6 +89,31 @@ function validateRequiredFiles() {
   }
 }
 
+function validateWorkerSlots(trip) {
+  if (!isRecord(trip.booking) || !Array.isArray(trip.booking.slots)) return;
+
+  const source = readRepoFile("api/worker/index.js");
+  if (source === null) return;
+
+  const match = source.match(/const ALLOWED_SLOT_IDS = new Set\(\[([\s\S]*?)\]\);/);
+  if (!match) {
+    errors.push("api/worker/index.js: missing ALLOWED_SLOT_IDS set");
+    return;
+  }
+
+  const workerIds = Array.from(match[1].matchAll(/"([^"]+)"/g), (item) => item[1]).sort();
+  const dataIds = trip.booking.slots.map((slot) => slot && slot.id).filter(Boolean).sort();
+  const missingInWorker = dataIds.filter((id) => !workerIds.includes(id));
+  const extraInWorker = workerIds.filter((id) => !dataIds.includes(id));
+
+  if (missingInWorker.length) {
+    errors.push(`api/worker/index.js: ALLOWED_SLOT_IDS is missing ${missingInWorker.join(", ")}`);
+  }
+  if (extraInWorker.length) {
+    errors.push(`api/worker/index.js: ALLOWED_SLOT_IDS has unknown ids ${extraInWorker.join(", ")}`);
+  }
+}
+
 function validateData() {
   if (!isFile("data.js")) return;
 
@@ -127,6 +158,44 @@ function validateData() {
       }
     }
   }
+
+  if ("booking" in trip && trip.booking !== undefined) {
+    if (!isRecord(trip.booking)) {
+      errors.push("data.js: \"booking\" must be an object");
+    } else {
+      if (typeof trip.booking.apiBase !== "string" || !trip.booking.apiBase.startsWith("https://")) {
+        errors.push("data.js: booking.apiBase must be an https URL string");
+      }
+      if (!Array.isArray(trip.booking.slots)) {
+        errors.push("data.js: booking.slots must be an array");
+      } else {
+        const slotIds = new Set();
+        trip.booking.slots.forEach((slot, slotIndex) => {
+          const label = `data.js: booking.slots[${slotIndex}]`;
+          if (!isRecord(slot)) {
+            errors.push(`${label} must be an object`);
+            return;
+          }
+          for (const field of requiredBookingSlotFields) {
+            if (typeof slot[field] !== "string" || slot[field].trim() === "") {
+              errors.push(`${label}.${field} must be a non-empty string`);
+            }
+          }
+          if (typeof slot.id === "string") {
+            if (!/^[a-z0-9][a-z0-9-]{1,39}$/.test(slot.id)) {
+              errors.push(`${label}.id must use lowercase letters, numbers, and hyphens`);
+            }
+            if (slotIds.has(slot.id)) {
+              errors.push(`${label}.id duplicates an earlier slot id`);
+            }
+            slotIds.add(slot.id);
+          }
+        });
+      }
+    }
+  }
+
+  validateWorkerSlots(trip);
 
   if (!Array.isArray(trip.days)) return;
 
