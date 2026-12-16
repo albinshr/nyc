@@ -27,11 +27,11 @@ The repository and published site are public. The user approved public trip cont
 
 | Owner | Goal | Files | Acceptance check | Status |
 | --- | --- | --- | --- | --- |
-| Content agent | Turn confirmed facts and research into structured trip data | `data.js` | `node --check data.js`; no invented dates, prices, or confirmations | Active |
-| Pages agent | Render Home, Days, and Ideas with accessible vanilla JavaScript | `index.html`, `days.html`, `ideas.html`, `js/home.js`, `js/days.js`, `js/ideas.js` | Pages render without external assets; checkboxes persist in localStorage | Active |
-| Design agent | Implement the "night window" visual system and small motion | `styles.css`, `css/home.css`, `css/days.css`, `css/ideas.css` | Animations use transform/opacity, finish under 300 ms, and respect reduced motion | Active |
-| CI agent | Validate the static site and deploy it with GitHub Pages | `.github/workflows/pages.yml`, `scripts/validate.mjs`, `.gitignore`, `robots.txt` | Workflow validates JavaScript, data shape, local links, and required files before deploy | Active |
-| QA agent | Audit integration after the workstreams merge | All site files | No broken references, dead pages, missing labels, or unstyled primary UI | Pending |
+| Content agent | Turn confirmed facts and research into structured trip data | `data.js` | `node --check data.js`; no invented dates, prices, or confirmations | Done |
+| Pages agent | Render Home, Days, and Ideas with accessible vanilla JavaScript | `index.html`, `days.html`, `ideas.html`, `js/home.js`, `js/days.js`, `js/ideas.js` | Pages render without external assets; checkboxes persist in localStorage | Done |
+| Design agent | Implement the "night window" visual system and small motion | `styles.css`, `css/home.css`, `css/days.css`, `css/ideas.css` | Animations use transform/opacity, finish under 300 ms, and respect reduced motion | Done |
+| CI agent | Validate the static site and deploy it with GitHub Pages | `.github/workflows/pages.yml`, `scripts/validate.mjs`, `.gitignore`, `robots.txt` | Workflow validates JavaScript, data shape, local links, and required files before deploy | Done |
+| QA agent | Audit integration after the workstreams merge | All site files | No broken references, dead pages, missing labels, or unstyled primary UI | Done |
 | Parent agent | Coordinate scope, resolve conflicts, commit, push, and update this tracker | `README.md`, `AGENTS.md`, `TRACKING.md`, Markdown notes | Small atomic commits on `main`; continuous pushes to `origin/main` | Active |
 
 ## Data contract
