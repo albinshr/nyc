@@ -2,7 +2,7 @@
 
 ## Scope
 
-Build a small static trip website for December 31, 2026 through January 6, 2027. Use the Hong Kong trip site as the architectural model, but keep this version simpler: three pages, vanilla HTML/CSS/JavaScript, no dependencies, no framework, no build step.
+Build a static trip website for December 31, 2026 through January 6, 2027. Use the Hong Kong trip site as the architectural model, but keep this version simpler: vanilla HTML/CSS/JavaScript, no frontend dependencies, no framework, and no frontend build step. The booking board adds one Cloudflare Worker backed by KV.
 
 The repository and published site are public. The user approved public trip content and public repository visibility so GitHub Pages can deploy on the current plan. Confirmation numbers remain sensitive in practice; do not add more of them than the user supplied.
 
@@ -22,6 +22,9 @@ The repository and published site are public. The user approved public trip cont
 - Niagara is not a practical land day trip. It fits only as a long flight-based day trip or an overnight. Winter boat attractions are closed.
 - BAPS is easiest on Monday, January 4, when timed entry is generally not required. It conflicts with a January 4-5 Niagara overnight.
 - The city plan stays primary. BAPS and Niagara appear as decision modules with tradeoffs.
+- Wingate Park is the calisthenics stop. It sits in the January 4 city branch before DUMBO, weather permitting.
+- Booking uses fixed, flexible windows. Anyone with the link can edit the board, there are no accounts, and the last write wins. The UI warns visitors to use first names and avoid sensitive details.
+- Slot ids are whitelisted in the Worker so public writes cannot create arbitrary KV keys.
 
 ## Workstreams
 
@@ -32,6 +35,8 @@ The repository and published site are public. The user approved public trip cont
 | Design agent | Implement the "night window" visual system and small motion | `styles.css`, `css/home.css`, `css/days.css`, `css/ideas.css` | Animations use transform/opacity, finish under 300 ms, and respect reduced motion | Done |
 | CI agent | Validate the static site and deploy it with GitHub Pages | `.github/workflows/pages.yml`, `scripts/validate.mjs`, `.gitignore`, `robots.txt` | Workflow validates JavaScript, data shape, local links, and required files before deploy | Done |
 | QA agent | Audit integration after the workstreams merge | All site files | No broken references, dead pages, missing labels, or unstyled primary UI | Done |
+| Booking backend | Serve shared slot claims through Cloudflare Worker and KV | `api/` | Health, read, write, delete, CORS, and slot-id validation pass locally and in production | Done |
+| Booking UI | Render and edit the shared slot board | `booking.html`, `js/booking.js`, `css/booking.css`, `data.js` | Claim, edit, clear, empty, offline, 320 px, and 390 px states pass with no console errors | Done |
 | Parent agent | Coordinate scope, resolve conflicts, commit, push, and update this tracker | `README.md`, `AGENTS.md`, `TRACKING.md`, Markdown notes | Small atomic commits on `main`; continuous pushes to `origin/main` | Active |
 
 ## Data contract
@@ -61,6 +66,13 @@ const TRIP = {
   ideas: [
     // { id, title, area, bucket, note, url, reservation }
   ],
+  booking: {
+    apiBase: "https://nyc-trip-booking.howmanyprompts.workers.dev",
+    timezone: "New York time",
+    slots: [
+      // { id, date, day, time, area }
+    ]
+  },
   sideTrips: [
     // { id, title, fit, transport, tradeoff, note, url }
   ]
@@ -77,23 +89,39 @@ Days classes: `day-chips`, `day-chip`, `active`, `day-detail`, `day-head`, `day-
 
 Ideas classes: `idea-group`, `idea-row`, `idea-main`, `idea-title`, `idea-meta`, `idea-note`, `done`.
 
-Checkbox keys use `nyc:check:{iso}:{index}` for day items and `nyc:idea:{id}` for ideas.
+Booking classes: `booking-warning`, `booking-tools`, `booking-status`, `booking-list`, `booking-slot`, `booking-slot-head`, `booking-title-wrap`, `booking-area`, `booking-meta`, `booking-time`, `booking-claimed`, `booking-person`, `booking-note`, `booking-form`, `booking-field`, `booking-actions`, `booking-open-actions`, `booking-button`.
+
+Checkbox keys use `nyc:check:{iso}:{index}` for day items and `nyc:idea:{id}` for ideas. Booking claims live in the Worker KV namespace, not localStorage.
 
 ## Deployment
 
-GitHub Pages is enabled at `https://albinshr.github.io/nyc/` with workflow deployment. Deploys must wait for the validation job to pass.
+GitHub Pages serves `https://albinshr.github.io/nyc/` through the workflow in `.github/workflows/pages.yml`. Deploys must wait for validation to pass.
+
+The booking Worker deploys separately:
+
+```sh
+cd api
+npm ci
+npm run deploy
+```
+
+Production Worker: `https://nyc-trip-booking.howmanyprompts.workers.dev`.
+KV binding: `BOOKINGS`.
+KV namespace: `nyc-trip-booking-bookings` (`a03c387c0d9e478e9e880144c628e45b`).
 
 ## Verification
 
-Run before every commit that changes the site:
+Run before every commit that changes the site or API:
 
 ```sh
-node --check data.js js/*.js
+node --check data.js js/*.js api/worker/index.js
 node scripts/validate.mjs
 python3 -m http.server 8000
 ```
 
-Manual browser check: Home, Days, and Ideas render; countdown updates; day switching animates; checkboxes persist; no console errors; layout works at mobile width.
+Manual browser check: Home, Days, Ideas, and Book render; countdown updates; day switching animates; checkboxes persist; booking claim/edit/clear works; empty and offline states render; no console errors; layout works at 320 px and 390 px.
+
+Production API check: health passes; unknown slot ids return 400; write, read, delete, and post-delete read pass; preflight allows `https://albinshr.github.io` and omits an allow-origin header for foreign origins. Delete test claims afterward.
 
 ## Open questions
 
