@@ -222,9 +222,17 @@
       if (when) head.appendChild(el("span", "flight-when muted", when));
       card.appendChild(head);
 
+      // Prefer the airport code when the data spells out the city,
+      // so the route line stays short: "SEA → EWR".
+      function portOf(place) {
+        if (!place) return "";
+        const m = String(place).match(/\(([A-Z]{3})\)\s*$/);
+        return m ? m[1] : String(place);
+      }
+
       if (f.from || f.to) {
         card.appendChild(el("p", "flight-route",
-          (f.from || "") + " → " + (f.to || "")));
+          portOf(f.from) + " → " + portOf(f.to)));
       }
 
       const timeBits = [];
@@ -232,6 +240,7 @@
         timeBits.push((f.depart || "?") + " – " + (f.arrive || "?"));
       }
       if (f.duration) timeBits.push(f.duration);
+      if (f.stops) timeBits.push(f.stops);
       if (timeBits.length) {
         card.appendChild(el("p", "flight-times", timeBits.join(" · ")));
       }
@@ -244,9 +253,8 @@
     });
 
     if (T.confirmation) {
-      const conf = el("p", "muted", "Confirmation ");
-      conf.appendChild(el("span", "money", T.confirmation));
-      flightSection.appendChild(conf);
+      flightSection.appendChild(el("p", "muted",
+        "Confirmation " + T.confirmation));
     }
 
     app.appendChild(flightSection);

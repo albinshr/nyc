@@ -56,7 +56,7 @@
   head.appendChild(el("h1", null, "Ideas"));
   head.appendChild(el("p", "muted",
     "The parking lot — everything we might do or eat, " +
-    "not the committed schedule. The committed plan lives in Days."));
+    "not the committed schedule. The actual plan is in Days."));
   app.appendChild(head);
 
   if (typeof TRIP === "undefined") {
