@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Check JavaScript syntax
-        run: node --check data.js js/*.js api/worker/index.js
+        run: for f in data.js jobs-data.js js/*.js api/worker/index.js; do node --check "$f" || exit 1; done
 
       - name: Validate site structure and data
         run: node scripts/validate.mjs

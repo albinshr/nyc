@@ -22,21 +22,26 @@ The repository and published site are public. The user approved public trip cont
 - Niagara is not a practical land day trip. It fits only as a long flight-based day trip or an overnight. Winter boat attractions are closed.
 - BAPS is easiest on Monday, January 4, when timed entry is generally not required. It conflicts with a January 4-5 Niagara overnight.
 - The city plan stays primary. BAPS and Niagara appear as decision modules with tradeoffs.
-- Wingate Park is the calisthenics stop. It sits in the January 4 city branch before DUMBO, weather permitting.
+- Wingate Park is the calisthenics stop with Everett and Sam. Day and time stay flexible.
 - Booking uses fixed, flexible windows. Anyone with the link can edit the board, there are no accounts, and the last write wins. The UI warns visitors to use first names and avoid sensitive details.
 - Slot ids are whitelisted in the Worker so public writes cannot create arbitrary KV keys.
+- Planner, ideas, booking order, and job status changes are local browser state. Shared booking claims stay in the Worker.
+- The visual system is a quiet light theme with dense but readable rows. Drag is available, but explicit controls must also work.
+- Job application waves are recommended work order, not deadlines. Senior roles open and close continuously.
 
 ## Workstreams
 
 | Owner | Goal | Files | Acceptance check | Status |
 | --- | --- | --- | --- | --- |
 | Content agent | Turn confirmed facts and research into structured trip data | `data.js` | `node --check data.js`; no invented dates, prices, or confirmations | Done |
-| Pages agent | Render Home, Days, and Ideas with accessible vanilla JavaScript | `index.html`, `days.html`, `ideas.html`, `js/home.js`, `js/days.js`, `js/ideas.js` | Pages render without external assets; checkboxes persist in localStorage | Done |
-| Design agent | Implement the "night window" visual system and small motion | `styles.css`, `css/home.css`, `css/days.css`, `css/ideas.css` | Animations use transform/opacity, finish under 300 ms, and respect reduced motion | Done |
+| Pages agent | Render Home, Days, Ideas, Book, and Jobs with accessible vanilla JavaScript | `index.html`, `days.html`, `ideas.html`, `booking.html`, `jobs.html`, `js/home.js`, `js/days.js`, `js/ideas.js`, `js/booking.js`, `js/jobs.js`, `js/movable.js` | Pages render without external assets; local state persists; explicit controls work without drag | Done |
+| Design agent | Implement the quiet light visual system and small motion | `styles.css`, `css/home.css`, `css/days.css`, `css/ideas.css`, `css/booking.css`, `css/jobs.css` | Animations use transform/opacity, finish under 300 ms, respect reduced motion, and stay readable at mobile widths | Done |
 | CI agent | Validate the static site and deploy it with GitHub Pages | `.github/workflows/pages.yml`, `scripts/validate.mjs`, `.gitignore`, `robots.txt` | Workflow validates JavaScript, data shape, local links, and required files before deploy | Done |
 | QA agent | Audit integration after the workstreams merge | All site files | No broken references, dead pages, missing labels, or unstyled primary UI | Done |
 | Booking backend | Serve shared slot claims through Cloudflare Worker and KV | `api/` | Health, read, write, delete, CORS, and slot-id validation pass locally and in production | Done |
 | Booking UI | Render and edit the shared slot board | `booking.html`, `js/booking.js`, `css/booking.css`, `data.js` | Claim, edit, clear, empty, offline, 320 px, and 390 px states pass with no console errors | Done |
+| Jobs research | Build a prioritized senior software engineering target list | `jobs-data.js` | Companies include priority, wave, location note, reason, and official HTTPS careers link; Roblox is included with relocation caveat | Done |
+| Jobs UI | Render filters, search, wave groups, careers links, and local application status | `jobs.html`, `js/jobs.js`, `css/jobs.css` | Every row renders, filters and search work, statuses persist, no console errors, mobile layout has no horizontal overflow | Done |
 | Parent agent | Coordinate scope, resolve conflicts, commit, push, and update this tracker | `README.md`, `AGENTS.md`, `TRACKING.md`, Markdown notes | Small atomic commits on `main`; continuous pushes to `origin/main` | Active |
 
 ## Data contract
@@ -79,6 +84,24 @@ const TRIP = {
 };
 ```
 
+## Jobs data contract
+
+`jobs-data.js` defines one global `JOB_TARGETS` object. It is separate from trip data because job searching is not trip content. Company wave values must be `wave1`, `wave2`, or `wave3`; `prepare` is strategy only.
+
+```js
+const JOB_TARGETS = {
+  updated: "Dec 28, 2026",
+  audience: "Senior software engineer, 5 years of experience, Amazon SDE2/L5",
+  note: "Experienced roles are rolling...",
+  waves: [
+    // { id, label, window, note }
+  ],
+  companies: [
+    // { id, name, priority: "P0" | "P1" | "P2", wave, field, location, why, url }
+  ]
+};
+```
+
 ## Shared interface for pages and styles
 
 Shared classes: `container`, `tabs`, `badge`, `muted`, `checklist`, `time`, `cards`, `card`, `table-wrap`, `money`, `reveal`.
@@ -91,7 +114,9 @@ Ideas classes: `idea-group`, `idea-row`, `idea-main`, `idea-title`, `idea-meta`,
 
 Booking classes: `booking-warning`, `booking-tools`, `booking-status`, `booking-list`, `booking-slot`, `booking-slot-head`, `booking-title-wrap`, `booking-area`, `booking-meta`, `booking-time`, `booking-claimed`, `booking-person`, `booking-note`, `booking-form`, `booking-field`, `booking-actions`, `booking-open-actions`, `booking-button`.
 
-Checkbox keys use `nyc:check:{iso}:{index}` for day items and `nyc:idea:{id}` for ideas. Booking claims live in the Worker KV namespace, not localStorage.
+Jobs classes: `jobs-strategy`, `jobs-wave-grid`, `jobs-wave-card`, `jobs-legend`, `jobs-tools`, `jobs-search`, `jobs-filters`, `jobs-summary`, `jobs-group`, `jobs-list`, `job-row`, `job-main`, `job-meta`, `job-why`, `job-actions`, `job-status`, `job-link`.
+
+Checkbox keys use `nyc:check:{iso}:{index}` for day items and `nyc:idea:{id}` for ideas. Planner state uses `nyc:planner:v1`, idea order uses `nyc:ideas-board:v1`, booking order uses `nyc:booking-order:v1`, and job statuses use `nyc:job-status:{id}`. Booking claims live in the Worker KV namespace, not localStorage.
 
 ## Deployment
 
@@ -114,12 +139,12 @@ KV namespace: `nyc-trip-booking-bookings` (`a03c387c0d9e478e9e880144c628e45b`).
 Run before every commit that changes the site or API:
 
 ```sh
-node --check data.js js/*.js api/worker/index.js
+for f in data.js jobs-data.js js/*.js api/worker/index.js; do node --check "$f" || exit 1; done
 node scripts/validate.mjs
 python3 -m http.server 8000
 ```
 
-Manual browser check: Home, Days, Ideas, and Book render; countdown updates; day switching animates; checkboxes persist; booking claim/edit/clear works; empty and offline states render; no console errors; layout works at 320 px and 390 px.
+Manual browser check: Home, Days, Ideas, Book, and Jobs render; countdown updates; planner add, move, drag, and keyboard controls work; checkboxes persist; booking claim/edit/clear works; job search, filters, links, and statuses work; empty and offline states render; no console errors; layout works at 320 px and 390 px.
 
 Production API check: health passes; unknown slot ids return 400; write, read, delete, and post-delete read pass; preflight allows `https://albinshr.github.io` and omits an allow-origin header for foreign origins. Delete test claims afterward.
 

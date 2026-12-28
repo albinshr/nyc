@@ -11,21 +11,26 @@ const requiredFiles = [
   "days.html",
   "ideas.html",
   "booking.html",
+  "jobs.html",
   "data.js",
+  "jobs-data.js",
   "styles.css",
   "css/home.css",
   "css/days.css",
   "css/ideas.css",
   "css/booking.css",
+  "css/jobs.css",
   "js/home.js",
   "js/days.js",
   "js/ideas.js",
   "js/booking.js",
+  "js/jobs.js",
+  "js/movable.js",
   "api/worker/index.js"
 ];
 
-const htmlFiles = ["index.html", "days.html", "ideas.html", "booking.html"];
-const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js", "js/booking.js"];
+const htmlFiles = ["index.html", "days.html", "ideas.html", "booking.html", "jobs.html"];
+const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js", "js/booking.js", "js/jobs.js", "js/movable.js"];
 const requiredTripKeys = [
   "title",
   "dates",
@@ -40,6 +45,7 @@ const requiredTripKeys = [
   "sideTrips"
 ];
 const requiredBookingSlotFields = ["id", "date", "day", "time", "area"];
+const requiredJobFields = ["id", "name", "priority", "wave", "field", "location", "why", "url"];
 const requiredDayFields = [
   "iso",
   "date",
@@ -237,6 +243,111 @@ function validateData() {
   });
 }
 
+
+function validateJobsData() {
+  if (!isFile("jobs-data.js")) return;
+
+  const source = readRepoFile("jobs-data.js");
+  if (source === null) return;
+
+  let jobs;
+  try {
+    jobs = vm.runInNewContext(`${source}\nJOB_TARGETS`, Object.create(null), {
+      filename: "jobs-data.js",
+      timeout: 1000
+    });
+  } catch (error) {
+    errors.push(`jobs-data.js must evaluate and expose a global lexical JOB_TARGETS: ${errorMessage(error)}`);
+    return;
+  }
+
+  if (!isRecord(jobs)) {
+    errors.push("jobs-data.js: JOB_TARGETS must evaluate to an object");
+    return;
+  }
+
+  for (const key of ["updated", "audience", "note"]) {
+    if (typeof jobs[key] !== "string" || jobs[key].trim() === "") {
+      errors.push(`jobs-data.js: "${key}" must be a non-empty string`);
+    }
+  }
+
+  if (!Array.isArray(jobs.waves) || jobs.waves.length === 0) {
+    errors.push("jobs-data.js: waves must be a non-empty array");
+    return;
+  }
+
+  const waveIds = new Set();
+  jobs.waves.forEach((wave, index) => {
+    const label = `jobs-data.js: waves[${index}]`;
+    if (!isRecord(wave)) {
+      errors.push(`${label} must be an object`);
+      return;
+    }
+    for (const field of ["id", "label", "window", "note"]) {
+      if (typeof wave[field] !== "string" || wave[field].trim() === "") {
+        errors.push(`${label}.${field} must be a non-empty string`);
+      }
+    }
+    if (typeof wave.id === "string") {
+      if (waveIds.has(wave.id)) errors.push(`${label}.id duplicates an earlier wave id`);
+      waveIds.add(wave.id);
+    }
+  });
+
+  if (!Array.isArray(jobs.companies) || jobs.companies.length === 0) {
+    errors.push("jobs-data.js: companies must be a non-empty array");
+    return;
+  }
+
+  const companyIds = new Set();
+  const companyNames = new Set();
+  jobs.companies.forEach((company, index) => {
+    const label = `jobs-data.js: companies[${index}]`;
+    if (!isRecord(company)) {
+      errors.push(`${label} must be an object`);
+      return;
+    }
+
+    for (const field of requiredJobFields) {
+      if (typeof company[field] !== "string" || company[field].trim() === "") {
+        errors.push(`${label}.${field} must be a non-empty string`);
+      }
+    }
+
+    if (typeof company.id === "string") {
+      if (!/^[a-z0-9][a-z0-9-]{1,39}$/.test(company.id)) {
+        errors.push(`${label}.id must use lowercase letters, numbers, and hyphens`);
+      }
+      if (companyIds.has(company.id)) errors.push(`${label}.id duplicates an earlier company id`);
+      companyIds.add(company.id);
+    }
+
+    if (typeof company.name === "string") {
+      if (companyNames.has(company.name)) errors.push(`${label}.name duplicates an earlier company`);
+      companyNames.add(company.name);
+    }
+
+    if (!["P0", "P1", "P2"].includes(company.priority)) {
+      errors.push(`${label}.priority must be P0, P1, or P2`);
+    }
+    if (!["wave1", "wave2", "wave3"].includes(company.wave)) {
+      errors.push(`${label}.wave must be wave1, wave2, or wave3`);
+    } else if (!waveIds.has(company.wave)) {
+      errors.push(`${label}.wave must match a wave id`);
+    }
+    if (typeof company.url === "string" && !company.url.startsWith("https://")) {
+      errors.push(`${label}.url must be an https URL`);
+    }
+  });
+
+  for (const waveId of ["wave1", "wave2", "wave3"]) {
+    if (!jobs.companies.some((company) => isRecord(company) && company.wave === waveId)) {
+      errors.push(`jobs-data.js: no companies assigned to ${waveId}`);
+    }
+  }
+}
+
 function attributeReferences(html) {
   const withoutComments = html.replace(/<!--[\s\S]*?-->/g, "");
   const references = [];
@@ -400,6 +511,7 @@ function validateReadme() {
 
 validateRequiredFiles();
 validateData();
+validateJobsData();
 validateHtmlFiles();
 validatePageScripts();
 validateReadme();
@@ -413,5 +525,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Static site validation passed: ${requiredFiles.length} required files, ${localReferenceCount} local HTML references, data contract OK.`
+  `Static site validation passed: ${requiredFiles.length} required files, ${localReferenceCount} local HTML references, data contracts OK.`
 );

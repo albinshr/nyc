@@ -34,14 +34,15 @@
 
   const booking = TRIP.booking || {};
   const slots = Array.isArray(booking.slots) ? booking.slots : [];
+  const ORDER_KEY = "nyc:booking-order:v1";
 
   const head = el("header");
   head.appendChild(el("h1", null, "Book time"));
   head.appendChild(el("p", "muted",
-    "Flexible hold windows in " + (booking.timezone || "New York time") +
-    ". Claim one with your name, or use the note field to propose a different time."));
+    "Claim a window with your name. Use the note for the plan or a different time. Times are in " +
+    (booking.timezone || "New York time") + "."));
   head.appendChild(el("p", "booking-warning",
-    "Anyone with this link can edit this board. Use a first name and keep contact details minimal."));
+    "Anyone with this link can edit the shared board. Use a first name and keep contact details minimal. Drag order stays in this browser."));
   app.appendChild(head);
 
   if (!slots.length) {
@@ -62,12 +63,60 @@
   app.appendChild(status);
 
   const list = el("ul", "booking-list reveal");
+  list.setAttribute("data-move-lane", "booking");
   app.appendChild(list);
 
   let apiBase = null;
   let claims = {};
   let loading = false;
   const editing = new Set();
+
+  function storeGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storeSet(key, value) {
+    try {
+      if (value == null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) {
+      // Reordering still works for this session if storage is unavailable.
+    }
+  }
+
+  function dataSlotOrder() {
+    return slots.map((slot) => slot.id).filter(Boolean);
+  }
+
+  function loadSlotOrder() {
+    const dataOrder = dataSlotOrder();
+    const raw = storeGet(ORDER_KEY);
+    if (!raw) return dataOrder.slice();
+    try {
+      const stored = JSON.parse(raw);
+      if (!Array.isArray(stored)) return dataOrder.slice();
+      const order = stored.filter((id, index) =>
+        dataOrder.indexOf(id) !== -1 && stored.indexOf(id) === index);
+      dataOrder.forEach((id) => {
+        if (order.indexOf(id) === -1) order.push(id);
+      });
+      return order;
+    } catch (e) {
+      return dataOrder.slice();
+    }
+  }
+
+  let slotOrder = loadSlotOrder();
+
+  function orderedSlots() {
+    return slotOrder
+      .map((id) => slots.filter((slot) => slot.id === id)[0])
+      .filter(Boolean);
+  }
 
   function trimSlash(url) {
     return typeof url === "string" ? url.replace(/\/+$/, "") : "";
@@ -128,11 +177,18 @@
   function renderSlots() {
     list.textContent = "";
 
-    slots.forEach((slot) => {
+    orderedSlots().forEach((slot) => {
       const claim = claims[slot.id] || null;
       const item = el("li", "booking-slot");
+      item.setAttribute("data-move-id", slot.id);
 
       const slotHead = el("div", "booking-slot-head");
+      const handle = el("button", "move-handle", "⋮⋮");
+      handle.type = "button";
+      handle.setAttribute("aria-label", "Move " + (slot.date || "slot"));
+      handle.title = "Drag, or use arrow keys";
+      slotHead.appendChild(handle);
+
       const titleWrap = el("div", "booking-title-wrap");
       titleWrap.appendChild(el("h2", null,
         (slot.date || "Date") + (slot.day ? " · " + slot.day : "")));
@@ -309,8 +365,32 @@
     }
   }
 
+  function moveSlot(detail) {
+    if (detail.fromLane !== "booking" || detail.toLane !== "booking") return;
+    const fromIndex = slotOrder.indexOf(detail.id);
+    if (fromIndex === -1) return;
+    slotOrder.splice(fromIndex, 1);
+
+    let insertAt = slotOrder.length;
+    if (detail.beforeId) {
+      const beforeIndex = slotOrder.indexOf(detail.beforeId);
+      if (beforeIndex !== -1) insertAt = beforeIndex;
+    }
+    slotOrder.splice(insertAt, 0, detail.id);
+    storeSet(ORDER_KEY, JSON.stringify(slotOrder));
+    renderSlots();
+    setStatus("Slot order updated in this browser.");
+  }
+
   refreshButton.addEventListener("click", () => refreshBookings("Updated."));
+  renderSlots();
   setStatus("Loading bookings…");
   refreshBookings("");
   revealStagger();
+
+  if (window.NYCMove && window.NYCMove.attach) {
+    window.NYCMove.attach(app, {
+      onMove: moveSlot
+    });
+  }
 })();

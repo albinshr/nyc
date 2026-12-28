@@ -17,10 +17,11 @@ This repository contains Markdown planning notes, a static trip website, and a s
 
 The site follows the Hong Kong trip pattern with fewer moving parts:
 
-- `index.html`, `days.html`, `ideas.html`, and `booking.html` are thin page shells.
-- `data.js` is the only structured trip data file.
-- `js/home.js`, `js/days.js`, `js/ideas.js`, and `js/booking.js` render into `<main id="app">` with `createElement` and `textContent`. Never inject trip data or booking claims with `innerHTML`.
-- `styles.css` holds shared tokens and components. Page-specific CSS lives in `css/home.css`, `css/days.css`, `css/ideas.css`, and `css/booking.css`.
+- `index.html`, `days.html`, `ideas.html`, `booking.html`, and `jobs.html` are thin page shells.
+- `data.js` is the only structured trip data file. Job-search data is separate in `jobs-data.js` because it is not trip data.
+- `js/home.js`, `js/days.js`, `js/ideas.js`, `js/booking.js`, and `js/jobs.js` render into `<main id="app">` with `createElement` and `textContent`. Never inject trip data, job data, or booking claims with `innerHTML`.
+- `js/movable.js` is the shared local drag-and-keyboard reorder helper.
+- `styles.css` holds shared tokens and components. Page-specific CSS lives in `css/home.css`, `css/days.css`, `css/ideas.css`, `css/booking.css`, and `css/jobs.css`.
 - Keep the static frontend dependency-free. Do not add Leaflet, sync services, payment splitting, or per-leg color machinery.
 - Animations should be small, use transform or opacity, finish within 300 ms, and respect `prefers-reduced-motion`.
 
@@ -40,7 +41,7 @@ The site follows the Hong Kong trip pattern with fewer moving parts:
 Before committing site changes, run:
 
 ```sh
-node --check data.js js/*.js api/worker/index.js
+for f in data.js jobs-data.js js/*.js api/worker/index.js; do node --check "$f" || exit 1; done
 node scripts/validate.mjs
 ```
 

@@ -1,264 +1,297 @@
-.day-chips {
+.planner-tools {
   display: flex;
-  gap: 0.5rem;
-  margin: 0 0 1rem;
-  padding: 0.25rem 0.25rem 0.65rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-color: var(--line) transparent;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
+  justify-content: flex-end;
+  margin-bottom: 0.7rem;
 }
 
-.day-chip {
-  position: relative;
-  flex: 0 0 auto;
-  min-height: 2.45rem;
-  padding: 0.5rem 0.8rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--muted);
-  background: transparent;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  white-space: nowrap;
-  -webkit-appearance: none;
-  appearance: none;
+.planner-board {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
 }
 
-.day-chip:hover {
-  border-color: var(--muted);
-  color: var(--text);
-}
-
-.day-chip::after {
-  content: "";
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.25rem;
-  left: 0.65rem;
-  height: 2px;
-  background: var(--amber);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 200ms var(--ease);
-}
-
-.day-chip.active {
-  border-color: var(--amber-line);
-  color: var(--text);
-  background: var(--amber-soft);
-}
-
-.day-chip.active::after {
-  transform: scaleX(1);
-}
-
-.day-chip-prog {
-  margin-left: 0.35rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.day-chip.active .day-chip-prog {
-  color: inherit;
-}
-
-.day-chip-done:not(.active) {
-  border-color: var(--amber-line);
-}
-
-.day-chip-done:not(.active) .day-chip-prog {
-  color: var(--amber);
-}
-
-.day-detail {
+.planner-day,
+.planner-bank {
   min-width: 0;
-  padding: clamp(1rem, 4vw, 1.35rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.planner-day {
+  padding: 0.85rem;
+}
+
+.planner-bank {
+  margin-bottom: 0.8rem;
+  padding: 0.85rem;
   background: var(--surface);
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
-  touch-action: pan-y pinch-zoom;
 }
 
-.day-detail.leaving {
-  opacity: 0;
-  transform: translateX(-8px);
-  transition-duration: 100ms;
-}
-
-.day-detail.entering {
-  opacity: 0;
-  transform: translateX(8px);
-}
-
-.day-detail.reveal:not(.in) {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.day-detail.reveal.in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.day-detail.reveal.leaving {
-  opacity: 0;
-  transform: translateX(-8px);
-}
-
-.day-detail.reveal.entering {
-  opacity: 0;
-  transform: translateX(8px);
-}
-
-.day-detail > :last-child {
-  margin-bottom: 0;
-}
-
-.day-head {
+.planner-section-head,
+.planner-day-head {
   display: flex;
-  gap: 0.7rem 1rem;
+  gap: 0.8rem;
   align-items: flex-start;
   justify-content: space-between;
   min-width: 0;
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--line);
 }
 
-.day-head > :first-child {
-  flex: 1 1 auto;
-  min-width: 0;
+.planner-section-head {
+  align-items: baseline;
+  margin-bottom: 0.25rem;
 }
 
-.day-head h2,
-.day-head h3 {
-  min-width: 0;
-  margin-bottom: 0;
+.planner-section-head h2,
+.planner-day-title h2 {
+  margin: 0;
   color: var(--text);
-  font-size: clamp(1.05rem, 4vw, 1.25rem);
-  line-height: 1.3;
-  overflow-wrap: break-word;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
-.day-head h3 {
-  letter-spacing: 0.03em;
+.planner-day-title {
+  min-width: 0;
 }
 
-.day-progress {
+.planner-day-head {
+  margin-bottom: 0.55rem;
+}
+
+.planner-progress {
   flex: 0 0 auto;
-  padding-top: 0.15rem;
+  padding-top: 0.1rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
-  line-height: 1.5;
   white-space: nowrap;
 }
 
-.day-detail > .muted {
-  font-size: 0.92rem;
-}
-
-.day-theme {
-  margin-bottom: 0.35rem;
-  font-weight: 600;
-}
-
-.day-stay {
-  margin-bottom: 0.85rem;
-}
-
-.day-detail .checklist {
-  margin-top: 0.85rem;
-}
-
-.day-detail .checklist li {
-  padding-left: 0.75rem;
-  border-left: 2px solid transparent;
-}
-
-.day-detail .checklist li.day-must {
-  border-left-color: var(--danger);
-}
-
-.day-detail .checklist li.day-choice {
-  border-left-color: var(--line);
-}
-
-.day-must .time,
-.day-must.time {
-  color: var(--danger);
-}
-
-.day-must .task,
-.day-must.task {
-  font-weight: 600;
-}
-
-.day-choice .task,
-.day-choice.task {
+.planner-theme {
+  margin: 0.15rem 0 0;
   color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
-.day-choice .time,
-.day-choice.time {
-  color: var(--muted);
+.planner-bank > .muted {
+  margin-bottom: 0.7rem;
+  font-size: 0.84rem;
 }
 
-.checklist label > .badge {
-  flex: 0 0 auto;
-  margin-top: 0.1rem;
-  margin-left: 0.35rem;
+.planner-bank-list {
+  max-height: 19rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.day-notes {
-  margin-top: 1rem;
-  padding-top: 0.85rem;
+.planner-list {
+  min-height: 2.7rem;
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.planner-item {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0.65rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  transition: opacity 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.planner-bank .planner-item {
+  background: transparent;
+}
+
+.planner-item:hover,
+.planner-item:focus-within {
+  background: var(--surface);
+}
+
+.planner-item input[type="checkbox"] {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0.22rem 0 0;
+}
+
+.planner-item-main {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.planner-item-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.15rem 0.45rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.planner-item-line .planner-item-title:first-child {
+  grid-column: 1 / -1;
+}
+
+.planner-item-title {
+  min-width: 0;
+  color: var(--text);
   font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.42;
+  overflow-wrap: break-word;
 }
 
-.day-notes ul,
-.day-notes ol {
-  margin-bottom: 0;
-  padding-left: 1.2rem;
+.planner-item-meta,
+.planner-item-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
-@media (max-width: 22rem) {
-  .day-detail {
-    padding: 0.95rem;
+.planner-item-note {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.planner-item-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.planner-item.done {
+  opacity: 0.56;
+}
+
+.planner-item.done:focus-within {
+  opacity: 1;
+}
+
+.planner-item-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 140ms var(--ease);
+}
+
+.planner-item:hover .planner-item-actions,
+.planner-item:focus-within .planner-item-actions {
+  opacity: 1;
+}
+
+.move-select {
+  width: 5.8rem;
+  min-height: 1.8rem;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--muted);
+  background: var(--bg);
+  font-size: 0.74rem;
+}
+
+.move-select:hover,
+.move-select:focus {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.planner-remove {
+  min-height: 1.8rem;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  border-radius: 0.25rem;
+  color: var(--danger);
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.planner-remove:hover {
+  background: rgba(196, 85, 77, 0.08);
+}
+
+.planner-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.planner-add input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.15rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 0.86rem;
+}
+
+.planner-add input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.planner-add input:focus {
+  border-color: var(--accent-line);
+}
+
+.planner-notes {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.planner-notes summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.planner-notes p {
+  margin: 0.4rem 0 0;
+}
+
+@media (hover: none) {
+  .planner-item-actions {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 28rem) {
+  .planner-day,
+  .planner-bank {
+    padding: 0.7rem;
   }
 
-  .day-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
+  .planner-item {
+    grid-template-columns: auto auto minmax(0, 1fr);
   }
 
-  .day-progress {
-    padding-top: 0;
+  .planner-item-actions {
+    grid-column: 3;
+    justify-self: start;
+    opacity: 1;
   }
 
-  .day-detail .checklist label {
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-
-  .day-detail .checklist .task {
-    flex-basis: calc(100% - 5rem);
-  }
-
-  .day-detail .checklist label > .badge {
-    margin-left: 4.5rem;
+  .move-select {
+    width: 7rem;
   }
 }

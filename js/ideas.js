@@ -1,11 +1,11 @@
-/* Ideas page — the parking lot: everything we might do, grouped by
-   bucket in a fixed order (must, want, food, maybe). Row state
-   persists in localStorage (nyc:idea:{id}). Every field is guarded
-   so the page still renders if data.js is missing or incomplete. */
+/* Ideas page — the parking lot, grouped by priority. Drag cards to
+   reorder them or move them between groups. The arrangement is local
+   to this browser; data.js stays the shared source of truth. */
 (() => {
   "use strict";
 
   const app = document.getElementById("app");
+  const ORDER_KEY = "nyc:ideas-board:v1";
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -40,7 +40,7 @@
       if (value == null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);
     } catch (e) {
-      // Not persisted, but the checkbox still works this session.
+      // Checkbox state still works for this session if storage is unavailable.
     }
   }
 
@@ -55,13 +55,18 @@
   const head = el("header");
   head.appendChild(el("h1", null, "Ideas"));
   head.appendChild(el("p", "muted",
-    "The parking lot — everything we might do or eat, " +
-    "not the committed schedule. The actual plan is in Days."));
+    "Drag ideas to rank or regroup them. The order stays in this browser."));
   app.appendChild(head);
+
+  const status = el("p", "planner-status");
+  status.hidden = true;
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  app.appendChild(status);
 
   if (typeof TRIP === "undefined") {
     app.appendChild(el("p", "muted",
-      "Trip data is missing — data.js did not load."));
+      "Trip data is missing. data.js did not load."));
     return;
   }
 
@@ -69,7 +74,7 @@
 
   if (!ideas.length) {
     app.appendChild(el("p", "muted",
-      "No ideas yet — they are still being collected."));
+      "No ideas yet. They are still being collected."));
     return;
   }
 
@@ -80,90 +85,199 @@
     { key: "maybe", label: "Maybe" },
   ];
 
-  const groups = new Map();
-  ideas.forEach((idea) => {
-    const key = idea.bucket || "maybe";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(idea);
+  const knownKeys = BUCKETS.map((bucket) => bucket.key);
+  const ideaById = new Map();
+  ideas.forEach((idea, index) => {
+    ideaById.set(idea.id || "idea-" + index, idea);
   });
 
-  // Fixed bucket order first; any unknown bucket trails behind
-  // under its raw name so data never silently disappears.
-  const orderedKeys = BUCKETS.map((b) => b.key);
-  const extraKeys = Array.from(groups.keys())
-    .filter((k) => orderedKeys.indexOf(k) === -1);
-  const allKeys = orderedKeys.concat(extraKeys);
+  function seedBoard() {
+    const boardState = {};
+    knownKeys.forEach((key) => { boardState[key] = []; });
+    ideas.forEach((idea, index) => {
+      const id = idea.id || "idea-" + index;
+      const key = idea.bucket || "maybe";
+      if (!boardState[key]) boardState[key] = [];
+      boardState[key].push(id);
+    });
+    return boardState;
+  }
+
+  function loadBoard() {
+    const fallback = seedBoard();
+    const raw = storeGet(ORDER_KEY);
+    if (!raw) return fallback;
+
+    let stored;
+    try {
+      stored = JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+    if (!stored || typeof stored !== "object" || Array.isArray(stored)) return fallback;
+
+    const boardState = {};
+    const seen = new Set();
+    Object.keys(stored).forEach((key) => {
+      if (!Array.isArray(stored[key])) return;
+      boardState[key] = stored[key].filter((id) => {
+        if (!ideaById.has(id) || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+    });
+
+    ideas.forEach((idea, index) => {
+      const id = idea.id || "idea-" + index;
+      if (seen.has(id)) return;
+      const key = idea.bucket || "maybe";
+      if (!boardState[key]) boardState[key] = [];
+      boardState[key].push(id);
+    });
+
+    knownKeys.forEach((key) => {
+      if (!boardState[key]) boardState[key] = [];
+    });
+    return boardState;
+  }
+
+  let boardState = loadBoard();
+
+  function saveBoard() {
+    storeSet(ORDER_KEY, JSON.stringify(boardState));
+  }
 
   function bucketLabel(key) {
-    const found = BUCKETS.filter((b) => b.key === key)[0];
+    const found = BUCKETS.filter((bucket) => bucket.key === key)[0];
     if (found) return found.label;
     return key.charAt(0).toUpperCase() + key.slice(1);
   }
 
-  allKeys.forEach((key) => {
-    const list = groups.get(key);
-    if (!list || !list.length) return;
+  function orderedKeys() {
+    const extras = Object.keys(boardState)
+      .filter((key) => knownKeys.indexOf(key) === -1)
+      .sort();
+    return knownKeys.concat(extras);
+  }
 
-    const section = el("section", "idea-group reveal");
-    section.appendChild(el("h2", null, bucketLabel(key)));
+  function announce(message) {
+    status.textContent = message;
+    status.hidden = !message;
+  }
 
-    const ul = el("ul");
-    list.forEach((idea) => {
-      const row = el("li", "idea-row");
-      const storageKey = "nyc:idea:" + idea.id;
+  const sectionsRoot = el("div", "ideas-board");
+  app.appendChild(sectionsRoot);
 
-      const label = el("label", "idea-check");
-      const cb = el("input");
-      cb.type = "checkbox";
-      cb.checked = storeGet(storageKey) === "1";
-      row.classList.toggle("done", cb.checked);
-      cb.addEventListener("change", () => {
-        storeSet(storageKey, cb.checked ? "1" : null);
-        row.classList.toggle("done", cb.checked);
-      });
-      label.appendChild(cb);
+  function renderIdea(id) {
+    const idea = ideaById.get(id);
+    if (!idea) return document.createDocumentFragment();
 
-      const main = el("span", "idea-main");
-      main.appendChild(el("span", "idea-title", idea.title || "Idea"));
+    const row = el("li", "idea-row");
+    row.setAttribute("data-move-id", id);
+    const storageKey = "nyc:idea:" + id;
+    const title = idea.title || "Idea";
 
-      const metaBits = [];
-      if (idea.area) metaBits.push(idea.area);
-      const meta = el("span", "idea-meta");
-      if (metaBits.length) {
-        meta.appendChild(document.createTextNode(metaBits.join(" · ")));
-      }
-      if (idea.reservation) {
-        if (metaBits.length) meta.appendChild(document.createTextNode(" "));
-        meta.appendChild(el("span", "badge", "reservation"));
-      }
-      if (metaBits.length || idea.reservation) main.appendChild(meta);
+    const handle = el("button", "move-handle", "⋮⋮");
+    handle.type = "button";
+    handle.setAttribute("aria-label", "Move " + title);
+    handle.title = "Drag, or use arrow keys";
+    row.appendChild(handle);
 
-      if (idea.note) {
-        main.appendChild(el("span", "idea-note", idea.note));
-      }
+    const check = el("input");
+    check.type = "checkbox";
+    check.checked = storeGet(storageKey) === "1";
+    check.setAttribute("aria-label", "Mark " + title + " done");
+    row.classList.toggle("done", check.checked);
+    check.addEventListener("change", () => {
+      storeSet(storageKey, check.checked ? "1" : null);
+      row.classList.toggle("done", check.checked);
+    });
+    row.appendChild(check);
 
-      label.appendChild(main);
-      row.appendChild(label);
+    const main = el("span", "idea-main");
+    main.appendChild(el("span", "idea-title", title));
 
-      // The link sits outside the label so following it never
-      // toggles the checkbox.
-      if (idea.url) {
-        const a = el("a", "idea-link", hostOf(idea.url) || "Website");
-        a.href = idea.url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        const arrow = el("span", null, " ↗");
-        arrow.setAttribute("aria-hidden", "true");
-        a.appendChild(arrow);
-        row.appendChild(a);
-      }
+    const meta = el("span", "idea-meta");
+    if (idea.area) meta.appendChild(document.createTextNode(idea.area));
+    if (idea.reservation) {
+      if (idea.area) meta.appendChild(document.createTextNode(" "));
+      meta.appendChild(el("span", "badge", "reservation"));
+    }
+    if (idea.area || idea.reservation) main.appendChild(meta);
 
-      ul.appendChild(row);
+    if (idea.note) main.appendChild(el("span", "idea-note", idea.note));
+    row.appendChild(main);
+
+    if (idea.url) {
+      const link = el("a", "idea-link", hostOf(idea.url) || "Website");
+      link.href = idea.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const arrow = el("span", null, " ↗");
+      arrow.setAttribute("aria-hidden", "true");
+      link.appendChild(arrow);
+      row.appendChild(link);
+    }
+
+    return row;
+  }
+
+  function render() {
+    sectionsRoot.textContent = "";
+
+    orderedKeys().forEach((key) => {
+      const ids = boardState[key] || [];
+      const section = el("section", "idea-group reveal");
+      const groupHead = el("div", "idea-group-head");
+      groupHead.appendChild(el("h2", null, bucketLabel(key)));
+      groupHead.appendChild(el("span", "planner-progress",
+        ids.length ? String(ids.length) : "empty"));
+      section.appendChild(groupHead);
+
+      const list = el("ul");
+      list.setAttribute("data-move-lane", "bucket:" + key);
+      ids.forEach((id) => list.appendChild(renderIdea(id)));
+      section.appendChild(list);
+      sectionsRoot.appendChild(section);
     });
 
-    section.appendChild(ul);
-    app.appendChild(section);
-  });
+    revealStagger();
+  }
 
-  revealStagger();
+  function laneIds(lane) {
+    if (lane.indexOf("bucket:") !== 0) return null;
+    const key = lane.slice(7);
+    if (!boardState[key]) boardState[key] = [];
+    return boardState[key];
+  }
+
+  function moveIdea(detail) {
+    const from = laneIds(detail.fromLane);
+    const to = laneIds(detail.toLane);
+    if (!from || !to) return;
+
+    const fromIndex = from.indexOf(detail.id);
+    if (fromIndex === -1) return;
+    from.splice(fromIndex, 1);
+
+    let insertAt = to.length;
+    if (detail.beforeId) {
+      const beforeIndex = to.indexOf(detail.beforeId);
+      if (beforeIndex !== -1) insertAt = beforeIndex;
+    }
+    to.splice(insertAt, 0, detail.id);
+
+    saveBoard();
+    render();
+    const idea = ideaById.get(detail.id);
+    announce((idea && idea.title ? idea.title : "Idea") + " moved.");
+  }
+
+  render();
+
+  if (window.NYCMove && window.NYCMove.attach) {
+    window.NYCMove.attach(app, {
+      onMove: moveIdea
+    });
+  }
 })();

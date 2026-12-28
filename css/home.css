@@ -1,49 +1,32 @@
 .home-overline {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.65rem;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
   line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.home-overline::before {
-  content: "";
-  flex: 0 0 1.5rem;
-  height: 1px;
-  background: var(--amber);
 }
 
 .home-hero {
-  position: relative;
   margin-bottom: 0;
-  padding-block: clamp(3rem, 11vw, 5rem) clamp(2rem, 7vw, 3.5rem);
+  padding-block: clamp(2.5rem, 9vw, 4rem) clamp(1.8rem, 6vw, 2.8rem);
   border-bottom: 1px solid var(--line);
-}
-
-.home-hero:has(.home-meta) {
-  border-bottom: 0;
 }
 
 .home-hero h1 {
-  max-width: 12ch;
+  max-width: 13ch;
 }
 
 .home-countdown {
-  margin-block: clamp(1.6rem, 6vw, 2.4rem);
-  padding-block: 0.85rem 1rem;
+  margin-block: clamp(1.4rem, 5vw, 2rem);
+  padding-block: 0.7rem 0.8rem;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  color: var(--amber);
+  color: var(--text);
   font-family: var(--mono);
-  font-size: clamp(1.7rem, 10vw, 4.4rem);
+  font-size: clamp(1.65rem, 9vw, 3.8rem);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
@@ -55,30 +38,30 @@
 
 .cd-unit {
   margin-right: 0.18em;
-  font-size: 0.48em;
+  color: var(--muted);
+  font-size: 0.44em;
   font-weight: 600;
-  letter-spacing: 0.08em;
 }
 
 .home-countdown-label {
-  margin-top: -0.75rem;
+  margin-top: -0.65rem;
   color: var(--muted);
   font-size: 0.86rem;
 }
 
 .home-meta {
-  margin-top: clamp(1.4rem, 5vw, 2rem);
+  margin-top: clamp(1.2rem, 4vw, 1.7rem);
   margin-bottom: 0;
-  padding-block: 0.75rem;
+  padding-block: 0.65rem;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .home-section {
-  margin-bottom: clamp(2.25rem, 8vw, 4rem);
-  padding-top: clamp(1.5rem, 5vw, 2.25rem);
+  margin-bottom: clamp(2rem, 7vw, 3.5rem);
+  padding-top: clamp(1.3rem, 4vw, 2rem);
   border-top: 1px solid var(--line);
 }
 
@@ -88,18 +71,24 @@
 }
 
 .home-section > h2 {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.85rem;
+  color: var(--text);
+  font-size: 1rem;
 }
 
 .ticket-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.35rem 0.9rem;
+  gap: 0.3rem 0.85rem;
   align-items: start;
   min-width: 0;
-  padding-block: 1rem;
+  padding-block: 0.9rem;
   border-bottom: 1px solid var(--line);
   color: var(--text);
+}
+
+.ticket-row:hover {
+  background: var(--surface);
 }
 
 a.ticket-row,
@@ -111,9 +100,9 @@ a.ticket-row:hover {
   grid-column: 1;
   grid-row: 1;
   padding-top: 0.16rem;
-  color: var(--amber);
+  color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.6;
 }
@@ -125,18 +114,18 @@ a.ticket-row:hover {
 
 .ticket-text {
   display: grid;
-  gap: 0.12rem;
+  gap: 0.1rem;
 }
 
 .ticket-title {
   display: block;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.4;
 }
 
 .ticket-desc {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.45;
 }
 
@@ -149,7 +138,7 @@ a.ticket-row:hover {
 
 .link-arrow {
   display: inline-block;
-  color: var(--amber);
+  color: var(--muted);
   line-height: 1;
   transform: translateX(0);
   transition: transform 160ms var(--ease);
@@ -159,21 +148,22 @@ a:hover .link-arrow,
 .card:hover .link-arrow,
 .ticket-row:hover .link-arrow,
 .link-arrow:hover {
-  transform: translateX(4px);
+  color: var(--accent);
+  transform: translateX(3px);
 }
 
 .flight-card {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.6rem;
   min-width: 0;
-  padding: 1rem;
+  padding: 0.9rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .home-section > .flight-card + .flight-card {
-  margin-top: 0.75rem;
+  margin-top: 0.65rem;
 }
 
 .flight-card-head {
@@ -186,7 +176,7 @@ a:hover .link-arrow,
 }
 
 .flight-number {
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .flight-when {
@@ -195,14 +185,14 @@ a:hover .link-arrow,
 }
 
 .flight-route {
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.45;
 }
 
 .flight-times {
   color: var(--text);
   font-family: var(--mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -216,11 +206,11 @@ a:hover .link-arrow,
 }
 
 .home-cost-line {
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 
 .home-cost-line .money {
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .decision-list {
@@ -232,17 +222,17 @@ a:hover .link-arrow,
 
 .decision-list > li {
   min-width: 0;
-  padding-block: 1rem;
+  padding-block: 0.9rem;
   border-bottom: 1px solid var(--line);
 }
 
 .decision-list h3 {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .decision-list p {
-  margin-bottom: 0.45rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
 }
 
 .decision-list p:last-child {
@@ -255,28 +245,23 @@ a:hover .link-arrow,
 
 .decision-label {
   color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.decision-label::after {
+  content: ":";
 }
 
 .decision-note {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .decision-link {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   font-size: 0.86rem;
 }
 
 .ext-link {
   font-weight: 600;
 }
-
-@media (min-width: 34rem) {
-  .flight-card {
-    padding: 1.15rem;
-  }
-}
-

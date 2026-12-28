@@ -14,7 +14,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 - [ ] Area 53 — DUMBO or East Williamsburg
 - [ ] 9/11 Museum — World Trade Center, FiDi
 - [ ] Chelsea Flea or Artists & Fleas — Brooklyn Flea substitutes
-- [ ] Wingate Park calisthenics — Brooklyn Ave & Rutland Rd, Brooklyn
+- [ ] Wingate Park calisthenics with Everett and Sam: Brooklyn Ave & Rutland Rd, Brooklyn, flexible day and time
 - [ ] Miffy and Hello Kitty statues — 17 State St near Battery Park
 - [ ] Bathhouse or AIRE Ancient Baths — pick one spa
 - [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo

@@ -125,11 +125,10 @@ const TRIP = {
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
       theme: "Choose city, BAPS, or Niagara",
-      notes: "City remains the primary plan. BAPS is easiest today if Niagara is skipped. Niagara only fits as a flight-based day trip or a Jan 4-5 overnight, and that overnight conflicts with BAPS. Niagara transport needs advance booking.",
+      notes: "City remains the primary plan. BAPS is easiest today if Niagara is skipped. Niagara only fits as a flight-based day trip or a Jan 4-5 overnight, and that overnight conflicts with BAPS. Niagara transport needs advance booking. Wingate Park calisthenics with Everett and Sam has no fixed time.",
       checklist: [
         { t: "08:00", task: "Start the pre-chosen module: city, BAPS, or Niagara." },
         { t: "08:30", task: "City plan: confirm timed tickets and head toward Brooklyn.", choice: "city" },
-        { t: "09:30", task: "City plan: train or ride to Wingate Park for outdoor calisthenics; skip it if weather makes the bars unusable.", choice: "city" },
         { t: "08:30", task: "BAPS plan: leave for Robbinsville; allow roughly 2-2.5 hours door-to-door each way.", choice: "baps" },
         { t: "08:30", task: "Niagara plan: use a flight-based module or start the overnight; land travel is too slow for a day trip.", choice: "niagara" },
         { t: "11:00", task: "Visit BAPS Akshardham; it is open 9 AM-7:30 PM and closed Tuesdays.", choice: "baps" },
@@ -268,10 +267,10 @@ const TRIP = {
     },
     {
       id: "wingate-park-calisthenics",
-      title: "Wingate Park calisthenics",
+      title: "Wingate Park calisthenics with Everett and Sam",
       area: "East Flatbush, Brooklyn",
       bucket: "want",
-      note: "Well known in NYC street-workout culture; Team Wingate trained here. NYC Parks lists fitness equipment at Brooklyn Ave & Rutland Rd. Outdoor and weather dependent.",
+      note: "With Everett and Sam. Flexible day and time. Well known in NYC street-workout culture; Team Wingate trained here. NYC Parks lists fitness equipment at Brooklyn Ave & Rutland Rd. Outdoor and weather dependent.",
       url: "https://www.nycgovparks.org/parks/wingate-park",
       reservation: false
     },
