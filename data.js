@@ -411,32 +411,33 @@ const TRIP = {
       name: "Able Carry Daily Plus",
       volume: "21L",
       dimensions: "9 in × 14 in × 22 in max",
-      note: "One-bag limit for 6 nights in winter NYC (Dec 31 – Jan 6). Wear bulkiest layers on the flight and pack clothes in one compression cube."
+      note: "5-day one-bag winter NYC list. Wear shoes, pants, and midlayer on the flight; pack the Uniqlo packable down jacket in its pouch and clothes in one compression cube."
     },
     groups: [
       {
         id: "wear",
         label: "Wear on the plane",
-        note: "Keeps ~10L of winter bulk out of the backpack.",
+        note: "Keeps bulky winter gear out of the 21L pack.",
         items: [
-          { id: "winter-coat", item: "Insulated winter coat", qty: "1", note: "Windproof puffer or parka; stuff beanie and gloves in pockets.", wear: true },
-          { id: "plane-midlayer", item: "Warm midlayer (hoodie, fleece, or sweater)", qty: "1", note: "Worn over a base tee on the flight.", wear: true },
+          { id: "plane-midlayer", item: "Warm midlayer (hoodie, fleece, or sweater)", qty: "1", note: "Layer over a base tee; pairs under the Uniqlo down in NYC.", wear: true },
+          { id: "plane-shell", item: "Light wind/rain shell", qty: "1", note: "Blocks NYC wind over the Uniqlo packable down.", wear: true, optional: true },
           { id: "plane-pants", item: "Everyday travel pants or dark jeans", qty: "1", note: "Re-wear across city days.", wear: true },
           { id: "winter-shoes", item: "Weatherproof walking shoes or boots", qty: "1 pair", note: "Broken-in for 15k+ steps/day and winter slush.", wear: true },
-          { id: "beanie-gloves", item: "Beanie and windproof gloves", qty: "1 set", note: "Carry in coat pockets for arrival and NYE midnight.", wear: true }
+          { id: "beanie-gloves", item: "Beanie and windproof gloves", qty: "1 set", note: "Keep in pockets for arrival and NYE midnight.", wear: true }
         ]
       },
       {
         id: "clothes",
-        label: "Clothes (1 compression cube)",
-        note: "Re-wearable layers for 25–40°F weather; sink-wash or laundry if needed.",
+        label: "Clothes (1 compression cube + down pouch)",
+        note: "5-day winter capsule for 25–40°F weather.",
         items: [
+          { id: "uniqlo-down", item: "Uniqlo packable down jacket", qty: "1", note: "Compressed in its stuff sack (~1L); layer over thermals and hoodie in NYC." },
           { id: "extra-pants", item: "Second pair of versatile pants", qty: "1", note: "2 pairs total including the pair worn on the flight." },
           { id: "thermals", item: "Thermal base layer (top + bottom)", qty: "1 set", note: "Merino or Heattech for NYE midnight and outdoor walks." },
-          { id: "tops", item: "Breathable tees or long-sleeves", qty: "4", note: "Merino or quick-dry layers to wear under midlayers." },
+          { id: "tops", item: "Breathable tees or long-sleeves", qty: "3", note: "Plus 1 worn on the flight (4 total); merino or quick-dry." },
           { id: "dinner-layer", item: "Second midlayer or button-down", qty: "1", note: "Light sweater or overshirt for dinners." },
-          { id: "underwear", item: "Underwear", qty: "6", note: "Plus 1 worn on the flight." },
-          { id: "wool-socks", item: "Warm wool socks", qty: "5 pairs", note: "Plus 1 pair worn on the flight." },
+          { id: "underwear", item: "Underwear", qty: "5", note: "Plus 1 worn on the flight." },
+          { id: "wool-socks", item: "Warm wool socks", qty: "4 pairs", note: "Plus 1 pair worn on the flight." },
           { id: "neck-gaiter", item: "Thin scarf or neck gaiter", qty: "1", note: "Packs flat; big warmth upgrade in NYC wind." },
           { id: "sleepwear", item: "Compact sleepwear (tee + shorts/joggers)", qty: "1 set", note: "Can double as indoor loungewear." }
         ]
