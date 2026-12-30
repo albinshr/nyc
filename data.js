@@ -411,78 +411,87 @@ const TRIP = {
       name: "Able Carry Daily Plus",
       volume: "21L",
       dimensions: "9 in × 14 in × 22 in max",
-      note: "5-day one-bag winter NYC list. Wear shoes, pants, and midlayer on the flight; pack the Uniqlo packable down jacket in its pouch and clothes in one compression cube."
+      note: "5-day one-bag winter NYC list (~16.5L packed, ~4.5L spare). Wear shoes, pants, midlayer, and shell on the flight; pack the Uniqlo packable down jacket in its pouch and clothes in one compression cube."
+    },
+    weather: {
+      summary: "32–45°F · Sunny most days, Sat Jan 2 light rain/snow, 10–16 mph N wind",
+      note: "NYE midnight ~35°F (clear). Sat Jan 2 has rain/snow (34–43°F, 13–16 mph N wind) — Uniqlo down is not waterproof, so bring a rain shell or compact umbrella and water-resistant shoes. Sun–Tue 32–42°F and sunny."
     },
     groups: [
       {
         id: "wear",
         label: "Wear on the plane",
-        note: "Keeps bulky winter gear out of the 21L pack.",
+        note: "Keeps bulky winter gear out of the 21L pack. Only 1 pair of shoes for the whole trip.",
         items: [
-          { id: "plane-midlayer", item: "Warm midlayer (hoodie, fleece, or sweater)", qty: "1", note: "Layer over a base tee; pairs under the Uniqlo down in NYC.", wear: true },
-          { id: "plane-shell", item: "Light wind/rain shell", qty: "1", note: "Blocks NYC wind over the Uniqlo packable down.", wear: true, optional: true },
+          { id: "plane-shell", item: "Waterproof wind/rain shell", qty: "1", note: "Essential over Uniqlo down for Sat Jan 2 rain/snow and 15 mph N wind.", wear: true },
+          { id: "plane-midlayer", item: "Warm midlayer (hoodie, fleece, or sweater)", qty: "1", note: "Wear over a base tee on the flight; layers under the Uniqlo down.", wear: true },
           { id: "plane-pants", item: "Everyday travel pants or dark jeans", qty: "1", note: "Re-wear across city days.", wear: true },
-          { id: "winter-shoes", item: "Weatherproof walking shoes or boots", qty: "1 pair", note: "Broken-in for 15k+ steps/day and winter slush.", wear: true },
-          { id: "beanie-gloves", item: "Beanie and windproof gloves", qty: "1 set", note: "Keep in pockets for arrival and NYE midnight.", wear: true }
+          { id: "winter-shoes", item: "Water-resistant walking shoes or boots (only pair)", qty: "1 pair", note: "Broken-in for 15k+ steps/day and Sat Jan 2 wet streets/slush.", wear: true },
+          { id: "beanie-gloves", item: "Beanie and windproof gloves", qty: "1 set", note: "Keep in pockets for 35°F NYE midnight and 32°F Sun night.", wear: true }
         ]
       },
       {
         id: "clothes",
         label: "Clothes (1 compression cube + down pouch)",
-        note: "5-day winter capsule for 25–40°F weather.",
+        note: "5-day winter capsule for 32–45°F weather (~9L total).",
         items: [
-          { id: "uniqlo-down", item: "Uniqlo packable down jacket", qty: "1", note: "Compressed in its stuff sack (~1L); layer over thermals and hoodie in NYC." },
+          { id: "uniqlo-down", item: "Uniqlo packable down jacket", qty: "1", note: "Compressed in its stuff sack (~1.2L); layer under shell on windy/wet days." },
           { id: "extra-pants", item: "Second pair of versatile pants", qty: "1", note: "2 pairs total including the pair worn on the flight." },
-          { id: "thermals", item: "Thermal base layer (top + bottom)", qty: "1 set", note: "Merino or Heattech for NYE midnight and outdoor walks." },
+          { id: "thermals", item: "Thermal base layer (top + bottom)", qty: "1 set", note: "Uniqlo Heattech or merino for 35°F NYE midnight and 32°F Sun night." },
           { id: "tops", item: "Breathable tees or long-sleeves", qty: "3", note: "Plus 1 worn on the flight (4 total); merino or quick-dry." },
-          { id: "dinner-layer", item: "Second midlayer or button-down", qty: "1", note: "Light sweater or overshirt for dinners." },
-          { id: "underwear", item: "Underwear", qty: "5", note: "Plus 1 worn on the flight." },
-          { id: "wool-socks", item: "Warm wool socks", qty: "4 pairs", note: "Plus 1 pair worn on the flight." },
-          { id: "neck-gaiter", item: "Thin scarf or neck gaiter", qty: "1", note: "Packs flat; big warmth upgrade in NYC wind." },
-          { id: "sleepwear", item: "Compact sleepwear (tee + shorts/joggers)", qty: "1 set", note: "Can double as indoor loungewear." }
+          { id: "dinner-layer", item: "Second midlayer, overshirt, or button-down", qty: "1", note: "For dinners or going out." },
+          { id: "underwear", item: "Underwear", qty: "5", note: "Plus 1 worn on the flight (6 total)." },
+          { id: "wool-socks", item: "Warm merino wool socks", qty: "4 pairs", note: "Plus 1 pair worn on the flight; wool stays warm if shoes get damp Sat." },
+          { id: "neck-gaiter", item: "Thin scarf or neck gaiter", qty: "1", note: "Packs flat; blocks 10–16 mph N wind." },
+          { id: "sleepwear", item: "Compact sleepwear (tee + shorts/joggers)", qty: "1 set", note: "Doubles as indoor loungewear at Matthew's place." }
         ]
       },
       {
         id: "activities",
-        label: "Trip activities",
-        note: "Compact gear tied to planned stops.",
+        label: "Weather & trip gear",
+        note: "Compact gear for Sat rain/snow and planned NYC stops.",
         items: [
-          { id: "swimsuit", item: "Quick-dry swimsuit", qty: "1", note: "For Bathhouse or AIRE Ancient Baths." },
-          { id: "workout-kit", item: "Athletic layer for calisthenics", qty: "1 set", note: "For Wingate Park with Everett and Sam; double up with thermals." },
+          { id: "umbrella", item: "Compact travel umbrella", qty: "1", note: "Backup for Sat Jan 2 rain/snow to keep Uniqlo down dry.", optional: true },
+          { id: "swimsuit", item: "Quick-dry swim trunks", qty: "1", note: "For Bathhouse or AIRE Ancient Baths." },
+          { id: "workout-kit", item: "Athletic layer for calisthenics", qty: "1 set", note: "For Wingate Park with Everett and Sam (40°F — layer over thermals)." },
           { id: "grip-gloves", item: "Thin workout / grip gloves", qty: "1 pair", note: "Cold metal bars at Wingate Park.", optional: true },
-          { id: "hand-warmers", item: "Disposable hand warmers", qty: "3 pairs", note: "Pack flat; helpful for midnight outdoors on Dec 31." },
-          { id: "packable-tote", item: "Foldable tote bag", qty: "1", note: "For Thirteen Crosby, Artists & Fleas, or Chinatown pickups." }
+          { id: "hand-warmers", item: "Disposable hand warmers", qty: "3 pairs", note: "Pack flat; helpful for 35°F midnight outdoors on Dec 31." },
+          { id: "packable-tote", item: "Foldable tote bag", qty: "1", note: "For Thirteen Crosby, Artists & Fleas, or Chinatown pickups." },
+          { id: "wet-dry-bag", item: "Zip bag / small laundry bag", qty: "2", note: "For dirty clothes and wet swim trunks after the spa." }
         ]
       },
       {
         id: "toiletries",
-        label: "Toiletries (TSA 3-1-1 quart bag)",
+        label: "Toiletries & grooming (TSA 3-1-1 quart bag)",
         note: "All liquids 3.4 oz / 100 mL or under.",
         items: [
-          { id: "dental", item: "Toothbrush and travel toothpaste", qty: "1 set", note: null },
+          { id: "dental", item: "Toothbrush, travel toothpaste, and floss", qty: "1 set", note: null },
           { id: "deodorant", item: "Travel deodorant", qty: "1", note: null },
-          { id: "lip-lotion", item: "Lip balm and travel moisturizer", qty: "1 set", note: "Cold NYC wind and dry indoor heat." },
+          { id: "shave-kit", item: "Travel razor or compact trimmer + mini shave gel", qty: "1 set", note: "Keep blades TSA-compliant (cartridge razor or electric trimmer)." },
+          { id: "lip-lotion", item: "Lip balm and travel face/hand moisturizer", qty: "1 set", note: "Cold wind and dry NYC radiator heat." },
           { id: "skincare", item: "Face wash / daily skincare (travel size)", qty: "1 set", note: "Decant into mini tubes to save space." },
-          { id: "meds", item: "Medications, pain reliever, bandages", qty: "1 pouch", note: "Include small hand sanitizer." },
-          { id: "laundry-sheets", item: "Dry laundry detergent sheets", qty: "3 sheets", note: "Flat, zero liquid; backup for a mid-trip wash." },
+          { id: "hair-product", item: "Travel hair product + comb", qty: "1 set", note: "Under 3.4 oz.", optional: true },
+          { id: "meds", item: "Meds, ibuprofen, bandages, nail clippers, sanitizer", qty: "1 pouch", note: "Include a pocket pack of tissues for cold-wind sniffles." },
+          { id: "laundry-sheets", item: "Dry laundry detergent sheets", qty: "3 sheets", note: "Flat, zero liquid; backup for a mid-trip sink wash." },
           { id: "eyewear", item: "Contacts + travel solution / glasses", qty: "1 set", note: null, optional: true }
         ]
       },
       {
         id: "tech",
-        label: "Tech and flight",
+        label: "Tech & flight",
         note: "Fits the Able Carry front organizer and laptop sleeve.",
         items: [
-          { id: "phone-cable", item: "Phone and USB-C charging cable", qty: "1 set", note: null },
-          { id: "gan-charger", item: "Compact multi-port GaN wall charger", qty: "1", note: "One brick for all devices." },
+          { id: "phone-cable", item: "Phone and charging cable", qty: "1 set", note: null },
+          { id: "gan-charger", item: "Compact multi-port GaN wall charger", qty: "1", note: "One brick for phone, earbuds, and power bank." },
           { id: "power-bank", item: "Power bank (10,000 mAh)", qty: "1", note: "Cold weather drains phone batteries fast on NYE." },
           { id: "earbuds", item: "Earbuds or compact headphones", qty: "1", note: "For the 5–6 hr SEA ↔ EWR flights." },
+          { id: "sunglasses", item: "Sunglasses", qty: "1", note: "Sunny winter days forecast Thu, Fri, Sun, Mon, and Tue." },
           { id: "laptop", item: "Laptop + charger", qty: "1", note: "Only if needed; takes weight in a 21L bag.", optional: true }
         ]
       },
       {
         id: "essentials",
-        label: "Documents and pocket essentials",
+        label: "Documents & pocket essentials",
         note: "Keep in the top quick-access pocket.",
         items: [
           { id: "photo-id", item: "REAL ID / driver's license or passport", qty: "1", note: "Required for TSA at SEA and EWR." },

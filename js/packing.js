@@ -77,6 +77,7 @@
 
   const packing = TRIP.packing;
   const bag = packing.bag || {};
+  const weather = packing.weather || null;
   const baseGroups = Array.isArray(packing.groups) ? packing.groups : [];
 
   if (bag.name || bag.dimensions || bag.note) {
@@ -87,6 +88,12 @@
     if (bag.dimensions) bagHead.appendChild(el("span", "pack-bag-dims", bag.dimensions));
     bagCard.appendChild(bagHead);
     if (bag.note) bagCard.appendChild(el("p", "pack-bag-note", bag.note));
+    if (weather && (weather.summary || weather.note)) {
+      const weatherBox = el("div", "pack-weather");
+      if (weather.summary) weatherBox.appendChild(el("p", "pack-weather-summary", "Forecast: " + weather.summary));
+      if (weather.note) weatherBox.appendChild(el("p", "pack-bag-note", weather.note));
+      bagCard.appendChild(weatherBox);
+    }
     app.appendChild(bagCard);
   }
 
