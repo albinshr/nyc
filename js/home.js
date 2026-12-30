@@ -192,8 +192,14 @@
       desc: "Everything we might do — the parking lot, not the plan.",
     },
     {
-      href: "booking.html",
+      href: "packing.html",
       index: "03",
+      title: "Packing",
+      desc: "One-bag winter list for the Able Carry Daily Plus (21L).",
+    },
+    {
+      href: "booking.html",
+      index: "04",
       title: "Book time",
       desc: "Open windows for people to claim time with Albin.",
     },

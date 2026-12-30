@@ -10,7 +10,7 @@ Live site: <https://albinshr.github.io/nyc/>
 - [Things I want to do](things-i-want-to-do.md): checklist for activities, food, and ideas.
 - [Agent notes](AGENTS.md): rules for future edits.
 - [Build tracker](TRACKING.md): workstreams, data contract, and verification steps.
-- [Home](index.html), [Days](days.html), [Ideas](ideas.html), [Book](booking.html), and [Jobs](jobs.html): static site pages.
+- [Home](index.html), [Days](days.html), [Ideas](ideas.html), [Pack](packing.html), [Book](booking.html), and [Jobs](jobs.html): static site pages.
 - `data.js`: structured trip data used by the site.
 - `jobs-data.js`: structured company targets, priority tiers, and application waves used by the Jobs page.
 - `styles.css`, `css/`, and `js/`: shared styles, page styles, and page scripts.

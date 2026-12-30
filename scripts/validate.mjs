@@ -10,6 +10,7 @@ const requiredFiles = [
   "index.html",
   "days.html",
   "ideas.html",
+  "packing.html",
   "booking.html",
   "jobs.html",
   "data.js",
@@ -18,19 +19,21 @@ const requiredFiles = [
   "css/home.css",
   "css/days.css",
   "css/ideas.css",
+  "css/packing.css",
   "css/booking.css",
   "css/jobs.css",
   "js/home.js",
   "js/days.js",
   "js/ideas.js",
+  "js/packing.js",
   "js/booking.js",
   "js/jobs.js",
   "js/movable.js",
   "api/worker/index.js"
 ];
 
-const htmlFiles = ["index.html", "days.html", "ideas.html", "booking.html", "jobs.html"];
-const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js", "js/booking.js", "js/jobs.js", "js/movable.js"];
+const htmlFiles = ["index.html", "days.html", "ideas.html", "packing.html", "booking.html", "jobs.html"];
+const pageScripts = ["js/home.js", "js/days.js", "js/ideas.js", "js/packing.js", "js/booking.js", "js/jobs.js", "js/movable.js"];
 const requiredTripKeys = [
   "title",
   "dates",
@@ -42,7 +45,8 @@ const requiredTripKeys = [
   "days",
   "ideas",
   "booking",
-  "sideTrips"
+  "sideTrips",
+  "packing"
 ];
 const requiredBookingSlotFields = ["id", "date", "day", "time", "area"];
 const requiredJobFields = ["id", "name", "priority", "wave", "field", "location", "why", "url"];
@@ -202,6 +206,46 @@ function validateData() {
   }
 
   validateWorkerSlots(trip);
+
+  if ("packing" in trip && trip.packing !== undefined) {
+    if (!isRecord(trip.packing)) {
+      errors.push("data.js: \"packing\" must be an object");
+    } else if (!Array.isArray(trip.packing.groups) || trip.packing.groups.length === 0) {
+      errors.push("data.js: packing.groups must be a non-empty array");
+    } else {
+      const packItemIds = new Set();
+      trip.packing.groups.forEach((group, groupIndex) => {
+        const gLabel = `data.js: packing.groups[${groupIndex}]`;
+        if (!isRecord(group)) {
+          errors.push(`${gLabel} must be an object`);
+          return;
+        }
+        if (typeof group.label !== "string" || group.label.trim() === "") {
+          errors.push(`${gLabel}.label must be a non-empty string`);
+        }
+        if (!Array.isArray(group.items) || group.items.length === 0) {
+          errors.push(`${gLabel}.items must be a non-empty array`);
+          return;
+        }
+        group.items.forEach((entry, itemIndex) => {
+          const iLabel = `${gLabel}.items[${itemIndex}]`;
+          if (!isRecord(entry)) {
+            errors.push(`${iLabel} must be an object`);
+            return;
+          }
+          if (typeof entry.id !== "string" || entry.id.trim() === "") {
+            errors.push(`${iLabel}.id must be a non-empty string`);
+          } else {
+            if (packItemIds.has(entry.id)) errors.push(`${iLabel}.id duplicates an earlier item id`);
+            packItemIds.add(entry.id);
+          }
+          if (typeof entry.item !== "string" || entry.item.trim() === "") {
+            errors.push(`${iLabel}.item must be a non-empty string`);
+          }
+        });
+      });
+    }
+  }
 
   if (!Array.isArray(trip.days)) return;
 

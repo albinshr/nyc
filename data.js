@@ -405,5 +405,91 @@ const TRIP = {
       note: "Winter boat attractions are closed. No flight, hotel, or ground transport is booked.",
       url: "https://www.niagarafallsusa.com/planning-tools/transportation/"
     }
-  ]
+  ],
+  packing: {
+    bag: {
+      name: "Able Carry Daily Plus",
+      volume: "21L",
+      dimensions: "9 in × 14 in × 22 in max",
+      note: "One-bag limit for 6 nights in winter NYC (Dec 31 – Jan 6). Wear bulkiest layers on the flight and pack clothes in one compression cube."
+    },
+    groups: [
+      {
+        id: "wear",
+        label: "Wear on the plane",
+        note: "Keeps ~10L of winter bulk out of the backpack.",
+        items: [
+          { id: "winter-coat", item: "Insulated winter coat", qty: "1", note: "Windproof puffer or parka; stuff beanie and gloves in pockets.", wear: true },
+          { id: "plane-midlayer", item: "Warm midlayer (hoodie, fleece, or sweater)", qty: "1", note: "Worn over a base tee on the flight.", wear: true },
+          { id: "plane-pants", item: "Everyday travel pants or dark jeans", qty: "1", note: "Re-wear across city days.", wear: true },
+          { id: "winter-shoes", item: "Weatherproof walking shoes or boots", qty: "1 pair", note: "Broken-in for 15k+ steps/day and winter slush.", wear: true },
+          { id: "beanie-gloves", item: "Beanie and windproof gloves", qty: "1 set", note: "Carry in coat pockets for arrival and NYE midnight.", wear: true }
+        ]
+      },
+      {
+        id: "clothes",
+        label: "Clothes (1 compression cube)",
+        note: "Re-wearable layers for 25–40°F weather; sink-wash or laundry if needed.",
+        items: [
+          { id: "extra-pants", item: "Second pair of versatile pants", qty: "1", note: "2 pairs total including the pair worn on the flight." },
+          { id: "thermals", item: "Thermal base layer (top + bottom)", qty: "1 set", note: "Merino or Heattech for NYE midnight and outdoor walks." },
+          { id: "tops", item: "Breathable tees or long-sleeves", qty: "4", note: "Merino or quick-dry layers to wear under midlayers." },
+          { id: "dinner-layer", item: "Second midlayer or button-down", qty: "1", note: "Light sweater or overshirt for dinners." },
+          { id: "underwear", item: "Underwear", qty: "6", note: "Plus 1 worn on the flight." },
+          { id: "wool-socks", item: "Warm wool socks", qty: "5 pairs", note: "Plus 1 pair worn on the flight." },
+          { id: "neck-gaiter", item: "Thin scarf or neck gaiter", qty: "1", note: "Packs flat; big warmth upgrade in NYC wind." },
+          { id: "sleepwear", item: "Compact sleepwear (tee + shorts/joggers)", qty: "1 set", note: "Can double as indoor loungewear." }
+        ]
+      },
+      {
+        id: "activities",
+        label: "Trip activities",
+        note: "Compact gear tied to planned stops.",
+        items: [
+          { id: "swimsuit", item: "Quick-dry swimsuit", qty: "1", note: "For Bathhouse or AIRE Ancient Baths." },
+          { id: "workout-kit", item: "Athletic layer for calisthenics", qty: "1 set", note: "For Wingate Park with Everett and Sam; double up with thermals." },
+          { id: "grip-gloves", item: "Thin workout / grip gloves", qty: "1 pair", note: "Cold metal bars at Wingate Park.", optional: true },
+          { id: "hand-warmers", item: "Disposable hand warmers", qty: "3 pairs", note: "Pack flat; helpful for midnight outdoors on Dec 31." },
+          { id: "packable-tote", item: "Foldable tote bag", qty: "1", note: "For Thirteen Crosby, Artists & Fleas, or Chinatown pickups." }
+        ]
+      },
+      {
+        id: "toiletries",
+        label: "Toiletries (TSA 3-1-1 quart bag)",
+        note: "All liquids 3.4 oz / 100 mL or under.",
+        items: [
+          { id: "dental", item: "Toothbrush and travel toothpaste", qty: "1 set", note: null },
+          { id: "deodorant", item: "Travel deodorant", qty: "1", note: null },
+          { id: "lip-lotion", item: "Lip balm and travel moisturizer", qty: "1 set", note: "Cold NYC wind and dry indoor heat." },
+          { id: "skincare", item: "Face wash / daily skincare (travel size)", qty: "1 set", note: "Decant into mini tubes to save space." },
+          { id: "meds", item: "Medications, pain reliever, bandages", qty: "1 pouch", note: "Include small hand sanitizer." },
+          { id: "laundry-sheets", item: "Dry laundry detergent sheets", qty: "3 sheets", note: "Flat, zero liquid; backup for a mid-trip wash." },
+          { id: "eyewear", item: "Contacts + travel solution / glasses", qty: "1 set", note: null, optional: true }
+        ]
+      },
+      {
+        id: "tech",
+        label: "Tech and flight",
+        note: "Fits the Able Carry front organizer and laptop sleeve.",
+        items: [
+          { id: "phone-cable", item: "Phone and USB-C charging cable", qty: "1 set", note: null },
+          { id: "gan-charger", item: "Compact multi-port GaN wall charger", qty: "1", note: "One brick for all devices." },
+          { id: "power-bank", item: "Power bank (10,000 mAh)", qty: "1", note: "Cold weather drains phone batteries fast on NYE." },
+          { id: "earbuds", item: "Earbuds or compact headphones", qty: "1", note: "For the 5–6 hr SEA ↔ EWR flights." },
+          { id: "laptop", item: "Laptop + charger", qty: "1", note: "Only if needed; takes weight in a 21L bag.", optional: true }
+        ]
+      },
+      {
+        id: "essentials",
+        label: "Documents and pocket essentials",
+        note: "Keep in the top quick-access pocket.",
+        items: [
+          { id: "photo-id", item: "REAL ID / driver's license or passport", qty: "1", note: "Required for TSA at SEA and EWR." },
+          { id: "cards-cash", item: "Tap-to-pay cards + small cash", qty: "1 wallet", note: "Tap card/phone for OMNY subway; cash for Chinatown spots." },
+          { id: "boarding-pass", item: "United boarding pass (conf. M9FTJJ)", qty: "1", note: "Save offline screenshot on phone." },
+          { id: "water-bottle", item: "Slim reusable water bottle", qty: "1", note: "Empty through TSA; fits Able Carry's internal bottle sleeve." }
+        ]
+      }
+    ]
+  }
 };
