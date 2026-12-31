@@ -9,12 +9,14 @@ Use `- [ ]` for open items and `- [x]` for done items.
 ## Want to do
 
 - [ ] Museum of the Moving Image — Astoria, Queens
+- [ ] The Met — Metropolitan Museum of Art, Upper East Side
 - [ ] Mercer Labs interactive museum — FiDi, Manhattan
 - [ ] Mosaic Turkish lamp workshop — DUMBO or East Williamsburg
 - [ ] Area 53 — DUMBO or East Williamsburg
 - [ ] 9/11 Museum — World Trade Center, FiDi
 - [ ] Chelsea Flea or Artists & Fleas — Brooklyn Flea substitutes
 - [ ] Wingate Park calisthenics with Everett and Sam: Brooklyn Ave & Rutland Rd, Brooklyn, flexible day and time
+- [ ] Bother Will (friend) and use his sauna — flexible day and time
 - [ ] Miffy and Hello Kitty statues — 17 State St near Battery Park
 - [ ] Bathhouse or AIRE Ancient Baths — pick one spa
 - [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo
@@ -23,6 +25,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 ## Food and drink
 
 - [ ] Chinatown food crawl
+- [ ] Uncle Sam's Pizza — Manhattan
 
 ## Maybe
 

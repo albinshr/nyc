@@ -107,15 +107,15 @@ const TRIP = {
       day: "Sunday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Lower Manhattan tickets",
-      notes: "Mercer Labs and the 9/11 Museum are close together in FiDi. Both need advance or timed tickets; confirm exact holiday hours before booking.",
+      theme: "Flea market, Uncle Sam's Pizza, The Met, and FiDi",
+      notes: "Sunday morning starts with a Manhattan flea market, Uncle Sam's Pizza, and The Met. Mercer Labs and the 9/11 Museum are close together in FiDi for the afternoon if timed tickets are booked; confirm exact holiday hours before going.",
       checklist: [
-        { t: "09:15", task: "Arrive in the World Trade Center area." },
-        { t: "09:30", task: "Visit the 9/11 Museum if timed tickets are booked." },
-        { t: "12:30", task: "Walk the outdoor memorial plaza and break for lunch." },
-        { t: "14:00", task: "Visit Mercer Labs at 21 Dey St if timed tickets are booked." },
-        { t: "16:00", task: "Walk toward Battery Park; use the statues as a backup if they were missed on Jan 1." },
-        { t: "18:30", task: "Dinner in FiDi, Chinatown, or near lodging." }
+        { t: "09:30", task: "Browse a Manhattan flea market (Chelsea Flea or Sunday flea market)." },
+        { t: "11:30", task: "Stop for a slice or early lunch at Uncle Sam's Pizza in Manhattan." },
+        { t: "12:30", task: "Visit The Met (Metropolitan Museum of Art, Upper East Side)." },
+        { t: "15:30", task: "Head downtown to FiDi for the 9/11 Museum or Mercer Labs at 21 Dey St if timed tickets are booked, or walk the outdoor 9/11 Memorial plaza." },
+        { t: "17:00", task: "Walk toward Battery Park; use the statues as a backup if they were missed on Jan 1." },
+        { t: "18:30", task: "Dinner in FiDi, Chinatown, or near lodging — or meet up to bother Will (friend) and use his sauna." }
       ]
     },
     {
@@ -191,6 +191,15 @@ const TRIP = {
       bucket: "want",
       note: "Normal hours are Thu 2-6, Fri 2-8, and Sat-Sun 11-6; closed Mon-Wed. Jan 2 or Jan 3 are the safe trip days, subject to holiday hours.",
       url: "https://movingimage.org/visit/",
+      reservation: false
+    },
+    {
+      id: "the-met",
+      title: "The Met",
+      area: "Upper East Side, Manhattan",
+      bucket: "want",
+      note: "Metropolitan Museum of Art on Fifth Ave. Planned for Sunday Jan 3 after the flea market and Uncle Sam's Pizza.",
+      url: "https://www.metmuseum.org/visit",
       reservation: false
     },
     {
@@ -275,6 +284,15 @@ const TRIP = {
       reservation: false
     },
     {
+      id: "bother-will",
+      title: "Bother Will (friend) — use his sauna",
+      area: "New York",
+      bucket: "want",
+      note: "Meet up with Will and use his sauna. Flexible day and time; easy to slot into Sunday Jan 3 evening or another open window.",
+      url: null,
+      reservation: false
+    },
+    {
       id: "battery-park-statues",
       title: "Miffy and Hello Kitty statues",
       area: "Battery Park, Manhattan",
@@ -307,6 +325,15 @@ const TRIP = {
       area: "Chinatown, Manhattan",
       bucket: "food",
       note: "Flexible neighborhood walk and meal stop. Safer Jan 1 option because it does not depend on a museum holiday schedule.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "uncle-sams-pizza",
+      title: "Uncle Sam's Pizza",
+      area: "Manhattan",
+      bucket: "food",
+      note: "Planned for Sunday Jan 3 between the flea market and The Met.",
       url: null,
       reservation: false
     },
