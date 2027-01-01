@@ -93,7 +93,8 @@ const TRIP = {
         "American Museum of Natural History is open 10 AM-5:30 PM on Jan 1 if you want an early indoor museum",
         "NYPL Stephen A. Schwarzman Building (476 5th Ave) — free holiday tours + Astor Hall tree up through Jan 4",
         "Coney Island Frost Fest at Luna Park — final day Jan 1, sideshow + retro arcade (far out in Brooklyn)",
-        "Coney Island Polar Bear Plunge (Jan 1 afternoon)"
+        "Coney Island Polar Bear Plunge (Jan 1 afternoon)",
+        "Pizza: grab a slice at Joe's Pizza (7 Carmine St, open daily) or Prince Street Pizza on the way to the High Line — Ceres is closed Jan 1"
       ]
     },
     {
@@ -109,7 +110,7 @@ const TRIP = {
         { t: "13:30", task: "Lunch in Astoria." },
         { t: "15:00", task: "Artists & Fleas Williamsburg (70 N 7th St, indoors 11 AM-7 PM)." },
         { t: "16:30", task: "Pick up disposable/film cameras at Kubus Photo (Williamsburg)." },
-        { t: "18:00", task: "Dinner in Williamsburg or near lodging." }
+        { t: "18:00", task: "Pizza dinner at L'Industrie (254 S 2nd St, Williamsburg) — the burrata & fig jam + bacon slices are must-orders." }
       ],
       suggestions: [
         "Genesis House First Snow Exhibition — free immersive winter art installation with real-time snowfall & Korean cultural programming (Meatpacking, Tue-Sun 10 AM-5 PM, closed Mon; runs through Feb 2027)",
@@ -130,16 +131,18 @@ const TRIP = {
       checklist: [
         { t: "10:00", task: "Grand Bazaar NYC (100 W 77th St, Sun 10 AM-5 PM) for vintage/disposable cameras." },
         { t: "11:00", task: "American Museum of Natural History (CPW & 79th St, open 10 AM-5:30 PM)." },
-        { t: "13:00", task: "Walk Central Park via Belvedere Castle (free view) + Uncle Sam's Pizza." },
+        { t: "13:00", task: "Walk Central Park via Belvedere Castle (free view) — grab slices first at Mama's Too (2750 Broadway, near AMNH; the pepperoni square is a must)." },
         { t: "14:00", task: "The Met (Fifth Ave, open 10 AM-5 PM)." },
         { t: "16:30", task: "Sunset drink/coffee at MO Lounge (Mandarin Oriental 35th fl, Columbus Circle)." },
         { t: "18:30", task: "Dinner or bother Will (friend) and use his sauna." }
       ],
       suggestions: [
         "Chelsea Flea (29 W 25th St, Sun 8 AM-5 PM) as an alternative camera flea market",
+        "Uncle Sam's Pizza (Manhattan) if you'd rather keep the original pizza plan — Mama's Too is the closer must-go pick near AMNH",
         "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) or 9/11 Museum in FiDi",
         "Top of the Rock (70th fl) if you want a paid open-air Central Park deck",
-        "Note: Columbus Circle Holiday Market already closed Dec 31 (Bryant Park Winter Village shops close tonight Jan 3)"
+        "Note: Columbus Circle Holiday Market already closed Dec 31 (Bryant Park Winter Village shops close tonight Jan 3)",
+        "Pizza upgrade: Ceres (164 Mott St, Little Italy — nduja+burrata or vodka slice, open Sun 11 AM-9 PM) is open Sundays and closer to your FiDi evening plan if you skip Mama's Too"
       ]
     },
     {
@@ -155,13 +158,14 @@ const TRIP = {
         { t: "12:00", task: "Mosaic Turkish lamp workshop in DUMBO (195 Plymouth St, if booked)." },
         { t: "14:30", task: "Area 53 DUMBO (laser tag & mini bowling)." },
         { t: "16:30", task: "Wingate Park calisthenics with Everett & Sam (flexible time)." },
-        { t: "18:30", task: "Dinner in Brooklyn or near lodging." }
+        { t: "18:30", task: "Coal-fired pizza dinner at Ignazio's or Juliana's in DUMBO (right under the Brooklyn Bridge)." }
       ],
       suggestions: [
         "Swap whole day: BAPS Akshardham in NJ (open 9 AM-7:30 PM Mon, ~2-2.5 hr each way)",
         "Swap Mon-Tue: Niagara Falls flight/overnight (conflicts with BAPS & Tue city plan)",
         "9/11 Museum free Monday evening tickets (5:30-7 PM, released Mon 7 AM)",
-        "Brooklyn Cat Cafe (76 Montague St, Brooklyn Heights) — near DUMBO"
+        "Brooklyn Cat Cafe (76 Montague St, Brooklyn Heights) — near DUMBO",
+        "Backup pizza: L'Industrie West Village (104 Christopher St) if you end up on the Manhattan side"
       ]
     },
     {
@@ -178,13 +182,15 @@ const TRIP = {
         { t: "14:15", task: "Literatureland by Warby Parker (666 Broadway, 10 AM-6 PM) + Greene St flagship (121 Greene St) for glasses." },
         { t: "15:15", task: "SoHo/NoLita loop: Blue in Green (8 Greene St), Thirteen Crosby (4A Prince St), Aimé Leon Dore (224 Mulberry St)." },
         { t: "16:45", task: "Meow Parlour (43 Essex St, if reserved)." },
-        { t: "19:00", task: "Simple dinner & pack for early flight." }
+        { t: "18:00", task: "Pizza at Scarr's (35 Orchard St, LES — 1 block from Meow Parlour; open daily til 9:30 PM)." },
+        { t: "19:30", task: "Pack for early flight; keep rest of night simple." }
       ],
       suggestions: [
         "Roman and Williams Guild (53 Howard St) — design showroom, Japanese ceramics & café",
         "NYPL Rose Main Reading Room (476 5th Ave, free) or Morgan Library (225 Madison Ave)",
         "B&H Photo (420 9th Ave) for film/disposables if you still need any",
-        "Bother Will (friend) and use his sauna if missed on Sunday"
+        "Bother Will (friend) and use his sauna if missed on Sunday",
+        "Note: Ceres is closed Tuesdays — Scarr's is your pizza pick today"
       ]
     },
     {
@@ -448,11 +454,56 @@ const TRIP = {
       reservation: false
     },
     {
+      id: "ceres-pizza",
+      title: "Ceres",
+      area: "Little Italy, Manhattan",
+      bucket: "food",
+      note: "164 Mott St. Hype pizzeria with cracker-thin pies; must-orders are the nduja + burrata and vodka slices. Whole pies only, walk-in, order online for pickup. Closed Mondays-Tuesdays. Best fit: Sun Jan 3 or Mon Jan 4 evening.",
+      url: "https://www.ceresnyc.com/",
+      reservation: false
+    },
+    {
+      id: "lindustrie-pizza",
+      title: "L'Industrie Pizzeria",
+      area: "Williamsburg, Brooklyn",
+      bucket: "food",
+      note: "254 S 2nd St. Must-go NYC slice shop; burrata slice and fig jam + bacon are the signature orders. Perfect fit for Sat Jan 2 dinner in Williamsburg.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "mamas-too",
+      title: "Mama's Too!",
+      area: "Upper West Side, Manhattan",
+      bucket: "food",
+      note: "2750 Broadway near 106th St. Cult-favorite square slices (pepperoni cup slice is the one). Right by AMNH and Grand Bazaar on Sun Jan 3.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "scarrs-pizza",
+      title: "Scarr's Pizza",
+      area: "Lower East Side, Manhattan",
+      bucket: "food",
+      note: "35 Orchard St. Classic NYC slice counter, open daily until 9:30 PM. One block from Meow Parlour — perfect for Tue Jan 5.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "dumbo-coal-pizza",
+      title: "Ignazio's / Juliana's",
+      area: "DUMBO, Brooklyn",
+      bucket: "food",
+      note: "Coal-fired pizza right under the Brooklyn Bridge — either spot works for Mon Jan 4 dinner after the bridge walk. Juliana's has the bigger name; Ignazio's usually has the shorter line.",
+      url: null,
+      reservation: false
+    },
+    {
       id: "uncle-sams-pizza",
       title: "Uncle Sam's Pizza",
       area: "Manhattan",
       bucket: "food",
-      note: "Planned for Sunday Jan 3 between the flea market and The Met.",
+      note: "Original pizza pick for Sunday Jan 3. Exact location unverified — Mama's Too (near AMNH) or Ceres (Little Italy) are the closer must-go alternatives on the same day.",
       url: null,
       reservation: false
     },

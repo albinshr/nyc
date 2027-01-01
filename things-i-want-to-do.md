@@ -34,6 +34,11 @@ Use `- [ ]` for open items and `- [x]` for done items.
 
 - [ ] Chinatown food crawl
 - [ ] Uncle Sam's Pizza — Manhattan
+- [ ] Ceres — 164 Mott St, Little Italy (nduja + burrata or vodka pie; closed Mon-Tue)
+- [ ] L'Industrie Pizzeria — 254 S 2nd St, Williamsburg (burrata slice; Sat Jan 2 dinner)
+- [ ] Mama's Too! — 2750 Broadway, UWS (pepperoni square; right by AMNH on Sun Jan 3)
+- [ ] Scarr's Pizza — 35 Orchard St, LES (1 block from Meow Parlour; Tue Jan 5)
+- [ ] Ignazio's or Juliana's — DUMBO coal-fired pizza under the Brooklyn Bridge (Mon Jan 4 dinner)
 
 ## Maybe
 
