@@ -6,6 +6,46 @@
 
   const app = document.getElementById("app");
   const PLAN_KEY = "nyc:planner:v2";
+  const TIMES_KEY = "nyc:times:v1";
+
+  function loadTimeOverrides() {
+    try {
+      const raw = localStorage.getItem(TIMES_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  const timeOverrides = loadTimeOverrides();
+
+  function saveTimeOverrides() {
+    storeSet(TIMES_KEY, JSON.stringify(timeOverrides));
+  }
+
+  function parseTime(value) {
+    const m = /^\s*(\d{1,2}):(\d{2})\s*$/.exec(String(value || ""));
+    if (!m) return null;
+    const h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    if (h > 29 || min > 59) return null;
+    return h * 60 + min;
+  }
+
+  function formatTime(minutes) {
+    const total = ((minutes % 1440) + 1440) % 1440;
+    const h = Math.floor(total / 60);
+    const m = total % 60;
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+  }
+
+  function effectiveTime(entry) {
+    if (Object.prototype.hasOwnProperty.call(timeOverrides, entry.id)) {
+      return timeOverrides[entry.id];
+    }
+    return entry.t || "";
+  }
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -321,6 +361,7 @@
     if (day.notes) {
       card.appendChild(el("p", "day-note-banner", day.notes));
     }
+    card.appendChild(el("p", "day-edit-hint", "Tap a time to edit it — every later stop shifts automatically to keep the schedule tight."));
 
     // Simple clean checklist
     const list = el("ul", "day-list");
@@ -344,7 +385,61 @@
 
       const body = el("div", "day-row-body");
       const line = el("div", "day-row-line");
-      if (entry.t) line.appendChild(el("span", "time", entry.t));
+
+      const entryIndex = entries.indexOf(entry);
+      const timeBtn = el("button", "time time-edit", effectiveTime(entry) || "+time");
+      timeBtn.type = "button";
+      timeBtn.title = "Tap to edit — later stops shift to keep the schedule";
+      timeBtn.setAttribute("aria-label", "Edit time for " + entry.task);
+      timeBtn.addEventListener("click", () => {
+        if (line.querySelector("input.time-input")) return;
+        const input = el("input", "time-input");
+        input.type = "text";
+        input.value = effectiveTime(entry);
+        input.placeholder = "14:00";
+        input.maxLength = 5;
+        input.setAttribute("aria-label", "Time for " + entry.task);
+        timeBtn.replaceWith(input);
+        input.focus();
+        input.select();
+
+        let finished = false;
+        const finish = (commit) => {
+          if (finished) return;
+          finished = true;
+          const raw = commit ? input.value.trim() : effectiveTime(entry);
+          if (commit && raw !== effectiveTime(entry)) {
+            const oldMins = parseTime(effectiveTime(entry));
+            const newMins = parseTime(raw);
+            if (raw === "" || newMins !== null) {
+              timeOverrides[entry.id] = raw;
+              if (oldMins !== null && newMins !== null && entryIndex !== -1) {
+                const delta = newMins - oldMins;
+                if (delta !== 0) {
+                  for (let i = entryIndex + 1; i < entries.length; i++) {
+                    const later = entries[i];
+                    const laterMins = parseTime(effectiveTime(later));
+                    if (laterMins !== null) {
+                      timeOverrides[later.id] = formatTime(laterMins + delta);
+                    }
+                  }
+                }
+              }
+              saveTimeOverrides();
+              render();
+              return;
+            }
+          }
+          input.replaceWith(timeBtn);
+        };
+
+        input.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") finish(true);
+          else if (ev.key === "Escape") finish(false);
+        });
+        input.addEventListener("blur", () => finish(true));
+      });
+      line.appendChild(timeBtn);
       line.appendChild(el("span", "day-row-task", entry.task));
       body.appendChild(line);
 

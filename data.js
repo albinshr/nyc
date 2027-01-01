@@ -81,11 +81,13 @@ const TRIP = {
       notes: "Sunny 45°F — clearest day for Edge (open 7 AM-11 PM on Jan 1, holiday light show runs through Jan 3). The Met, MoMI, Belvedere Castle, and Warby Parker Literatureland are closed Jan 1.",
       checklist: [
         { t: "10:30", task: "Coffee & light breakfast near lodging." },
-        { t: "11:45", task: "Lunch at Nepali Bhanchha Ghar (74-15 Roosevelt Ave, Jackson Heights — momo, thali, sel roti; small family spot, confirm holiday hours).", must: true },
-        { t: "13:45", task: "Back into Manhattan: 9/11 Memorial plaza, The Oculus (free indoors), & Tom Sachs statues (17 State St)." },
-        { t: "15:30", task: "Walk the High Line north into Hudson Yards." },
-        { t: "16:15", task: "Edge Observation Deck (30 Hudson Yards, open 7 AM-11 PM) for sunset (~4:35 PM).", must: true },
-        { t: "18:45", task: "Dinner in Chinatown or Chelsea." }
+        { t: "11:30", task: "9/11 Memorial plaza, The Oculus (free indoors), & Tom Sachs statues (17 State St)." },
+        { t: "13:15", task: "Subway to Jackson Heights (E/F/7, ~35 min)." },
+        { t: "14:00", task: "Lunch at Nepali Bhanchha Ghar (74-15 Roosevelt Ave — momo, thali, sel roti; small family spot, confirm holiday hours).", must: true },
+        { t: "15:15", task: "Explore Jackson Heights: momo crawl on Roosevelt Ave + Little India shops on 74th St." },
+        { t: "15:50", task: "7 train straight to Hudson Yards (no transfers)." },
+        { t: "16:30", task: "Edge Observation Deck (open 7 AM-11 PM) for sunset (~4:35 PM).", must: true },
+        { t: "19:00", task: "Dinner in Chinatown or Chelsea." }
       ],
       suggestions: [
         "Bryant Park Winter Village — holiday shops close Jan 3 (Jan 1: 10 AM-9 PM; free skating open until midnight if you bring or rent skates)",
@@ -94,6 +96,8 @@ const TRIP = {
         "NYPL Stephen A. Schwarzman Building (476 5th Ave) — free holiday tours + Astor Hall tree up through Jan 4",
         "Coney Island Frost Fest at Luna Park — final day Jan 1, sideshow + retro arcade (far out in Brooklyn)",
         "Coney Island Polar Bear Plunge (Jan 1 afternoon)",
+        "Louis Armstrong House Museum (34-56 107th St, Corona — ~15 min from the restaurant; check holiday hours)",
+        "Himalayan momo crawl right on Roosevelt Ave — Phayul, Lhasa Fast Food, and momo carts all within a few blocks of lunch",
         "Pizza: grab a slice at Joe's Pizza (7 Carmine St, open daily) or Prince Street Pizza on the way to the High Line — Ceres is closed Jan 1"
       ]
     },
