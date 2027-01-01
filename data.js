@@ -78,7 +78,7 @@ const TRIP = {
       checklist: [
         { t: "10:00", task: "Late breakfast near lodging." },
         { t: "11:00", task: "Walk Chinatown and stop for lunch when ready." },
-        { t: "13:30", task: "Walk NoLita/SoHo; check whether Thirteen Crosby is open." },
+        { t: "13:30", task: "Walk NoLita/SoHo; check whether Thirteen Crosby or Literatureland by Warby Parker (666 Broadway) is open on New Year's Day." },
         { t: "15:00", task: "Visit the outdoor 9/11 Memorial plaza." },
         { t: "16:00", task: "Check the Tom Sachs statues at 17 State St; verify the installation before the trip." },
         { t: "16:30", task: "Walk Battery Park." },
@@ -153,7 +153,8 @@ const TRIP = {
         { t: "10:00", task: "City plan: use a booked spa slot at Bathhouse or AIRE.", choice: "city" },
         { t: "11:00", task: "Niagara plan: begin the return through Buffalo or the chosen transport.", choice: "niagara" },
         { t: "13:30", task: "City plan: lunch near the spa location.", choice: "city" },
-        { t: "15:00", task: "City plan: browse Thirteen Crosby at 4A Prince St.", choice: "city" },
+        { t: "14:15", task: "City plan: visit Literatureland by Warby Parker at 666 Broadway (NoHo, open until 6 PM) — plus Warby Parker Greene St (121 Greene St, 6 min walk) if shopping regular prescription frames.", choice: "city" },
+        { t: "15:30", task: "City plan: browse Thirteen Crosby at 4A Prince St (5 min walk from 666 Broadway).", choice: "city" },
         { t: "16:30", task: "City plan: visit Meow Parlour if reserved.", choice: "city" },
         { t: "18:00", task: "Niagara plan: be back in New York; no transport is booked.", choice: "niagara" },
         { t: "19:00", task: "Pack for the early flight and keep dinner simple." }
@@ -344,6 +345,15 @@ const TRIP = {
       bucket: "want",
       note: "4A Prince St on the NoLita/SoHo border. Generally daily 11:30 AM-7:30 PM; check holiday hours.",
       url: "https://thirteen-crosby.com/",
+      reservation: false
+    },
+    {
+      id: "warby-parker-literatureland",
+      title: "Literatureland by Warby Parker",
+      area: "NoHo, Manhattan",
+      bucket: "want",
+      note: "Free Intelligent Eyewear pop-up at 666 Broadway (Broadway & Bond St), daily 10 AM-6 PM; demo reservations encouraged, walk-ins welcome. Sells Intelligent Eyewear — for the full regular glasses selection or an eye exam, the SoHo flagship at 121 Greene St is a 6-minute walk away.",
+      url: "https://stores.warbyparker.com/ny/new-york-city/666-broadway",
       reservation: false
     },
     {

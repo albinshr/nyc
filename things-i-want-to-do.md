@@ -20,6 +20,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 - [ ] Miffy and Hello Kitty statues — 17 State St near Battery Park
 - [ ] Bathhouse or AIRE Ancient Baths — pick one spa
 - [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo
+- [ ] Literatureland by Warby Parker — 666 Broadway (NoHo), Intelligent Eyewear pop-up (full glasses selection & eye exams 6 min away at 121 Greene St, SoHo)
 - [ ] Meow Parlour or Brooklyn Cat Cafe — pick one cat café unless both are wanted
 
 ## Food and drink
