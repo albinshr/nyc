@@ -73,16 +73,15 @@ const TRIP = {
       day: "Friday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Flexible holiday downtown",
-      notes: "New Year's Day hours for 2026/27 are not published yet. Many museums close or reduce hours, so outdoor stops and neighborhood walks are safer.",
+      theme: "Downtown walk, High Line, and Edge sunset",
+      notes: "Sunny 45°F forecast makes Jan 1 the clearest day for the High Line and Edge at sunset. Many retail shops have reduced holiday hours, though AMNH (open 10 AM-5:30 PM on Jan 1) and The Oculus are open indoors.",
       checklist: [
         { t: "10:00", task: "Late breakfast near lodging." },
         { t: "11:00", task: "Walk Chinatown and stop for lunch when ready." },
-        { t: "13:30", task: "Walk NoLita/SoHo; check whether Thirteen Crosby is open (note: Literatureland by Warby Parker is closed on major holidays, so plan it for Tue Jan 5 instead)." },
-        { t: "15:00", task: "Visit the outdoor 9/11 Memorial plaza." },
-        { t: "16:00", task: "Check the Tom Sachs statues at 17 State St; verify the installation before the trip." },
-        { t: "16:30", task: "Walk Battery Park." },
-        { t: "18:30", task: "Dinner in Chinatown or near lodging." }
+        { t: "13:00", task: "Visit the outdoor 9/11 Memorial plaza, step inside The Oculus (free architecture warm-up), and check Tom Sachs statues at 17 State St / Battery Park." },
+        { t: "14:45", task: "Head up the West Side and walk the High Line north into Hudson Yards (great winter architecture + disposable-camera shots)." },
+        { t: "16:00", task: "Edge Observation Deck at 30 Hudson Yards for sunset (timed tickets from $44; clear sky forecast)." },
+        { t: "18:30", task: "Dinner in Hell's Kitchen / Chelsea, Chinatown, or near lodging." }
       ]
     },
     {
@@ -91,14 +90,14 @@ const TRIP = {
       day: "Saturday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Astoria museum and indoor market",
-      notes: "Museum of the Moving Image normally opens Saturday 11 AM-6 PM, but holiday hours for this trip week are not published yet. Artists & Fleas is the indoor substitute for Brooklyn Flea; Chelsea Flea is the outdoor substitute.",
+      theme: "Astoria museum, indoor Williamsburg market, and film cameras",
+      notes: "Sat Jan 2 has light rain/snow forecast, so indoor stops fit best. Museum of the Moving Image opens 11 AM-6 PM; Artists & Fleas is indoors in Williamsburg. Note: AMNH is also open late until 8 PM on Jan 2 as an indoor backup.",
       checklist: [
         { t: "09:45", task: "Head to Astoria." },
         { t: "11:00", task: "Visit the Museum of the Moving Image; confirm holiday hours before going." },
         { t: "13:30", task: "Lunch in Astoria." },
-        { t: "15:00", task: "Browse Artists & Fleas in Williamsburg; verify the weekend schedule." },
-        { t: "18:00", task: "Dinner in Williamsburg or near lodging." }
+        { t: "15:00", task: "Browse Artists & Fleas in Williamsburg (70 N 7th St, indoors) and stop by Kubus Photo nearby for disposable cameras/film — or 50 Norman in Greenpoint for Japanese design & coffee." },
+        { t: "18:00", task: "Dinner in Williamsburg or near lodging (or late indoor visit to AMNH, open until 8 PM on Saturdays in Jan)." }
       ]
     },
     {
@@ -107,15 +106,14 @@ const TRIP = {
       day: "Sunday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Flea market, Uncle Sam's Pizza, The Met, and FiDi",
-      notes: "Sunday morning starts with a Manhattan flea market, Uncle Sam's Pizza, and The Met. Mercer Labs and the 9/11 Museum are close together in FiDi for the afternoon if timed tickets are booked; confirm exact holiday hours before going.",
+      theme: "Flea market cameras, AMNH, Central Park view, and The Met",
+      notes: "Grand Bazaar NYC (100 W 77th St, Sundays 10 AM-5 PM, indoor/outdoor) is 2 blocks from AMNH and great for vintage/disposable cameras (Chelsea Flea at 29 W 25th St is the downtown alternative). Walk right across Central Park via Belvedere Castle to The Met, then hit MO Lounge or FiDi.",
       checklist: [
-        { t: "09:30", task: "Browse a Manhattan flea market (Chelsea Flea or Sunday flea market)." },
-        { t: "11:30", task: "Stop for a slice or early lunch at Uncle Sam's Pizza in Manhattan." },
-        { t: "12:30", task: "Visit The Met (Metropolitan Museum of Art, Upper East Side)." },
-        { t: "14:30", task: "Central Park viewpoint: walk 6 min from The Met to Belvedere Castle (free, open until 5 PM) — or grab a drink/coffee at MO Lounge (Mandarin Oriental 35th fl, 80 Columbus Circle) for a warm panoramic view." },
-        { t: "15:30", task: "Head downtown to FiDi for the 9/11 Museum or Mercer Labs at 21 Dey St if timed tickets are booked, or walk the outdoor 9/11 Memorial plaza." },
-        { t: "17:00", task: "Walk toward Battery Park; use the statues as a backup if they were missed on Jan 1." },
+        { t: "10:00", task: "Browse Grand Bazaar NYC at 100 W 77th St (Sunday flea market for vintage/disposable cameras, 2 blocks from AMNH) — or Chelsea Flea at 29 W 25th St." },
+        { t: "11:00", task: "Visit the American Museum of Natural History (Central Park West & 79th St; Gilder Center, dinosaurs, Rose Center)." },
+        { t: "13:00", task: "Walk across Central Park via Belvedere Castle (free elevated park view, open until 5 PM) and stop for Uncle Sam's Pizza in Manhattan." },
+        { t: "14:00", task: "Visit The Met (Metropolitan Museum of Art, Upper East Side)." },
+        { t: "16:15", task: "Warm sunset view at MO Lounge (Mandarin Oriental 35th fl, 80 Columbus Circle) — or head downtown to FiDi for Mercer Labs (21 Dey St) / 9/11 Museum." },
         { t: "18:30", task: "Dinner in FiDi, Chinatown, or near lodging — or meet up to bother Will (friend) and use his sauna." }
       ]
     },
@@ -129,7 +127,7 @@ const TRIP = {
       notes: "City remains the primary plan. BAPS is easiest today if Niagara is skipped. Niagara only fits as a flight-based day trip or a Jan 4-5 overnight, and that overnight conflicts with BAPS. Niagara transport needs advance booking. Wingate Park calisthenics with Everett and Sam has no fixed time.",
       checklist: [
         { t: "08:00", task: "Start the pre-chosen module: city, BAPS, or Niagara." },
-        { t: "08:30", task: "City plan: confirm timed tickets and head toward Brooklyn.", choice: "city" },
+        { t: "08:30", task: "City plan: walk the Brooklyn Bridge pedestrian walkway into DUMBO (free skyline & disposable-camera views at Pier 1 / Pebble Beach).", choice: "city" },
         { t: "08:30", task: "BAPS plan: leave for Robbinsville; allow roughly 2-2.5 hours door-to-door each way.", choice: "baps" },
         { t: "08:30", task: "Niagara plan: use a flight-based module or start the overnight; land travel is too slow for a day trip.", choice: "niagara" },
         { t: "11:00", task: "Visit BAPS Akshardham; it is open 9 AM-7:30 PM and closed Tuesdays.", choice: "baps" },
@@ -155,7 +153,7 @@ const TRIP = {
         { t: "11:00", task: "Niagara plan: begin the return through Buffalo or the chosen transport.", choice: "niagara" },
         { t: "13:30", task: "City plan: lunch near the spa location.", choice: "city" },
         { t: "14:15", task: "City plan: visit Literatureland by Warby Parker at 666 Broadway (NoHo, open until 6 PM) — plus Warby Parker Greene St (121 Greene St, 6 min walk) if shopping regular prescription frames.", choice: "city" },
-        { t: "15:30", task: "City plan: browse Thirteen Crosby at 4A Prince St (5 min walk from 666 Broadway).", choice: "city" },
+        { t: "15:15", task: "City plan: SoHo/NoLita design & denim loop — Blue in Green (8 Greene St, Japanese selvedge denim), Roman and Williams Guild (53 Howard St), Aimé Leon Dore / Café Leon Dore (224 Mulberry St), and Thirteen Crosby (4A Prince St).", choice: "city" },
         { t: "16:30", task: "City plan: visit Meow Parlour if reserved.", choice: "city" },
         { t: "18:00", task: "Niagara plan: be back in New York; no transport is booked.", choice: "niagara" },
         { t: "19:00", task: "Pack for the early flight and keep dinner simple." }
@@ -200,8 +198,62 @@ const TRIP = {
       title: "The Met",
       area: "Upper East Side, Manhattan",
       bucket: "want",
-      note: "Metropolitan Museum of Art on Fifth Ave. Planned for Sunday Jan 3 after the flea market and Uncle Sam's Pizza.",
+      note: "Metropolitan Museum of Art on Fifth Ave. Planned for Sunday Jan 3 across Central Park from AMNH and Belvedere Castle.",
       url: "https://www.metmuseum.org/visit",
+      reservation: false
+    },
+    {
+      id: "amnh",
+      title: "American Museum of Natural History",
+      area: "Upper West Side, Manhattan",
+      bucket: "want",
+      note: "Central Park West & 79th St. Open daily 10 AM-5:30 PM (including Jan 1) and open late until 8 PM on Sat Jan 2. Pairs directly with Grand Bazaar NYC (2 blocks away) and a walk across Central Park to The Met on Sun Jan 3. Note: Butterfly Vivarium closes starting Tue Jan 5.",
+      url: "https://www.amnh.org/plan-your-visit/hours",
+      reservation: true
+    },
+    {
+      id: "edge-nyc",
+      title: "Edge Observation Deck",
+      area: "Hudson Yards, Manhattan",
+      bucket: "want",
+      note: "30 Hudson Yards outdoor 360° sky deck + indoor experience; timed tickets from $44. Best on a clear sunny afternoon (Fri Jan 1 at sunset) paired with a walk up the High Line.",
+      url: "https://www.edgenyc.com/get-tickets/",
+      reservation: true
+    },
+    {
+      id: "grand-bazaar-nyc",
+      title: "Grand Bazaar NYC & disposable/vintage film cameras",
+      area: "Upper West Side / Williamsburg / Midtown West",
+      bucket: "want",
+      note: "Brooklyn Flea DUMBO outdoor season ended Dec 21. Best January spots for disposable & vintage film cameras: Grand Bazaar NYC (100 W 77th St, Sundays 10 AM-5 PM, indoor/outdoor, 2 blocks from AMNH), Chelsea Flea (29 W 25th St, Sat/Sun), Kubus Photo (Williamsburg), Photodom (Brooklyn), or B&H Photo (420 9th Ave, closed Sat).",
+      url: "https://grandbazaarnyc.org/",
+      reservation: false
+    },
+    {
+      id: "soho-design-denim-loop",
+      title: "SoHo/NoLita design, ceramics & Japanese denim loop",
+      area: "SoHo / NoLita, Manhattan",
+      bucket: "want",
+      note: "All within 5-8 min of Warby Parker (666 Broadway / 121 Greene St) and Thirteen Crosby: Blue in Green (8 Greene St, iconic Japanese selvedge denim & Kapital), Roman and Williams Guild (53 Howard St, soaring design showroom & Japanese ceramics), and Aimé Leon Dore / Café Leon Dore (224 Mulberry St, menswear clubhouse & Greek coffee).",
+      url: "https://www.blueingreensoho.com/",
+      reservation: false
+    },
+    {
+      id: "nypl-morgan-library",
+      title: "NYPL Rose Main Reading Room & Morgan Library",
+      area: "Midtown, Manhattan",
+      bucket: "want",
+      note: "Two jaw-dropping warm indoor architectural hangouts: NYPL Stephen A. Schwarzman Building (476 5th Ave, free Beaux-Arts Rose Main Reading Room) and Morgan Library & Museum (225 Madison Ave, J.P. Morgan's Italian Renaissance library). Both closed Mondays; great any Tue/Fri/Sat/Sun.",
+      url: "https://www.nypl.org/locations/schwarzman",
+      reservation: false
+    },
+    {
+      id: "dumbo-bridge-walk",
+      title: "Brooklyn Bridge walk & DUMBO waterfront (Pier 1 / Pebble Beach)",
+      area: "DUMBO, Brooklyn",
+      bucket: "want",
+      note: "Free iconic winter skyline views and classic disposable-camera frames (Manhattan Bridge archway + Lower Manhattan from Pier 1 / Pebble Beach). Pairs naturally with Monday Jan 4 DUMBO activities.",
+      url: null,
       reservation: false
     },
     {

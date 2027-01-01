@@ -9,19 +9,25 @@ Use `- [ ]` for open items and `- [x]` for done items.
 ## Want to do
 
 - [ ] Museum of the Moving Image — Astoria, Queens
+- [ ] American Museum of Natural History — Central Park West & 79th St (open daily 10 AM–5:30 PM, including Jan 1; open until 8 PM Sat Jan 2)
 - [ ] The Met — Metropolitan Museum of Art, Upper East Side
 - [ ] Central Park "wow" viewpoint — Belvedere Castle (free, 6 min from The Met), MO Lounge at Mandarin Oriental 35th fl (80 Columbus Circle, panoramic park view for the price of a drink/coffee), or Top of the Rock (paid 360° open-air deck)
+- [ ] Edge Observation Deck — 30 Hudson Yards (pair with a High Line walk for sunset on a clear day)
+- [ ] Disposable & vintage film cameras — Grand Bazaar NYC (Sun 10 AM–5 PM, 100 W 77th St near AMNH), Chelsea Flea (Sat/Sun, 29 W 25th St), Kubus Photo (Williamsburg), or B&H Photo (420 9th Ave, closed Sat) — Brooklyn Flea DUMBO outdoor season ended Dec 21
 - [ ] Mercer Labs interactive museum — FiDi, Manhattan
 - [ ] Mosaic Turkish lamp workshop — DUMBO or East Williamsburg
 - [ ] Area 53 — DUMBO or East Williamsburg
-- [ ] 9/11 Museum — World Trade Center, FiDi
-- [ ] Chelsea Flea or Artists & Fleas — Brooklyn Flea substitutes
+- [ ] 9/11 Museum & The Oculus — World Trade Center, FiDi
+- [ ] Chelsea Flea, Grand Bazaar NYC, or Artists & Fleas — winter flea markets
 - [ ] Wingate Park calisthenics with Everett and Sam: Brooklyn Ave & Rutland Rd, Brooklyn, flexible day and time
 - [ ] Bother Will (friend) and use his sauna — flexible day and time
 - [ ] Miffy and Hello Kitty statues — 17 State St near Battery Park
 - [ ] Bathhouse or AIRE Ancient Baths — pick one spa
 - [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo
 - [ ] Literatureland by Warby Parker — 666 Broadway (NoHo), Intelligent Eyewear pop-up (full glasses selection & eye exams 6 min away at 121 Greene St, SoHo)
+- [ ] SoHo/NoLita design & Japanese denim loop — Blue in Green (8 Greene St), Roman and Williams Guild (53 Howard St), Aimé Leon Dore / Café Leon Dore (224 Mulberry St)
+- [ ] NYPL Rose Main Reading Room & Morgan Library — Midtown Beaux-Arts / Renaissance architecture (closed Mondays)
+- [ ] Brooklyn Bridge walk & DUMBO waterfront (Pier 1 / Pebble Beach) — free winter skyline & disposable-camera photo ops
 - [ ] Meow Parlour or Brooklyn Cat Cafe — pick one cat café unless both are wanted
 
 ## Food and drink
