@@ -77,16 +77,21 @@ const TRIP = {
       day: "Friday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Bryant Park, Koreatown dinner & Midtown night views",
-      notes: "Rebuilt for a Midtown evening (4 PM start near Herald Square): everything below is within a 20-min walk. Both sample sales are closed today — they reopen Sat Jan 2 at 11 AM. Edge is open until 11 PM tonight with the holiday light show running.",
+      theme: "Warby Parker in SoHo, Tsumo omakase & UWS night",
+      notes: "Live rebuild: you are in SoHo doing Warby Parker now, group omakase at Tsumo UWS (782 Amsterdam Ave at 98th St) after, then hanging around the Upper West Side. Literatureland closes at 6 PM — go now. Both sample sales reopen Sat Jan 2 at 11 AM.",
       checklist: [
-        { t: "16:15", task: "Walk 10 min east to Bryant Park Winter Village — holiday shops open until 9 PM tonight (final weekend, close Jan 3)." },
-        { t: "18:00", task: "Free-admission skating at Bryant Park rink (open until midnight Jan 1-3) or keep browsing the shops." },
-        { t: "19:00", task: "Dinner in Koreatown on W 32nd St — 2 blocks from Macy's.", must: true },
-        { t: "20:30", task: "Optional: Edge Observation Deck at Hudson Yards for the night skyline — open until 11 PM, 20 min walk west." }
+        { t: "17:10", task: "Warby Parker Literatureland (666 Broadway, NoHo) — closes at 6 PM, walk-ins welcome.", must: true },
+        { t: "18:15", task: "Browse SoHo on the way out (Greene/Prince/Mulberry) or head up early." },
+        { t: "18:45", task: "Subway up to the UWS — B/C to 96th St or 1 train, ~20-25 min." },
+        { t: "19:15", task: "Group omakase at Tsumo UWS (782 Amsterdam Ave). You hang in the area meanwhile: Dive Bar (732 Amsterdam, 3 blocks south) or The Dead Poet (450 Amsterdam at 82nd).", must: true },
+        { t: "21:00", task: "Rejoin the group — keep the night going at UWS bars or ride back downtown." }
       ],
       suggestions: [
-        "Herald Holiday Fair — right at Herald Square next to Macy's, runs through Jan 2 (browse on your way out)",
+        "Shops at Columbus Circle — warm indoor mall, open until 9 PM tonight if you want to wander downhill while the group eats",
+        "Edge night view moved — open until 11 PM daily; clearest remaining nights are Sun Jan 4/Tue Jan 5 (Sat is rain/snow)",
+        "Bryant Park Winter Village moved — shops close Jan 3; best fit Sat Jan 2 evening (open until 9 PM, rink until midnight)",
+        "Koreatown dinner moved — fits any Midtown evening Sat-Tue",
+        "Herald Holiday Fair — right at Herald Square next to Macy's, runs through Jan 2",
         "Nepali Bhanchha Ghar moved — fits Sat Jan 2 or Sun Jan 3 since you're already in Queens for MoMI/AMNH (Jackson Heights is 15 min from both)",
         "9/11 Memorial, The Oculus & Tom Sachs statues moved — already built into Sun Jan 3's FiDi afternoon",
         "New Year's Day Super Hike — free NYC Parks urban ranger hikes in city parks",
