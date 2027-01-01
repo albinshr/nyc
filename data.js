@@ -80,12 +80,12 @@ const TRIP = {
       theme: "Chinatown, High Line & Edge sunset",
       notes: "Sunny 45°F — clearest day for Edge (open 7 AM-11 PM on Jan 1, holiday light show runs through Jan 3). The Met, MoMI, Belvedere Castle, and Warby Parker Literatureland are closed Jan 1.",
       checklist: [
-        { t: "10:30", task: "Late breakfast near lodging." },
-        { t: "11:30", task: "Chinatown food crawl & lunch." },
-        { t: "13:15", task: "9/11 Memorial plaza, The Oculus (free indoors), & Tom Sachs statues (17 State St)." },
-        { t: "14:45", task: "Walk the High Line north into Hudson Yards." },
-        { t: "16:00", task: "Edge Observation Deck (30 Hudson Yards, open 7 AM-11 PM) for sunset.", must: true },
-        { t: "18:30", task: "Dinner in Chelsea, Hell's Kitchen, or Chinatown." }
+        { t: "10:30", task: "Coffee & light breakfast near lodging." },
+        { t: "11:45", task: "Lunch at Nepali Bhanchha Ghar (74-15 Roosevelt Ave, Jackson Heights — momo, thali, sel roti; small family spot, confirm holiday hours).", must: true },
+        { t: "13:45", task: "Back into Manhattan: 9/11 Memorial plaza, The Oculus (free indoors), & Tom Sachs statues (17 State St)." },
+        { t: "15:30", task: "Walk the High Line north into Hudson Yards." },
+        { t: "16:15", task: "Edge Observation Deck (30 Hudson Yards, open 7 AM-11 PM) for sunset (~4:35 PM).", must: true },
+        { t: "18:45", task: "Dinner in Chinatown or Chelsea." }
       ],
       suggestions: [
         "Bryant Park Winter Village — holiday shops close Jan 3 (Jan 1: 10 AM-9 PM; free skating open until midnight if you bring or rent skates)",
@@ -471,6 +471,15 @@ const TRIP = {
       bucket: "want",
       note: "NoMad store at 260 Fifth Ave, right across from the Hugo Boss sale. Runs through Sun Jan 10. Hours: Jan 2-9 11 AM-7 PM, Jan 10 11 AM-5 PM, closed Jan 1.",
       url: "https://260samplesale.com/",
+      reservation: false
+    },
+    {
+      id: "nepali-bhanchha-ghar",
+      title: "Nepali Bhanchha Ghar",
+      area: "Jackson Heights, Queens",
+      bucket: "food",
+      note: "74-15 Roosevelt Ave. Beloved Nepali kitchen — momo, thali, sel roti. Planned for lunch Fri Jan 1; small family spot, so confirm holiday hours before heading out.",
+      url: "https://maps.app.goo.gl/Eb9SBWBty9QaZh7o7",
       reservation: false
     },
     {

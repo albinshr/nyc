@@ -35,6 +35,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 ## Food and drink
 
 - [ ] Chinatown food crawl
+- [ ] Nepali Bhanchha Ghar — 74-15 Roosevelt Ave, Jackson Heights (momo & thali; lunch Fri Jan 1)
 - [ ] Uncle Sam's Pizza — Manhattan
 - [ ] Ceres — 164 Mott St, Little Italy (nduja + burrata or vodka pie; closed Mon-Tue)
 - [ ] L'Industrie Pizzeria — 254 S 2nd St, Williamsburg (burrata slice; Sat Jan 2 dinner)
