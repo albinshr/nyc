@@ -78,7 +78,7 @@ const TRIP = {
       checklist: [
         { t: "10:00", task: "Late breakfast near lodging." },
         { t: "11:00", task: "Walk Chinatown and stop for lunch when ready." },
-        { t: "13:30", task: "Walk NoLita/SoHo; check whether Thirteen Crosby or Literatureland by Warby Parker (666 Broadway) is open on New Year's Day." },
+        { t: "13:30", task: "Walk NoLita/SoHo; check whether Thirteen Crosby is open (note: Literatureland by Warby Parker is closed on major holidays, so plan it for Tue Jan 5 instead)." },
         { t: "15:00", task: "Visit the outdoor 9/11 Memorial plaza." },
         { t: "16:00", task: "Check the Tom Sachs statues at 17 State St; verify the installation before the trip." },
         { t: "16:30", task: "Walk Battery Park." },
@@ -352,7 +352,7 @@ const TRIP = {
       title: "Literatureland by Warby Parker",
       area: "NoHo, Manhattan",
       bucket: "want",
-      note: "Free Intelligent Eyewear pop-up at 666 Broadway (Broadway & Bond St), daily 10 AM-6 PM; demo reservations encouraged, walk-ins welcome. Sells Intelligent Eyewear — for the full regular glasses selection or an eye exam, the SoHo flagship at 121 Greene St is a 6-minute walk away.",
+      note: "Free immersive literary/storybook pop-up at 666 Broadway (Broadway & Bond St) with supersized books, literary dioramas, and free book-inspired snacks/souvenirs while demoing Google/Samsung Intelligent Eyewear. Open daily 10 AM-6 PM through spring 2027, closed on major holidays (skip Jan 1). Demo booking encouraged, walk-ins welcome. Full regular prescription glasses lineup and eye exams are a 6-minute walk away at 121 Greene St (SoHo).",
       url: "https://stores.warbyparker.com/ny/new-york-city/666-broadway",
       reservation: false
     },
