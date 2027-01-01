@@ -129,17 +129,18 @@ const TRIP = {
       day: "Sunday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Flea market cameras, AMNH, Central Park & The Met",
+      theme: "Flea market cameras, AMNH, The Met & Dune night at Derek\u2019s",
       notes: "Sunny 40°F. Grand Bazaar NYC (Sun 10 AM-5 PM) is 2 blocks from AMNH (10 AM-5:30 PM), then walk straight across Central Park via Belvedere Castle (10 AM-5 PM) to The Met (10 AM-5 PM).",
       checklist: [
         { t: "10:00", task: "Grand Bazaar NYC (100 W 77th St, Sun 10 AM-5 PM) for vintage/disposable cameras." },
         { t: "11:00", task: "American Museum of Natural History (CPW & 79th St, open 10 AM-5:30 PM)." },
         { t: "13:00", task: "Walk Central Park via Belvedere Castle (free view) — grab slices first at Mama's Too (2750 Broadway, near AMNH; the pepperoni square is a must)." },
         { t: "14:00", task: "The Met (Fifth Ave, open 10 AM-5 PM)." },
-        { t: "16:30", task: "Sunset drink/coffee at MO Lounge (Mandarin Oriental 35th fl, Columbus Circle)." },
-        { t: "18:30", task: "Dinner or bother Will (friend) and use his sauna." }
+        { t: "16:30", task: "Quick early dinner near Columbus Circle (shorten or skip MO Lounge)." },
+        { t: "18:30", task: "Machine God — Dune watch night at Derek's place with Albin, Ehsan, Faisal & Derek (6:30-10:30 PM, invites sent).", must: true }
       ],
       suggestions: [
+        "Bother Will (friend) and use his sauna — moved here since Sunday night is now Dune at Derek's; best fit Mon Jan 4 or Tue Jan 5 evening",
         "Chelsea Flea (29 W 25th St, Sun 8 AM-5 PM) as an alternative camera flea market",
         "Uncle Sam's Pizza (Manhattan) if you'd rather keep the original pizza plan — Mama's Too is the closer must-go pick near AMNH",
         "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) or 9/11 Museum in FiDi",
