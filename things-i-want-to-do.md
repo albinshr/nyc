@@ -10,6 +10,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 
 - [ ] Museum of the Moving Image — Astoria, Queens
 - [ ] The Met — Metropolitan Museum of Art, Upper East Side
+- [ ] Central Park "wow" viewpoint — Belvedere Castle (free, 6 min from The Met), MO Lounge at Mandarin Oriental 35th fl (80 Columbus Circle, panoramic park view for the price of a drink/coffee), or Top of the Rock (paid 360° open-air deck)
 - [ ] Mercer Labs interactive museum — FiDi, Manhattan
 - [ ] Mosaic Turkish lamp workshop — DUMBO or East Williamsburg
 - [ ] Area 53 — DUMBO or East Williamsburg

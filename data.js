@@ -113,6 +113,7 @@ const TRIP = {
         { t: "09:30", task: "Browse a Manhattan flea market (Chelsea Flea or Sunday flea market)." },
         { t: "11:30", task: "Stop for a slice or early lunch at Uncle Sam's Pizza in Manhattan." },
         { t: "12:30", task: "Visit The Met (Metropolitan Museum of Art, Upper East Side)." },
+        { t: "14:30", task: "Central Park viewpoint: walk 6 min from The Met to Belvedere Castle (free, open until 5 PM) — or grab a drink/coffee at MO Lounge (Mandarin Oriental 35th fl, 80 Columbus Circle) for a warm panoramic view." },
         { t: "15:30", task: "Head downtown to FiDi for the 9/11 Museum or Mercer Labs at 21 Dey St if timed tickets are booked, or walk the outdoor 9/11 Memorial plaza." },
         { t: "17:00", task: "Walk toward Battery Park; use the statues as a backup if they were missed on Jan 1." },
         { t: "18:30", task: "Dinner in FiDi, Chinatown, or near lodging — or meet up to bother Will (friend) and use his sauna." }
@@ -201,6 +202,15 @@ const TRIP = {
       bucket: "want",
       note: "Metropolitan Museum of Art on Fifth Ave. Planned for Sunday Jan 3 after the flea market and Uncle Sam's Pizza.",
       url: "https://www.metmuseum.org/visit",
+      reservation: false
+    },
+    {
+      id: "central-park-view",
+      title: "Central Park viewpoint (Belvedere Castle / MO Lounge / Top of the Rock)",
+      area: "Central Park / Columbus Circle, Manhattan",
+      bucket: "want",
+      note: "Best winter value picks (Met Roof Garden is closed in winter): Belvedere Castle (free, 6-min walk from The Met, daily 10 AM-5 PM, closed Jan 1); MO Lounge at Mandarin Oriental 35th fl (80 Columbus Circle — floor-to-ceiling panoramic park + skyline view for the price of a coffee or cocktail); or Top of the Rock (70th fl open-air 360° deck if paying for the full aerial wow view).",
+      url: "https://www.centralparknyc.org/locations/belvedere-castle",
       reservation: false
     },
     {
