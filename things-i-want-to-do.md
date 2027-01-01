@@ -29,6 +29,8 @@ Use `- [ ]` for open items and `- [x]` for done items.
 - [ ] NYPL Rose Main Reading Room & Morgan Library — Midtown Beaux-Arts / Renaissance architecture (closed Mondays)
 - [ ] Brooklyn Bridge walk & DUMBO waterfront (Pier 1 / Pebble Beach) — free winter skyline & disposable-camera photo ops
 - [ ] Meow Parlour or Brooklyn Cat Cafe — pick one cat café unless both are wanted
+- [ ] Hugo Boss Sample Sale — 261 Fifth Ave, NoMad (ends Sun Jan 3; closed Jan 1, Sat 11 AM–7 PM, Sun 11 AM–5 PM)
+- [ ] 260 Edit Sample Sale — 260 Fifth Ave, NoMad (through Jan 10; closed Jan 1, daily 11 AM–7 PM)
 
 ## Food and drink
 

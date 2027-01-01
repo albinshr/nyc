@@ -117,7 +117,8 @@ const TRIP = {
         "Grand Central Holiday Train Show — free model trains in the Main Concourse, open until 1 AM",
         "50 Norman (Greenpoint) — Japanese design, ceramics & coffee hangout",
         "AMNH has extended Saturday hours until 8 PM tonight (great rainy-day backup)",
-        "Bathhouse Williamsburg if you want an indoor rain-day spa instead of Tue"
+        "Bathhouse Williamsburg if you want an indoor rain-day spa instead of Tue",
+        "Hugo Boss Sample Sale (261 Fifth Ave, NoMad — open Sat Jan 2, 11 AM-7 PM; final day is Sun Jan 3) + 260 Edit Sample Sale (260 Fifth Ave, Jan 2-9, 11 AM-7 PM) — easy subway stop on the way to/from Queens"
       ]
     },
     {
@@ -142,7 +143,8 @@ const TRIP = {
         "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) or 9/11 Museum in FiDi",
         "Top of the Rock (70th fl) if you want a paid open-air Central Park deck",
         "Note: Columbus Circle Holiday Market already closed Dec 31 (Bryant Park Winter Village shops close tonight Jan 3)",
-        "Pizza upgrade: Ceres (164 Mott St, Little Italy — nduja+burrata or vodka slice, open Sun 11 AM-9 PM) is open Sundays and closer to your FiDi evening plan if you skip Mama's Too"
+        "Pizza upgrade: Ceres (164 Mott St, Little Italy — nduja+burrata or vodka slice, open Sun 11 AM-9 PM) is open Sundays and closer to your FiDi evening plan if you skip Mama's Too",
+        "Hugo Boss Sample Sale (261 Fifth Ave, NoMad) — FINAL DAY Sun Jan 3, 11 AM-5 PM; 260 Edit (260 Fifth Ave) also open 11 AM-7 PM. 15 min from Grand Bazaar/AMNH by subway"
       ]
     },
     {
@@ -451,6 +453,24 @@ const TRIP = {
       bucket: "food",
       note: "Flexible neighborhood walk and meal stop. Safer Jan 1 option because it does not depend on a museum holiday schedule.",
       url: null,
+      reservation: false
+    },
+    {
+      id: "hugo-boss-sample-sale",
+      title: "Hugo Boss New York Sample Sale",
+      area: "NoMad, Manhattan",
+      bucket: "want",
+      note: "260 Sample Sale flagship at 261 Fifth Ave. Runs through Sun Jan 3 — FINAL DAY then. Hours: Sat Jan 2 11 AM-7 PM, Sun Jan 3 11 AM-5 PM, closed Jan 1.",
+      url: "https://260samplesale.com/",
+      reservation: false
+    },
+    {
+      id: "260-edit-sample-sale",
+      title: "260 Edit New York Sample Sale",
+      area: "NoMad, Manhattan",
+      bucket: "want",
+      note: "NoMad store at 260 Fifth Ave, right across from the Hugo Boss sale. Runs through Sun Jan 10. Hours: Jan 2-9 11 AM-7 PM, Jan 10 11 AM-5 PM, closed Jan 1.",
+      url: "https://260samplesale.com/",
       reservation: false
     },
     {
