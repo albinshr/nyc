@@ -1,30 +1,17 @@
-/* Days page — a local planner. data.js seeds the board, while added
-   items and rearrangement stay in this browser under nyc:planner:v1.
-   Booking claims and shared trip facts do not change when cards move. */
+/* Days page — simple single-day view focused on today (New York time),
+   with horizontal day chips, swipe/arrow navigation, and suggestions
+   tucked cleanly at the bottom. Local edits persist in nyc:planner:v2. */
 (() => {
   "use strict";
 
   const app = document.getElementById("app");
-  const PLAN_KEY = "nyc:planner:v1";
+  const PLAN_KEY = "nyc:planner:v2";
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text != null) node.textContent = text;
     return node;
-  }
-
-  const reduceMotion = !!(window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  function revealStagger() {
-    if (!app.querySelectorAll) return;
-    const nodes = app.querySelectorAll(".reveal");
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-      const delay = reduceMotion ? 0 : 30 + Math.min(i * 40, 180);
-      setTimeout(() => node.classList.add("in"), delay);
-    }
   }
 
   function storeGet(key) {
@@ -40,47 +27,56 @@
       if (value == null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);
     } catch (e) {
-      // The board still works for this session if storage is unavailable.
+      // Still works for this session if storage is unavailable.
     }
   }
 
   if (typeof TRIP === "undefined") {
-    app.appendChild(el("p", "muted",
-      "Trip data is missing. data.js did not load."));
+    app.appendChild(el("p", "muted", "Trip data is missing. data.js did not load."));
     return;
   }
 
   const days = Array.isArray(TRIP.days) ? TRIP.days : [];
   const ideas = Array.isArray(TRIP.ideas) ? TRIP.ideas : [];
 
-  const head = el("header");
-  head.appendChild(el("h1", null, "Planner"));
-  head.appendChild(el("p", "muted",
-    "Add items, move them into a day, and drag or use the move menu to rearrange them. Changes stay in this browser."));
-  app.appendChild(head);
-
   if (!days.length) {
-    app.appendChild(el("p", "muted",
-      "No day plans yet. They are still being written."));
+    app.appendChild(el("p", "muted", "No day plans yet."));
     return;
   }
 
-  const tools = el("div", "planner-tools");
-  const resetButton = el("button", "text-button", "Reset layout");
-  resetButton.type = "button";
-  tools.appendChild(resetButton);
-  app.appendChild(tools);
-
-  const status = el("p", "planner-status");
-  status.hidden = true;
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-live", "polite");
-  app.appendChild(status);
-
-  function dayLabel(day) {
-    return (day.date || day.iso || "Day") +
-      (day.day ? " · " + day.day.slice(0, 3) : "");
+  function nycTodayIso() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach((p) => { map[p.type] = p.value; });
+      if (map.year && map.month && map.day) {
+        return map.year + "-" + map.month + "-" + map.day;
+      }
+    } catch (e) {
+      // Fall back to local date below.
+    }
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + d;
   }
+
+  const todayIso = nycTodayIso();
+  const todayIndex = days.findIndex((d) => d.iso === todayIso);
+
+  function initialDayIndex() {
+    if (todayIndex !== -1) return todayIndex;
+    const nextIdx = days.findIndex((d) => d.iso && d.iso > todayIso);
+    return nextIdx !== -1 ? nextIdx : 0;
+  }
+
+  let activeIndex = initialDayIndex();
 
   function planEntry(day, item, index) {
     return {
@@ -90,21 +86,7 @@
       sourceIndex: index,
       t: typeof item.t === "string" ? item.t : "",
       task: item.task || "Untitled item",
-      must: !!item.must,
-      choice: item.choice || ""
-    };
-  }
-
-  function ideaEntry(idea, index) {
-    const ideaId = idea.id || "idea-" + index;
-    return {
-      id: "idea:" + ideaId,
-      kind: "idea",
-      ideaId,
-      title: idea.title || "Idea",
-      area: idea.area || "",
-      note: idea.note || "",
-      reservation: !!idea.reservation
+      must: !!item.must
     };
   }
 
@@ -114,17 +96,7 @@
       const items = Array.isArray(day.checklist) ? day.checklist : [];
       columns[day.iso] = items.map((item, index) => planEntry(day, item, index));
     });
-    return {
-      version: 1,
-      columns,
-      bank: ideas.map((idea, index) => ideaEntry(idea, index))
-    };
-  }
-
-  function validStoredPlan(value) {
-    return value && value.version === 1 &&
-      value.columns && typeof value.columns === "object" &&
-      Array.isArray(value.bank);
+    return { version: 2, columns };
   }
 
   function loadPlan() {
@@ -132,9 +104,14 @@
     if (!raw) return seedPlan();
     try {
       const parsed = JSON.parse(raw);
-      if (!validStoredPlan(parsed)) return seedPlan();
+      if (!parsed || parsed.version !== 2 || !parsed.columns || typeof parsed.columns !== "object") {
+        return seedPlan();
+      }
       days.forEach((day) => {
-        if (!Array.isArray(parsed.columns[day.iso])) parsed.columns[day.iso] = [];
+        if (!Array.isArray(parsed.columns[day.iso])) {
+          const items = Array.isArray(day.checklist) ? day.checklist : [];
+          parsed.columns[day.iso] = items.map((item, index) => planEntry(day, item, index));
+        }
       });
       return parsed;
     } catch (e) {
@@ -143,73 +120,25 @@
   }
 
   let plan = loadPlan();
-  const progressNodes = {};
-  let focusAfterRender = null;
 
   function savePlan() {
     storeSet(PLAN_KEY, JSON.stringify(plan));
   }
 
-  function entryLabel(entry) {
-    return entry.kind === "idea" ? entry.title : entry.task;
-  }
-
   function entryStorageKey(entry) {
-    if (entry.kind === "idea") return "nyc:idea:" + entry.ideaId;
     return "nyc:plan-check:" + entry.id;
   }
 
   function entryDone(entry) {
-    const current = storeGet(entryStorageKey(entry)) === "1";
-    if (current || entry.kind !== "plan") return current;
-    const legacyKey = "nyc:check:" + entry.sourceIso + ":" + entry.sourceIndex;
-    return storeGet(legacyKey) === "1";
+    if (storeGet(entryStorageKey(entry)) === "1") return true;
+    if (entry.kind === "plan") {
+      return storeGet("nyc:check:" + entry.sourceIso + ":" + entry.sourceIndex) === "1";
+    }
+    return false;
   }
 
   function setEntryDone(entry, done) {
     storeSet(entryStorageKey(entry), done ? "1" : null);
-  }
-
-  function laneEntries(lane) {
-    if (lane === "bank") return plan.bank;
-    if (lane && lane.indexOf("day:") === 0) {
-      const iso = lane.slice(4);
-      if (!Array.isArray(plan.columns[iso])) plan.columns[iso] = [];
-      return plan.columns[iso];
-    }
-    return null;
-  }
-
-  function laneName(lane) {
-    if (lane === "bank") return "Unscheduled";
-    if (!lane || lane.indexOf("day:") !== 0) return "Unknown";
-    const iso = lane.slice(4);
-    const day = days.filter((item) => item.iso === iso)[0];
-    return day ? dayLabel(day) : iso;
-  }
-
-  function announce(message) {
-    status.textContent = message;
-    status.hidden = !message;
-  }
-
-  function updateProgress(iso) {
-    const node = progressNodes[iso];
-    if (!node) return;
-    const entries = plan.columns[iso] || [];
-    const done = entries.filter(entryDone).length;
-    node.textContent = entries.length ? done + "/" + entries.length : "empty";
-  }
-
-  function badge(text) {
-    return el("span", "badge", text);
-  }
-
-  function findEntryDay(id) {
-    for (const iso of Object.keys(plan.columns)) {
-      if ((plan.columns[iso] || []).some((entry) => entry.id === id)) return iso;
-    }
-    return null;
   }
 
   function customId() {
@@ -223,267 +152,328 @@
     return String(value || "").replace(/\s+/g, " ").trim();
   }
 
-  function moveEntry(detail) {
-    const from = laneEntries(detail.fromLane);
-    const to = laneEntries(detail.toLane);
-    if (!from || !to) return;
-
-    const fromIndex = from.findIndex((entry) => entry.id === detail.id);
-    if (fromIndex === -1) return;
-
-    const entry = from.splice(fromIndex, 1)[0];
-    let insertAt = to.length;
-    if (detail.beforeId) {
-      const beforeIndex = to.findIndex((item) => item.id === detail.beforeId);
-      if (beforeIndex !== -1) insertAt = beforeIndex;
-    }
-    to.splice(insertAt, 0, entry);
-
-    savePlan();
-    focusAfterRender = "[data-move-id=\"" + CSS.escape(entry.id) + "\"] .move-handle";
-    render();
-    announce(entryLabel(entry) + " moved to " + laneName(detail.toLane) + ".");
-  }
-
-  function addCustomEntry(title, lane) {
-    const task = cleanInput(title);
-    if (!task) {
-      announce("Write something before adding it.");
-      return false;
-    }
-    const entries = laneEntries(lane);
-    if (!entries) return false;
-
-    entries.push({
+  function addItemToDay(iso, text) {
+    const task = cleanInput(text);
+    if (!task) return false;
+    if (!Array.isArray(plan.columns[iso])) plan.columns[iso] = [];
+    plan.columns[iso].push({
       id: customId(),
       kind: "custom",
       t: "",
       task
     });
     savePlan();
-    focusAfterRender = "[data-add-lane=\"" + CSS.escape(lane) + "\"] input";
     render();
-    announce(task + " added to " + laneName(lane) + ".");
     return true;
   }
 
-  function removeCustomEntry(entry, lane) {
-    if (entry.kind !== "custom") return;
-    if (!window.confirm("Remove this custom item?")) return;
-    const entries = laneEntries(lane);
-    if (!entries) return;
-    const index = entries.findIndex((item) => item.id === entry.id);
-    if (index === -1) return;
-    entries.splice(index, 1);
+  function removeCustomItem(iso, id) {
+    const list = plan.columns[iso];
+    if (!Array.isArray(list)) return;
+    const idx = list.findIndex((item) => item.id === id && item.kind === "custom");
+    if (idx === -1) return;
+    list.splice(idx, 1);
     savePlan();
     render();
-    announce(entryLabel(entry) + " removed.");
   }
 
-  function moveSelect(entry, currentLane, label) {
-    const select = el("select", "move-select");
-    select.setAttribute("aria-label", "Move " + label + " to another list");
+  function moveEntry(detail) {
+    if (!detail || !detail.fromLane || !detail.toLane) return;
+    if (detail.fromLane.indexOf("day:") !== 0 || detail.toLane.indexOf("day:") !== 0) return;
+    const from = plan.columns[detail.fromLane.slice(4)];
+    const to = plan.columns[detail.toLane.slice(4)];
+    if (!Array.isArray(from) || !Array.isArray(to)) return;
+    const fromIndex = from.findIndex((e) => e.id === detail.id);
+    if (fromIndex === -1) return;
+    const entry = from.splice(fromIndex, 1)[0];
+    let insertAt = to.length;
+    if (detail.beforeId) {
+      const beforeIndex = to.findIndex((e) => e.id === detail.beforeId);
+      if (beforeIndex !== -1) insertAt = beforeIndex;
+    }
+    to.splice(insertAt, 0, entry);
+    savePlan();
+    render();
+  }
 
-    const placeholder = el("option", null, "Move to");
-    placeholder.value = "";
-    select.appendChild(placeholder);
+  function selectDay(index) {
+    const clamped = Math.max(0, Math.min(days.length - 1, index));
+    if (clamped === activeIndex) return;
+    activeIndex = clamped;
+    render();
+  }
 
-    const bankOption = el("option", null, "Unscheduled");
-    bankOption.value = "bank";
-    bankOption.disabled = currentLane === "bank";
-    select.appendChild(bankOption);
+  // Header
+  const head = el("header", "days-head");
+  const titleRow = el("div", "days-title-row");
+  titleRow.appendChild(el("h1", null, "Days"));
 
-    days.forEach((day) => {
-      const option = el("option", null, dayLabel(day));
-      option.value = "day:" + day.iso;
-      option.disabled = currentLane === option.value;
-      select.appendChild(option);
+  const headActions = el("div", "days-head-actions");
+  const todayBtn = el("button", "days-pill-btn", "Today");
+  todayBtn.type = "button";
+  todayBtn.addEventListener("click", () => {
+    if (todayIndex !== -1) selectDay(todayIndex);
+  });
+  headActions.appendChild(todayBtn);
+
+  const resetBtn = el("button", "text-button", "Reset");
+  resetBtn.type = "button";
+  resetBtn.addEventListener("click", () => {
+    if (!window.confirm("Reset day checklists to the default plan?")) return;
+    storeSet(PLAN_KEY, null);
+    plan = seedPlan();
+    render();
+  });
+  headActions.appendChild(resetBtn);
+  titleRow.appendChild(headActions);
+  head.appendChild(titleRow);
+  app.appendChild(head);
+
+  // Day chip strip
+  const chipStrip = el("nav", "day-chips");
+  chipStrip.setAttribute("aria-label", "Select a trip day");
+  app.appendChild(chipStrip);
+
+  // Main dynamic container
+  const stage = el("div", "day-stage");
+  app.appendChild(stage);
+
+  // Swipe support on the day card
+  let touchStartX = 0;
+  let touchStartY = 0;
+  stage.addEventListener("touchstart", (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", (e) => {
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (dx < 0 && activeIndex < days.length - 1) selectDay(activeIndex + 1);
+    else if (dx > 0 && activeIndex > 0) selectDay(activeIndex - 1);
+  }, { passive: true });
+
+  document.addEventListener("keydown", (e) => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight" && activeIndex < days.length - 1) selectDay(activeIndex + 1);
+    else if (e.key === "ArrowLeft" && activeIndex > 0) selectDay(activeIndex - 1);
+  });
+
+  function renderChips() {
+    while (chipStrip.firstChild) chipStrip.removeChild(chipStrip.firstChild);
+    days.forEach((day, idx) => {
+      const btn = el("button", "day-chip");
+      btn.type = "button";
+      const isToday = day.iso === todayIso;
+      const isActive = idx === activeIndex;
+      if (isActive) btn.classList.add("active");
+      if (isToday) btn.classList.add("is-today");
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+
+      btn.appendChild(el("span", "day-chip-date", day.date || day.iso));
+      btn.appendChild(el("span", "day-chip-dow",
+        isToday ? "Today" : (day.day ? day.day.slice(0, 3) : "")));
+
+      btn.addEventListener("click", () => selectDay(idx));
+      chipStrip.appendChild(btn);
+
+      if (isActive && typeof btn.scrollIntoView === "function") {
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
     });
 
-    select.value = "";
-    select.addEventListener("change", () => {
-      if (!select.value) return;
-      moveEntry({
-        id: entry.id,
-        fromLane: currentLane,
-        toLane: select.value,
-        beforeId: null
+    todayBtn.hidden = todayIndex === -1 || activeIndex === todayIndex;
+  }
+
+  function renderDayCard(day) {
+    const card = el("section", "day-card");
+    card.setAttribute("data-day", day.iso || "");
+
+    // Top bar: title + prev/next + progress
+    const cardHead = el("header", "day-card-head");
+    const titleWrap = el("div", "day-card-title");
+
+    const headingLine = el("div", "day-heading-line");
+    const heading = (day.date || day.iso) + (day.day ? " · " + day.day : "");
+    headingLine.appendChild(el("h2", null, heading));
+    if (day.iso === todayIso) {
+      headingLine.appendChild(el("span", "today-badge", "Today"));
+    }
+    titleWrap.appendChild(headingLine);
+
+    if (day.theme) titleWrap.appendChild(el("p", "day-theme", day.theme));
+    cardHead.appendChild(titleWrap);
+
+    const entries = plan.columns[day.iso] || [];
+    const progress = el("span", "planner-progress");
+    const updateProgress = () => {
+      const done = entries.filter(entryDone).length;
+      progress.textContent = entries.length ? done + "/" + entries.length : "0/0";
+    };
+    updateProgress();
+    cardHead.appendChild(progress);
+    card.appendChild(cardHead);
+
+    if (day.notes) {
+      card.appendChild(el("p", "day-note-banner", day.notes));
+    }
+
+    // Simple clean checklist
+    const list = el("ul", "day-list");
+    list.setAttribute("data-move-lane", "day:" + day.iso);
+
+    entries.forEach((entry) => {
+      const li = el("li", "day-row");
+      li.setAttribute("data-move-id", entry.id);
+
+      const check = el("input");
+      check.type = "checkbox";
+      check.checked = entryDone(entry);
+      check.setAttribute("aria-label", "Mark " + entry.task + " done");
+      li.classList.toggle("done", check.checked);
+      check.addEventListener("change", () => {
+        setEntryDone(entry, check.checked);
+        li.classList.toggle("done", check.checked);
+        updateProgress();
       });
+      li.appendChild(check);
+
+      const body = el("div", "day-row-body");
+      const line = el("div", "day-row-line");
+      if (entry.t) line.appendChild(el("span", "time", entry.t));
+      line.appendChild(el("span", "day-row-task", entry.task));
+      body.appendChild(line);
+
+      if (entry.must) {
+        const marks = el("div", "day-row-marks");
+        marks.appendChild(el("span", "badge", "must"));
+        body.appendChild(marks);
+      }
+      li.appendChild(body);
+
+      if (entry.kind === "custom") {
+        const rm = el("button", "planner-remove", "×");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "Remove " + entry.task);
+        rm.addEventListener("click", () => removeCustomItem(day.iso, entry.id));
+        li.appendChild(rm);
+      }
+
+      list.appendChild(li);
     });
-    return select;
-  }
+    card.appendChild(list);
 
-  function renderEntry(entry, currentLane) {
-    const label = entryLabel(entry);
-    const item = el("li", "planner-item");
-    item.setAttribute("data-move-id", entry.id);
-    if (entry.kind) item.classList.add("planner-item-" + entry.kind);
-
-    const handle = el("button", "move-handle", "⋮⋮");
-    handle.type = "button";
-    handle.setAttribute("aria-label", "Move " + label);
-    handle.title = "Drag, or use arrow keys";
-    item.appendChild(handle);
-
-    const check = el("input");
-    check.type = "checkbox";
-    check.checked = entryDone(entry);
-    check.setAttribute("aria-label", "Mark " + label + " done");
-    check.addEventListener("change", () => {
-      setEntryDone(entry, check.checked);
-      item.classList.toggle("done", check.checked);
-      const dayIso = findEntryDay(entry.id);
-      if (dayIso) updateProgress(dayIso);
-    });
-    item.classList.toggle("done", check.checked);
-    item.appendChild(check);
-
-    const main = el("div", "planner-item-main");
-    const line = el("div", "planner-item-line");
-    if (entry.t) line.appendChild(el("span", "time", entry.t));
-    line.appendChild(el("span", "planner-item-title", label));
-    main.appendChild(line);
-
-    if (entry.area) {
-      main.appendChild(el("p", "planner-item-meta", entry.area));
-    }
-
-    const marks = el("div", "planner-item-marks");
-    if (entry.must) marks.appendChild(badge("must"));
-    if (entry.choice) marks.appendChild(badge("either/or"));
-    if (entry.reservation) marks.appendChild(badge("reservation"));
-    if (entry.kind === "idea" && currentLane !== "bank") marks.appendChild(badge("idea"));
-    if (entry.kind === "custom") marks.appendChild(badge("custom"));
-    if (marks.childNodes.length) main.appendChild(marks);
-
-    if (entry.note && entry.kind === "idea") {
-      main.appendChild(el("p", "planner-item-note", entry.note));
-    }
-
-    item.appendChild(main);
-
-    const actions = el("div", "planner-item-actions");
-    actions.appendChild(moveSelect(entry, currentLane, label));
-    if (entry.kind === "custom") {
-      const remove = el("button", "planner-remove", "Remove");
-      remove.type = "button";
-      remove.addEventListener("click", () => removeCustomEntry(entry, currentLane));
-      actions.appendChild(remove);
-    }
-    item.appendChild(actions);
-
-    return item;
-  }
-
-  function addForm(lane, placeholder) {
+    // Quick add form
     const form = el("form", "planner-add");
-    form.setAttribute("data-add-lane", lane);
     const input = el("input");
     input.type = "text";
     input.required = true;
     input.maxLength = 120;
     input.autocomplete = "off";
-    input.placeholder = placeholder;
-    input.setAttribute("aria-label", placeholder);
+    input.placeholder = "Add a stop to " + (day.date || "today") + "…";
+    input.setAttribute("aria-label", input.placeholder);
     form.appendChild(input);
 
-    const button = el("button", "text-button", "Add");
-    button.type = "submit";
-    form.appendChild(button);
+    const addBtn = el("button", "text-button", "Add");
+    addBtn.type = "submit";
+    form.appendChild(addBtn);
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (addCustomEntry(input.value, lane)) input.value = "";
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (addItemToDay(day.iso, input.value)) input.value = "";
     });
-    return form;
-  }
+    card.appendChild(form);
 
-  function renderBank() {
-    const section = el("section", "planner-bank");
-    const bankHead = el("div", "planner-section-head");
-    bankHead.appendChild(el("h2", null, "Unscheduled"));
-    bankHead.appendChild(el("span", "planner-progress", String(plan.bank.length)));
-    section.appendChild(bankHead);
-    section.appendChild(el("p", "muted",
-      "Park ideas here, then move them into a day when they become real."));
-    section.appendChild(addForm("bank", "Add an unscheduled item"));
-
-    const list = el("ul", "planner-list planner-bank-list");
-    list.setAttribute("data-move-lane", "bank");
-    plan.bank.forEach((entry) => {
-      list.appendChild(renderEntry(entry, "bank"));
-    });
-    section.appendChild(list);
-    return section;
-  }
-
-  function renderDay(day) {
-    const section = el("section", "planner-day");
-    section.setAttribute("data-day", day.iso || "");
-
-    const dayHead = el("header", "planner-day-head");
-    const titleWrap = el("div", "planner-day-title");
-    titleWrap.appendChild(el("h2", null, dayLabel(day)));
-    if (day.theme) titleWrap.appendChild(el("p", "planner-theme", day.theme));
-    dayHead.appendChild(titleWrap);
-
-    const progress = el("span", "planner-progress");
-    progressNodes[day.iso] = progress;
-    dayHead.appendChild(progress);
-    section.appendChild(dayHead);
-
-    const list = el("ul", "planner-list");
-    list.setAttribute("data-move-lane", "day:" + day.iso);
-    (plan.columns[day.iso] || []).forEach((entry) => {
-      list.appendChild(renderEntry(entry, "day:" + day.iso));
-    });
-    section.appendChild(list);
-    section.appendChild(addForm("day:" + day.iso, "Add to " + (day.date || "this day")));
-
-    const meta = [];
-    if (day.stay) meta.push("Stay: " + day.stay);
-    if (day.notes) meta.push(day.notes);
-    if (meta.length) {
-      const details = el("details", "planner-notes");
-      details.appendChild(el("summary", null, "Notes"));
-      meta.forEach((text) => details.appendChild(el("p", null, text)));
-      section.appendChild(details);
+    // Prev / Next day footer buttons
+    const pager = el("div", "day-pager");
+    const prevBtn = el("button", "day-pager-btn");
+    prevBtn.type = "button";
+    if (activeIndex > 0) {
+      prevBtn.textContent = "← " + days[activeIndex - 1].date;
+      prevBtn.addEventListener("click", () => selectDay(activeIndex - 1));
+    } else {
+      prevBtn.textContent = "← Start";
+      prevBtn.disabled = true;
     }
 
-    return section;
+    const swipeHint = el("span", "day-swipe-hint", "Swipe to switch days");
+
+    const nextBtn = el("button", "day-pager-btn");
+    nextBtn.type = "button";
+    if (activeIndex < days.length - 1) {
+      nextBtn.textContent = days[activeIndex + 1].date + " →";
+      nextBtn.addEventListener("click", () => selectDay(activeIndex + 1));
+    } else {
+      nextBtn.textContent = "End →";
+      nextBtn.disabled = true;
+    }
+
+    pager.appendChild(prevBtn);
+    pager.appendChild(swipeHint);
+    pager.appendChild(nextBtn);
+    card.appendChild(pager);
+
+    return card;
+  }
+
+  function renderSuggestions(day) {
+    const wrap = el("section", "day-suggestions");
+    const daySuggestions = Array.isArray(day.suggestions) ? day.suggestions : [];
+
+    if (daySuggestions.length) {
+      wrap.appendChild(el("h3", "suggestions-heading", "Suggestions for " + (day.date || "today")));
+      const ul = el("ul", "suggestions-list");
+      daySuggestions.forEach((text) => {
+        const li = el("li", "suggestion-row");
+        li.appendChild(el("span", "suggestion-text", text));
+        const btn = el("button", "suggestion-add", "+ Add");
+        btn.type = "button";
+        btn.addEventListener("click", () => addItemToDay(day.iso, text));
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+    }
+
+    if (ideas.length) {
+      const details = el("details", "suggestions-more");
+      details.appendChild(el("summary", null, "All saved ideas (" + ideas.length + ")"));
+      const ul = el("ul", "suggestions-list");
+      ideas.forEach((idea) => {
+        const li = el("li", "suggestion-row");
+        const info = el("div", "suggestion-info");
+        info.appendChild(el("span", "suggestion-text", idea.title || "Idea"));
+        if (idea.area) info.appendChild(el("span", "suggestion-area", idea.area));
+        li.appendChild(info);
+
+        const btn = el("button", "suggestion-add", "+ Add");
+        btn.type = "button";
+        btn.addEventListener("click", () => addItemToDay(day.iso, idea.title || "Idea"));
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+      details.appendChild(ul);
+      wrap.appendChild(details);
+    }
+
+    return wrap;
   }
 
   function render() {
-    app.querySelectorAll(".planner-board, .planner-bank").forEach((node) => node.remove());
-    Object.keys(progressNodes).forEach((key) => delete progressNodes[key]);
-
-    app.appendChild(renderBank());
-    const board = el("div", "planner-board");
-    days.forEach((day) => board.appendChild(renderDay(day)));
-    app.appendChild(board);
-    days.forEach((day) => updateProgress(day.iso));
-
-    if (focusAfterRender) {
-      const focusTarget = app.querySelector(focusAfterRender);
-      focusAfterRender = null;
-      if (focusTarget) focusTarget.focus({ preventScroll: true });
-    }
+    renderChips();
+    while (stage.firstChild) stage.removeChild(stage.firstChild);
+    const day = days[activeIndex];
+    stage.appendChild(renderDayCard(day));
+    stage.appendChild(renderSuggestions(day));
   }
 
-  resetButton.addEventListener("click", () => {
-    if (!window.confirm("Reset the planner layout on this browser?")) return;
-    storeSet(PLAN_KEY, null);
-    plan = seedPlan();
-    render();
-    announce("Planner layout reset.");
-  });
-
   render();
-  revealStagger();
 
   if (window.NYCMove && window.NYCMove.attach) {
-    window.NYCMove.attach(app, {
-      onMove: moveEntry
-    });
+    window.NYCMove.attach(app, { onMove: moveEntry });
   }
 })();

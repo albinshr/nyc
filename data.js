@@ -56,15 +56,18 @@ const TRIP = {
       day: "Thursday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Arrive and reach midnight",
-      notes: "Official ball-drop pens are unrealistic after the 2:18 PM arrival. Choose a distant view or ticketed venue before the trip; no venue is selected.",
+      theme: "Arrive & New Year's Eve",
+      notes: "Skip locked-down Times Square pens. Eat on 9th Ave (Hell's Kitchen), then catch free midnight fireworks in Central Park or skyline views in LIC.",
       checklist: [
         { t: "06:00", task: "Depart SEA on UA1900.", must: true },
-        { t: "14:18", task: "Arrive at EWR and travel toward lodging." },
-        { t: "16:00", task: "Drop bags and reset; exact timing depends on the lodging neighborhood." },
-        { t: "17:30", task: "Eat early near the chosen midnight plan." },
-        { t: "20:00", task: "Go to the selected distant-view spot or ticketed venue." },
-        { t: "23:30", task: "Be in place for midnight in New York.", must: true }
+        { t: "14:18", task: "Arrive at EWR and drop bags." },
+        { t: "20:30", task: "Dinner & drinks on 9th Ave (Hell's Kitchen — e.g. Rudy's or Blue Ruin)." },
+        { t: "23:15", task: "Head to Central Park (Cherry Hill / 72nd St) for free midnight fireworks.", must: true }
+      ],
+      suggestions: [
+        "Gantry Plaza State Park (LIC) — 15 min on the 7 train for Midtown skyline views",
+        "Grand Army Plaza (Prospect Park) — free music at 10 PM + midnight fireworks",
+        "Pier 1 (DUMBO) — Lower Manhattan skyline views"
       ]
     },
     {
@@ -73,15 +76,20 @@ const TRIP = {
       day: "Friday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Downtown walk, High Line, and Edge sunset",
-      notes: "Sunny 45°F forecast makes Jan 1 the clearest day for the High Line and Edge at sunset. Many retail shops have reduced holiday hours, though AMNH (open 10 AM-5:30 PM on Jan 1) and The Oculus are open indoors.",
+      theme: "Chinatown, High Line & Edge sunset",
+      notes: "Sunny 45°F — clearest day for Edge (open 7 AM-11 PM on Jan 1, holiday light show runs through Jan 3). The Met, MoMI, Belvedere Castle, and Warby Parker Literatureland are closed Jan 1.",
       checklist: [
-        { t: "10:00", task: "Late breakfast near lodging." },
-        { t: "11:00", task: "Walk Chinatown and stop for lunch when ready." },
-        { t: "13:00", task: "Visit the outdoor 9/11 Memorial plaza, step inside The Oculus (free architecture warm-up), and check Tom Sachs statues at 17 State St / Battery Park." },
-        { t: "14:45", task: "Head up the West Side and walk the High Line north into Hudson Yards (great winter architecture + disposable-camera shots)." },
-        { t: "16:00", task: "Edge Observation Deck at 30 Hudson Yards for sunset (timed tickets from $44; clear sky forecast)." },
-        { t: "18:30", task: "Dinner in Hell's Kitchen / Chelsea, Chinatown, or near lodging." }
+        { t: "10:30", task: "Late breakfast near lodging." },
+        { t: "11:30", task: "Chinatown food crawl & lunch." },
+        { t: "13:15", task: "9/11 Memorial plaza, The Oculus (free indoors), & Tom Sachs statues (17 State St)." },
+        { t: "14:45", task: "Walk the High Line north into Hudson Yards." },
+        { t: "16:00", task: "Edge Observation Deck (30 Hudson Yards, open 7 AM-11 PM) for sunset.", must: true },
+        { t: "18:30", task: "Dinner in Chelsea, Hell's Kitchen, or Chinatown." }
+      ],
+      suggestions: [
+        "American Museum of Natural History is open 10 AM-5:30 PM on Jan 1 if you want an early indoor museum",
+        "Battery Park waterfront walk right by 17 State St",
+        "Coney Island Polar Bear Plunge (Jan 1 afternoon)"
       ]
     },
     {
@@ -90,14 +98,19 @@ const TRIP = {
       day: "Saturday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Astoria museum, indoor Williamsburg market, and film cameras",
-      notes: "Sat Jan 2 has light rain/snow forecast, so indoor stops fit best. Museum of the Moving Image opens 11 AM-6 PM; Artists & Fleas is indoors in Williamsburg. Note: AMNH is also open late until 8 PM on Jan 2 as an indoor backup.",
+      theme: "Astoria museum & indoor Williamsburg",
+      notes: "Light rain/snow forecast (34-43°F), so everything today is indoors. Museum of the Moving Image is open 11 AM-6 PM; Artists & Fleas is indoors 11 AM-7 PM.",
       checklist: [
-        { t: "09:45", task: "Head to Astoria." },
-        { t: "11:00", task: "Visit the Museum of the Moving Image; confirm holiday hours before going." },
+        { t: "11:00", task: "Museum of the Moving Image (Astoria, open 11 AM-6 PM)." },
         { t: "13:30", task: "Lunch in Astoria." },
-        { t: "15:00", task: "Browse Artists & Fleas in Williamsburg (70 N 7th St, indoors) and stop by Kubus Photo nearby for disposable cameras/film — or 50 Norman in Greenpoint for Japanese design & coffee." },
-        { t: "18:00", task: "Dinner in Williamsburg or near lodging (or late indoor visit to AMNH, open until 8 PM on Saturdays in Jan)." }
+        { t: "15:00", task: "Artists & Fleas Williamsburg (70 N 7th St, indoors 11 AM-7 PM)." },
+        { t: "16:30", task: "Pick up disposable/film cameras at Kubus Photo (Williamsburg)." },
+        { t: "18:00", task: "Dinner in Williamsburg or near lodging." }
+      ],
+      suggestions: [
+        "50 Norman (Greenpoint) — Japanese design, ceramics & coffee hangout",
+        "AMNH has extended Saturday hours until 8 PM tonight (great rainy-day backup)",
+        "Bathhouse Williamsburg if you want an indoor rain-day spa instead of Tue"
       ]
     },
     {
@@ -106,15 +119,20 @@ const TRIP = {
       day: "Sunday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Flea market cameras, AMNH, Central Park view, and The Met",
-      notes: "Grand Bazaar NYC (100 W 77th St, Sundays 10 AM-5 PM, indoor/outdoor) is 2 blocks from AMNH and great for vintage/disposable cameras (Chelsea Flea at 29 W 25th St is the downtown alternative). Walk right across Central Park via Belvedere Castle to The Met, then hit MO Lounge or FiDi.",
+      theme: "Flea market cameras, AMNH, Central Park & The Met",
+      notes: "Sunny 40°F. Grand Bazaar NYC (Sun 10 AM-5 PM) is 2 blocks from AMNH (10 AM-5:30 PM), then walk straight across Central Park via Belvedere Castle (10 AM-5 PM) to The Met (10 AM-5 PM).",
       checklist: [
-        { t: "10:00", task: "Browse Grand Bazaar NYC at 100 W 77th St (Sunday flea market for vintage/disposable cameras, 2 blocks from AMNH) — or Chelsea Flea at 29 W 25th St." },
-        { t: "11:00", task: "Visit the American Museum of Natural History (Central Park West & 79th St; Gilder Center, dinosaurs, Rose Center)." },
-        { t: "13:00", task: "Walk across Central Park via Belvedere Castle (free elevated park view, open until 5 PM) and stop for Uncle Sam's Pizza in Manhattan." },
-        { t: "14:00", task: "Visit The Met (Metropolitan Museum of Art, Upper East Side)." },
-        { t: "16:15", task: "Warm sunset view at MO Lounge (Mandarin Oriental 35th fl, 80 Columbus Circle) — or head downtown to FiDi for Mercer Labs (21 Dey St) / 9/11 Museum." },
-        { t: "18:30", task: "Dinner in FiDi, Chinatown, or near lodging — or meet up to bother Will (friend) and use his sauna." }
+        { t: "10:00", task: "Grand Bazaar NYC (100 W 77th St, Sun 10 AM-5 PM) for vintage/disposable cameras." },
+        { t: "11:00", task: "American Museum of Natural History (CPW & 79th St, open 10 AM-5:30 PM)." },
+        { t: "13:00", task: "Walk Central Park via Belvedere Castle (free view) + Uncle Sam's Pizza." },
+        { t: "14:00", task: "The Met (Fifth Ave, open 10 AM-5 PM)." },
+        { t: "16:30", task: "Sunset drink/coffee at MO Lounge (Mandarin Oriental 35th fl, Columbus Circle)." },
+        { t: "18:30", task: "Dinner or bother Will (friend) and use his sauna." }
+      ],
+      suggestions: [
+        "Chelsea Flea (29 W 25th St, Sun 8 AM-5 PM) as an alternative camera flea market",
+        "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) or 9/11 Museum in FiDi",
+        "Top of the Rock (70th fl) if you want a paid open-air Central Park deck"
       ]
     },
     {
@@ -123,20 +141,20 @@ const TRIP = {
       day: "Monday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Choose city, BAPS, or Niagara",
-      notes: "City remains the primary plan. BAPS is easiest today if Niagara is skipped. Niagara only fits as a flight-based day trip or a Jan 4-5 overnight, and that overnight conflicts with BAPS. Niagara transport needs advance booking. Wingate Park calisthenics with Everett and Sam has no fixed time.",
+      theme: "Brooklyn Bridge, DUMBO & calisthenics",
+      notes: "Sunny 40°F. City/Brooklyn plan is default. Note: NYPL & Morgan Library are closed Mondays. BAPS Akshardham (open Mon 9 AM-7:30 PM, closed Tue) or Niagara are optional swaps below.",
       checklist: [
-        { t: "08:00", task: "Start the pre-chosen module: city, BAPS, or Niagara." },
-        { t: "08:30", task: "City plan: walk the Brooklyn Bridge pedestrian walkway into DUMBO (free skyline & disposable-camera views at Pier 1 / Pebble Beach).", choice: "city" },
-        { t: "08:30", task: "BAPS plan: leave for Robbinsville; allow roughly 2-2.5 hours door-to-door each way.", choice: "baps" },
-        { t: "08:30", task: "Niagara plan: use a flight-based module or start the overnight; land travel is too slow for a day trip.", choice: "niagara" },
-        { t: "11:00", task: "Visit BAPS Akshardham; it is open 9 AM-7:30 PM and closed Tuesdays.", choice: "baps" },
-        { t: "12:00", task: "City plan: mosaic lamp workshop in DUMBO if booked.", choice: "city" },
-        { t: "13:30", task: "BAPS plan: begin the return to New York.", choice: "baps" },
-        { t: "14:30", task: "City plan: Area 53 DUMBO nearby.", choice: "city" },
-        { t: "16:00", task: "BAPS plan: arrive back in New York, depending on transport.", choice: "baps" },
-        { t: "17:00", task: "Niagara plan: see winter viewpoints, then overnight in Niagara Falls or Buffalo if booked.", choice: "niagara" },
-        { t: "18:30", task: "City plan: dinner in Brooklyn or near lodging.", choice: "city" }
+        { t: "09:30", task: "Walk Brooklyn Bridge into DUMBO (Pier 1 / Pebble Beach photo ops)." },
+        { t: "12:00", task: "Mosaic Turkish lamp workshop in DUMBO (195 Plymouth St, if booked)." },
+        { t: "14:30", task: "Area 53 DUMBO (laser tag & mini bowling)." },
+        { t: "16:30", task: "Wingate Park calisthenics with Everett & Sam (flexible time)." },
+        { t: "18:30", task: "Dinner in Brooklyn or near lodging." }
+      ],
+      suggestions: [
+        "Swap whole day: BAPS Akshardham in NJ (open 9 AM-7:30 PM Mon, ~2-2.5 hr each way)",
+        "Swap Mon-Tue: Niagara Falls flight/overnight (conflicts with BAPS & Tue city plan)",
+        "9/11 Museum free Monday evening tickets (5:30-7 PM, released Mon 7 AM)",
+        "Brooklyn Cat Cafe (76 Montague St, Brooklyn Heights) — near DUMBO"
       ]
     },
     {
@@ -145,18 +163,21 @@ const TRIP = {
       day: "Tuesday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Flexible city day or Niagara return",
-      notes: "In the city-first plan, this is the open day for a spa, shopping, and a cat cafe. City items also apply after a BAPS day; only a Niagara overnight displaces them. BAPS is closed on Tuesdays.",
+      theme: "Spa, Warby Parker & SoHo design loop",
+      notes: "Sunny 42°F. Everything in the afternoon is within a 5-8 min walk in NoHo/SoHo/NoLita. Literatureland closes at 6 PM; Blue in Green opens at 12 PM.",
       checklist: [
-        { t: "08:30", task: "Niagara plan: see winter viewpoints; boat attractions are closed.", choice: "niagara" },
-        { t: "10:00", task: "City plan: use a booked spa slot at Bathhouse or AIRE.", choice: "city" },
-        { t: "11:00", task: "Niagara plan: begin the return through Buffalo or the chosen transport.", choice: "niagara" },
-        { t: "13:30", task: "City plan: lunch near the spa location.", choice: "city" },
-        { t: "14:15", task: "City plan: visit Literatureland by Warby Parker at 666 Broadway (NoHo, open until 6 PM) — plus Warby Parker Greene St (121 Greene St, 6 min walk) if shopping regular prescription frames.", choice: "city" },
-        { t: "15:15", task: "City plan: SoHo/NoLita design & denim loop — Blue in Green (8 Greene St, Japanese selvedge denim), Roman and Williams Guild (53 Howard St), Aimé Leon Dore / Café Leon Dore (224 Mulberry St), and Thirteen Crosby (4A Prince St).", choice: "city" },
-        { t: "16:30", task: "City plan: visit Meow Parlour if reserved.", choice: "city" },
-        { t: "18:00", task: "Niagara plan: be back in New York; no transport is booked.", choice: "niagara" },
-        { t: "19:00", task: "Pack for the early flight and keep dinner simple." }
+        { t: "10:00", task: "Spa slot at Bathhouse (Flatiron/Williamsburg) or AIRE (88 Franklin St)." },
+        { t: "13:00", task: "Lunch near the spa." },
+        { t: "14:15", task: "Literatureland by Warby Parker (666 Broadway, 10 AM-6 PM) + Greene St flagship (121 Greene St) for glasses." },
+        { t: "15:15", task: "SoHo/NoLita loop: Blue in Green (8 Greene St), Thirteen Crosby (4A Prince St), Aimé Leon Dore (224 Mulberry St)." },
+        { t: "16:45", task: "Meow Parlour (43 Essex St, if reserved)." },
+        { t: "19:00", task: "Simple dinner & pack for early flight." }
+      ],
+      suggestions: [
+        "Roman and Williams Guild (53 Howard St) — design showroom, Japanese ceramics & café",
+        "NYPL Rose Main Reading Room (476 5th Ave, free) or Morgan Library (225 Madison Ave)",
+        "B&H Photo (420 9th Ave) for film/disposables if you still need any",
+        "Bother Will (friend) and use his sauna if missed on Sunday"
       ]
     },
     {
@@ -166,12 +187,13 @@ const TRIP = {
       base: "New York",
       stay: "None — flying home",
       theme: "Fly home",
-      notes: "Exact departure time for EWR depends on the lodging neighborhood, which is still unknown. Keep the morning clear.",
+      notes: "Keep the morning clear; adjust departure time once lodging neighborhood is confirmed.",
       checklist: [
-        { t: "04:45", task: "Leave for EWR; adjust after lodging is confirmed." },
+        { t: "04:45", task: "Leave for EWR." },
         { t: "07:45", task: "Depart EWR on UA1330.", must: true },
         { t: "11:06", task: "Arrive at SEA." }
-      ]
+      ],
+      suggestions: []
     }
   ],
   ideas: [
