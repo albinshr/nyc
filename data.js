@@ -61,12 +61,13 @@ const TRIP = {
       checklist: [
         { t: "06:00", task: "Depart SEA on UA1900.", must: true },
         { t: "14:18", task: "Arrive at EWR and drop bags." },
+        { t: "16:30", task: "Browse Columbus Circle Holiday Market (59th St & CPW — final day is Dec 31, ends 8 PM)." },
         { t: "20:30", task: "Dinner & drinks on 9th Ave (Hell's Kitchen — e.g. Rudy's or Blue Ruin)." },
         { t: "23:15", task: "Head to Central Park (Cherry Hill / 72nd St) for free midnight fireworks.", must: true }
       ],
       suggestions: [
+        "Prospect Park New Year's Eve Fireworks — free live entertainment at Grand Army Plaza from 10 PM, midnight fireworks",
         "Gantry Plaza State Park (LIC) — 15 min on the 7 train for Midtown skyline views",
-        "Grand Army Plaza (Prospect Park) — free music at 10 PM + midnight fireworks",
         "Pier 1 (DUMBO) — Lower Manhattan skyline views"
       ]
     },
@@ -87,8 +88,11 @@ const TRIP = {
         { t: "18:30", task: "Dinner in Chelsea, Hell's Kitchen, or Chinatown." }
       ],
       suggestions: [
+        "Bryant Park Winter Village — holiday shops close Jan 3 (Jan 1: 10 AM-9 PM; free skating open until midnight if you bring or rent skates)",
+        "New Year's Day Super Hike — free NYC Parks urban ranger hikes in city parks",
         "American Museum of Natural History is open 10 AM-5:30 PM on Jan 1 if you want an early indoor museum",
-        "Battery Park waterfront walk right by 17 State St",
+        "NYPL Stephen A. Schwarzman Building (476 5th Ave) — free holiday tours + Astor Hall tree up through Jan 4",
+        "Coney Island Frost Fest at Luna Park — final day Jan 1, sideshow + retro arcade (far out in Brooklyn)",
         "Coney Island Polar Bear Plunge (Jan 1 afternoon)"
       ]
     },
@@ -108,6 +112,8 @@ const TRIP = {
         { t: "18:00", task: "Dinner in Williamsburg or near lodging." }
       ],
       suggestions: [
+        "Genesis House First Snow Exhibition — free immersive winter art installation with real-time snowfall & Korean cultural programming (Meatpacking, Tue-Sun 10 AM-5 PM, closed Mon; runs through Feb 2027)",
+        "Grand Central Holiday Train Show — free model trains in the Main Concourse, open until 1 AM",
         "50 Norman (Greenpoint) — Japanese design, ceramics & coffee hangout",
         "AMNH has extended Saturday hours until 8 PM tonight (great rainy-day backup)",
         "Bathhouse Williamsburg if you want an indoor rain-day spa instead of Tue"
@@ -132,7 +138,8 @@ const TRIP = {
       suggestions: [
         "Chelsea Flea (29 W 25th St, Sun 8 AM-5 PM) as an alternative camera flea market",
         "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) or 9/11 Museum in FiDi",
-        "Top of the Rock (70th fl) if you want a paid open-air Central Park deck"
+        "Top of the Rock (70th fl) if you want a paid open-air Central Park deck",
+        "Note: Columbus Circle Holiday Market already closed Dec 31 (Bryant Park Winter Village shops close tonight Jan 3)"
       ]
     },
     {
@@ -261,11 +268,38 @@ const TRIP = {
       reservation: false
     },
     {
-      id: "nypl-morgan-library",
-      title: "NYPL Rose Main Reading Room & Morgan Library",
+      id: "genesis-house-first-snow",
+      title: "Genesis House First Snow Exhibition",
+      area: "Meatpacking District, Manhattan",
+      bucket: "want",
+      note: "Free immersive winter art installation with real-time snowfall and Korean cultural programming. Open Tue-Sun 10 AM-5 PM, closed Mondays; runs through February 2027.",
+      url: "https://www.genesishouse.com/events/detail/first-snow-at-genesis-house",
+      reservation: false
+    },
+    {
+      id: "grand-central-train-show",
+      title: "Grand Central Holiday Train Show",
       area: "Midtown, Manhattan",
       bucket: "want",
-      note: "Two jaw-dropping warm indoor architectural hangouts: NYPL Stephen A. Schwarzman Building (476 5th Ave, free Beaux-Arts Rose Main Reading Room) and Morgan Library & Museum (225 Madison Ave, J.P. Morgan's Italian Renaissance library). Both closed Mondays; great any Tue/Fri/Sat/Sun.",
+      note: "Free model train display in the Main Concourse of Grand Central Terminal (89 E 42nd St), running through Feb 27, 2027. Terminal is open 5:15 AM-2 AM.",
+      url: null,
+      reservation: false
+    },
+    {
+      id: "bryant-park-winter-village",
+      title: "Bryant Park Winter Village",
+      area: "Midtown, Manhattan",
+      bucket: "want",
+      note: "Holiday Shops close Jan 3, 2027 (Sat/Sun 10 AM-8 PM, New Year's Day 10 AM-9 PM). Free-admission ice-skating rink stays open through Feb 28 (until midnight on Jan 1-3 if you bring or rent skates).",
+      url: "https://bryantpark.org/activities/bank-of-america-winter-village-at-bryant-park",
+      reservation: false
+    },
+    {
+      id: "nypl-holiday-tours",
+      title: "NYPL Rose Main Reading Room, holiday tours & Morgan Library",
+      area: "Midtown, Manhattan",
+      bucket: "want",
+      note: "Free warm indoor architectural hangouts: NYPL Stephen A. Schwarzman Building (476 5th Ave — free historic building tours, Beaux-Arts Rose Main Reading Room, Astor Hall holiday tree up through Jan 4) and Morgan Library & Museum (225 Madison Ave). Both closed Mondays.",
       url: "https://www.nypl.org/locations/schwarzman",
       reservation: false
     },
