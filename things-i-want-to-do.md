@@ -24,7 +24,8 @@ Use `- [ ]` for open items and `- [x]` for done items.
 - [ ] Miffy and Hello Kitty statues — 17 State St near Battery Park
 - [ ] Bathhouse or AIRE Ancient Baths — pick one spa
 - [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo
-- [ ] Literatureland by Warby Parker — 666 Broadway (NoHo), Intelligent Eyewear pop-up (full glasses selection & eye exams 6 min away at 121 Greene St, SoHo)
+- [x] Literatureland by Warby Parker — 666 Broadway (NoHo) — DONE Jan 1 (visited in person)
+- [ ] Little Island (Pier 55) — free floating park on the Hudson at W 13th St; best at sunset, pairs with High Line walk north + Edge (planned Tue Jan 5)
 - [ ] SoHo/NoLita design & Japanese denim loop — Blue in Green (8 Greene St), Roman and Williams Guild (53 Howard St), Aimé Leon Dore / Café Leon Dore (224 Mulberry St)
 - [ ] NYPL Rose Main Reading Room & Morgan Library — Midtown Beaux-Arts / Renaissance architecture (closed Mondays)
 - [ ] Brooklyn Bridge walk & DUMBO waterfront (Pier 1 / Pebble Beach) — free winter skyline & disposable-camera photo ops
@@ -36,6 +37,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 
 - [ ] Chinatown food crawl
 - [ ] Nepali Bhanchha Ghar — 74-15 Roosevelt Ave, Jackson Heights (momo & thali; lunch Fri Jan 1)
+- [ ] Tsumo UWS — omakase/handrolls at 782 Amsterdam Ave (group dinner Jan 1)
 - [ ] Uncle Sam's Pizza — Manhattan
 - [ ] Ceres — 164 Mott St, Little Italy (nduja + burrata or vodka pie; closed Mon-Tue)
 - [ ] L'Industrie Pizzeria — 254 S 2nd St, Williamsburg (burrata slice; Sat Jan 2 dinner)

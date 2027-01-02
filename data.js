@@ -184,16 +184,18 @@ const TRIP = {
       day: "Tuesday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Spa, Warby Parker & SoHo design loop",
-      notes: "Sunny 42°F. Everything in the afternoon is within a 5-8 min walk in NoHo/SoHo/NoLita. Literatureland closes at 6 PM; Blue in Green opens at 12 PM.",
+      theme: "Spa, SoHo design loop, Little Island sunset & Edge",
+      notes: "Sunny 42°F. Warby Parker already done on Jan 1, so the evening is now a west-side golden-hour run: Little Island at sunset (~4:40 PM), High Line north, Edge night skyline. Times are tight but every leg is a short walk — tap a time to shift the cascade if you run late.",
       checklist: [
         { t: "10:00", task: "Spa slot at Bathhouse (Flatiron/Williamsburg) or AIRE (88 Franklin St)." },
         { t: "13:00", task: "Lunch near the spa." },
-        { t: "14:15", task: "Literatureland by Warby Parker (666 Broadway, 10 AM-6 PM) + Greene St flagship (121 Greene St) for glasses." },
-        { t: "15:15", task: "SoHo/NoLita loop: Blue in Green (8 Greene St), Thirteen Crosby (4A Prince St), Aimé Leon Dore (224 Mulberry St)." },
-        { t: "16:45", task: "Meow Parlour (43 Essex St, if reserved)." },
-        { t: "18:00", task: "Pizza at Scarr's (35 Orchard St, LES — 1 block from Meow Parlour; open daily til 9:30 PM)." },
-        { t: "19:30", task: "Pack for early flight; keep rest of night simple." }
+        { t: "14:00", task: "Meow Parlour (43 Essex St, if reserved — cat cafes close early, so it goes first)." },
+        { t: "15:00", task: "SoHo/NoLita loop: Blue in Green (8 Greene St), Thirteen Crosby (4A Prince St), Aimé Leon Dore (224 Mulberry St)." },
+        { t: "16:15", task: "Little Island (Pier 55, free) for golden hour — sunset over the Hudson ~4:40 PM.", must: true },
+        { t: "16:50", task: "Walk the High Line north to Hudson Yards (~30-40 min, closes 10 PM)." },
+        { t: "17:45", task: "Edge Observation Deck night skyline (open until 11 PM)." },
+        { t: "19:15", task: "Pizza at Scarr's (35 Orchard St, LES — open daily til 9:30 PM)." },
+        { t: "20:45", task: "Pack for early flight; keep rest of night simple." }
       ],
       suggestions: [
         "Roman and Williams Guild (53 Howard St) — design showroom, Japanese ceramics & café",
@@ -242,7 +244,7 @@ const TRIP = {
       id: "the-met",
       title: "The Met",
       area: "Upper East Side, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "Metropolitan Museum of Art on Fifth Ave. Planned for Sunday Jan 3 across Central Park from AMNH and Belvedere Castle.",
       url: "https://www.metmuseum.org/visit",
       reservation: false
@@ -251,7 +253,7 @@ const TRIP = {
       id: "amnh",
       title: "American Museum of Natural History",
       area: "Upper West Side, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "Central Park West & 79th St. Open daily 10 AM-5:30 PM (including Jan 1) and open late until 8 PM on Sat Jan 2. Pairs directly with Grand Bazaar NYC (2 blocks away) and a walk across Central Park to The Met on Sun Jan 3. Note: Butterfly Vivarium closes starting Tue Jan 5.",
       url: "https://www.amnh.org/plan-your-visit/hours",
       reservation: true
@@ -260,7 +262,7 @@ const TRIP = {
       id: "edge-nyc",
       title: "Edge Observation Deck",
       area: "Hudson Yards, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "30 Hudson Yards outdoor 360° sky deck + indoor experience; timed tickets from $44. Best on a clear sunny afternoon (Fri Jan 1 at sunset) paired with a walk up the High Line.",
       url: "https://www.edgenyc.com/get-tickets/",
       reservation: true
@@ -269,7 +271,7 @@ const TRIP = {
       id: "grand-bazaar-nyc",
       title: "Grand Bazaar NYC & disposable/vintage film cameras",
       area: "Upper West Side / Williamsburg / Midtown West",
-      bucket: "want",
+      bucket: "must",
       note: "Brooklyn Flea DUMBO outdoor season ended Dec 21. Best January spots for disposable & vintage film cameras: Grand Bazaar NYC (100 W 77th St, Sundays 10 AM-5 PM, indoor/outdoor, 2 blocks from AMNH), Chelsea Flea (29 W 25th St, Sat/Sun), Kubus Photo (Williamsburg), Photodom (Brooklyn), or B&H Photo (420 9th Ave, closed Sat).",
       url: "https://grandbazaarnyc.org/",
       reservation: false
@@ -332,7 +334,7 @@ const TRIP = {
       id: "central-park-view",
       title: "Central Park viewpoint (Belvedere Castle / MO Lounge / Top of the Rock)",
       area: "Central Park / Columbus Circle, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "Best winter value picks (Met Roof Garden is closed in winter): Belvedere Castle (free, 6-min walk from The Met, daily 10 AM-5 PM, closed Jan 1); MO Lounge at Mandarin Oriental 35th fl (80 Columbus Circle — floor-to-ceiling panoramic park + skyline view for the price of a coffee or cocktail); or Top of the Rock (70th fl open-air 360° deck if paying for the full aerial wow view).",
       url: "https://www.centralparknyc.org/locations/belvedere-castle",
       reservation: false
@@ -395,7 +397,7 @@ const TRIP = {
       id: "chelsea-flea",
       title: "Chelsea Flea",
       area: "Chelsea, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "Year-round weekend substitute at 29 W 25th St. It is outdoors, so check the exact schedule and weather before going.",
       url: "https://www.chelseaflea.com/",
       reservation: false
@@ -422,7 +424,7 @@ const TRIP = {
       id: "bother-will",
       title: "Bother Will (friend) — use his sauna",
       area: "New York",
-      bucket: "want",
+      bucket: "must",
       note: "Meet up with Will and use his sauna. Flexible day and time; easy to slot into Sunday Jan 3 evening or another open window.",
       url: null,
       reservation: false
@@ -467,7 +469,7 @@ const TRIP = {
       id: "hugo-boss-sample-sale",
       title: "Hugo Boss New York Sample Sale",
       area: "NoMad, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "260 Sample Sale flagship at 261 Fifth Ave. Runs through Sun Jan 3 — FINAL DAY then. Hours: Sat Jan 2 11 AM-7 PM, Sun Jan 3 11 AM-5 PM, closed Jan 1.",
       url: "https://260samplesale.com/",
       reservation: false
@@ -476,7 +478,7 @@ const TRIP = {
       id: "260-edit-sample-sale",
       title: "260 Edit New York Sample Sale",
       area: "NoMad, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "NoMad store at 260 Fifth Ave, right across from the Hugo Boss sale. Runs through Sun Jan 10. Hours: Jan 2-9 11 AM-7 PM, Jan 10 11 AM-5 PM, closed Jan 1.",
       url: "https://260samplesale.com/",
       reservation: false
@@ -554,11 +556,20 @@ const TRIP = {
       reservation: false
     },
     {
+      id: "little-island",
+      title: "Little Island (Pier 55)",
+      area: "Hudson River Park at W 13th St, Manhattan",
+      bucket: "must",
+      note: "Free floating park on the Hudson, open daily year-round. Best at sunset (~4:40 PM in early Jan) over the river, then walk the High Line north to Hudson Yards. Planned for Tue Jan 5 late afternoon.",
+      url: "https://littleisland.org/",
+      reservation: false
+    },
+    {
       id: "warby-parker-literatureland",
       title: "Literatureland by Warby Parker",
       area: "NoHo, Manhattan",
       bucket: "want",
-      note: "Free immersive literary/storybook pop-up at 666 Broadway (Broadway & Bond St) with supersized books, literary dioramas, and free book-inspired snacks/souvenirs while demoing Google/Samsung Intelligent Eyewear. Open daily 10 AM-6 PM through spring 2027, closed on major holidays (skip Jan 1). Demo booking encouraged, walk-ins welcome. Full regular prescription glasses lineup and eye exams are a 6-minute walk away at 121 Greene St (SoHo).",
+      note: "DONE Jan 1 — visited in person. Free immersive literary/storybook pop-up at 666 Broadway (Broadway & Bond St) with supersized books, literary dioramas, and free book-inspired snacks/souvenirs while demoing Google/Samsung Intelligent Eyewear. Open daily 10 AM-6 PM through spring 2027, closed on major holidays (skip Jan 1). Demo booking encouraged, walk-ins welcome. Full regular prescription glasses lineup and eye exams are a 6-minute walk away at 121 Greene St (SoHo).",
       url: "https://stores.warbyparker.com/ny/new-york-city/666-broadway",
       reservation: false
     },
