@@ -110,15 +110,14 @@ const TRIP = {
       day: "Saturday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Ceres lunch, free SoHo afternoon & Nepali dinner in Jackson Heights",
-      notes: "Live rebuild for a 1 PM SoHo start. Rain/snow all day, so everything is indoors. Sample sales already done — afternoon is open until the Nepali dinner run to Jackson Heights. MoMI got squeezed out — it closes at 6 PM and is closed Mon-Wed, so Sunday 11 AM is the only remaining slot.",
+      theme: "Ceres lunch, SoHo design loop & Chinatown dinner crawl",
+      notes: "Live rebuild: sample sales, Jackson Heights, momo crawl and the Nepali dinner are all already done. Everything left today is within walking distance of SoHo — no more Queens trips. Rain/snow all day, so picks are indoor or covered.",
       checklist: [
-        { t: "13:15", task: "Lunch at Ceres (164 Mott St, Little Italy — walk-in whole pies, nduja+burrata or vodka). ~10 min from SoHo.", must: true },
-        { t: "14:30", task: "Free afternoon near SoHo (sample sales already done): browse the SoHo/NoLita design loop or Genesis House First Snow (Meatpacking, free, indoor, til 5 PM)." },
-        { t: "17:15", task: "Subway to Jackson Heights (~35-40 min, N/W to 74th St or E/F/7 transfer)." },
-        { t: "18:00", task: "Dinner at Nepali Bhanchha Ghar (74-15 Roosevelt Ave — momo, thali).", must: true },
-        { t: "19:15", task: "Momo crawl on Roosevelt Ave + Little India shops on 74th St." },
-        { t: "20:00", task: "Optional: 7 train back to Bryant Park Winter Village — shops open until 9 PM (final day is tomorrow Jan 3), rink until midnight." }
+        { t: "13:15", task: "Lunch at Ceres (164 Mott St, Little Italy — walk-in whole pies, nduja+burrata or vodka).", must: true },
+        { t: "14:30", task: "SoHo/NoLita design loop: Blue in Green (8 Greene St), Aimé Leon Dore + Café Leon Dore (224 Mulberry), Roman and Williams Guild (53 Howard St)." },
+        { t: "16:00", task: "Genesis House First Snow (Meatpacking, 15 min walk NW) — free immersive snowfall installation, indoor, open until 5 PM." },
+        { t: "17:30", task: "Chinatown food crawl dinner — 10 min south of SoHo, grazable: hand-pulled noodles, dumplings, roast meats (bring small cash).", must: true },
+        { t: "20:00", task: "Optional: Bryant Park Winter Village — shops open until 9 PM (final day is tomorrow Jan 3), rink until midnight." }
       ],
       suggestions: [
         "Museum of the Moving Image — squeezed out today; only remaining slot is Sun Jan 3 at 11 AM (open 11-6) if you swap out Grand Bazaar, otherwise it drops this trip",
@@ -491,7 +490,7 @@ const TRIP = {
       title: "Nepali Bhanchha Ghar",
       area: "Jackson Heights, Queens",
       bucket: "food",
-      note: "74-15 Roosevelt Ave. Beloved Nepali kitchen — momo, thali, sel roti. Planned for lunch Fri Jan 1; small family spot, so confirm holiday hours before heading out.",
+      note: "DONE Jan 2 — visited in person. 74-15 Roosevelt Ave. Beloved Nepali kitchen — momo, thali, sel roti. Planned for lunch Fri Jan 1; small family spot, so confirm holiday hours before heading out.",
       url: "https://maps.app.goo.gl/Eb9SBWBty9QaZh7o7",
       reservation: false
     },
