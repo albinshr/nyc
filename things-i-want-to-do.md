@@ -25,6 +25,7 @@ Use `- [ ]` for open items and `- [x]` for done items.
 - [ ] Bathhouse or AIRE Ancient Baths — pick one spa
 - [ ] Thirteen Crosby — 4A Prince St, NoLita/SoHo
 - [x] Literatureland by Warby Parker — 666 Broadway (NoHo) — DONE Jan 1 (visited in person)
+- [ ] Empire State Building Observation Deck — 86th floor, 350 Fifth Ave; open late, night view. CityPASS covers it (AM/PM)
 - [ ] Little Island (Pier 55) — free floating park on the Hudson at W 13th St; best at sunset, pairs with High Line walk north + Edge (planned Tue Jan 5)
 - [ ] SoHo/NoLita design & Japanese denim loop — Blue in Green (8 Greene St), Roman and Williams Guild (53 Howard St), Aimé Leon Dore / Café Leon Dore (224 Mulberry St)
 - [ ] NYPL Rose Main Reading Room & Morgan Library — Midtown Beaux-Arts / Renaissance architecture (closed Mondays)

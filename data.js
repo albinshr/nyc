@@ -110,14 +110,15 @@ const TRIP = {
       day: "Saturday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Ceres lunch, SoHo design loop & Chinatown dinner crawl",
+      theme: "Ceres lunch, SoHo design loop, Chinatown dinner & Empire State at night",
       notes: "Live rebuild: sample sales, Jackson Heights, momo crawl and the Nepali dinner are all already done. Everything left today is within walking distance of SoHo — no more Queens trips. Rain/snow all day, so picks are indoor or covered.",
       checklist: [
         { t: "13:15", task: "Lunch at Ceres (164 Mott St, Little Italy — walk-in whole pies, nduja+burrata or vodka).", must: true },
         { t: "14:30", task: "SoHo/NoLita design loop: Blue in Green (8 Greene St), Aimé Leon Dore + Café Leon Dore (224 Mulberry), Roman and Williams Guild (53 Howard St)." },
         { t: "16:00", task: "Genesis House First Snow (Meatpacking, 15 min walk NW) — free immersive snowfall installation, indoor, open until 5 PM." },
         { t: "17:30", task: "Chinatown food crawl dinner — 10 min south of SoHo, grazable: hand-pulled noodles, dumplings, roast meats (bring small cash).", must: true },
-        { t: "20:00", task: "Optional: Bryant Park Winter Village — shops open until 9 PM (final day is tomorrow Jan 3), rink until midnight." }
+        { t: "20:00", task: "Empire State Building 86th floor at night — 20 min walk north from Chinatown, open late. Book a timed slot ahead (or it is covered by CityPASS with same-night re-entry).", must: true },
+        { t: "22:00", task: "Optional backup: Bryant Park Winter Village shops until 9 PM (final day tomorrow Jan 3) or rink until midnight — only if you skip ESB." }
       ],
       suggestions: [
         "Museum of the Moving Image — squeezed out today; only remaining slot is Sun Jan 3 at 11 AM (open 11-6) if you swap out Grand Bazaar, otherwise it drops this trip",
@@ -150,7 +151,7 @@ const TRIP = {
         "Bother Will (friend) and use his sauna — moved here since Sunday night is now Dune at Derek's; best fit Mon Jan 4 or Tue Jan 5 evening",
         "Chelsea Flea (29 W 25th St, Sun 8 AM-5 PM) as an alternative camera flea market",
         "Uncle Sam's Pizza (Manhattan) if you'd rather keep the original pizza plan — Mama's Too is the closer must-go pick near AMNH",
-        "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) or 9/11 Museum in FiDi",
+        "Mercer Labs (21 Dey St, open Sun 10 AM-8 PM) — pinned; best fit is squeezing it between The Met and Dune or swapping it in for the FiDi block",
         "Top of the Rock (70th fl) if you want a paid open-air Central Park deck",
         "Note: Columbus Circle Holiday Market already closed Dec 31 (Bryant Park Winter Village shops close tonight Jan 3)",
         "Pizza upgrade: Ceres (164 Mott St, Little Italy — nduja+burrata or vodka slice, open Sun 11 AM-9 PM) is open Sundays and closer to your FiDi evening plan if you skip Mama's Too",
@@ -342,10 +343,19 @@ const TRIP = {
       reservation: false
     },
     {
+      id: "empire-state-building",
+      title: "Empire State Building Observation Deck",
+      area: "Midtown, Manhattan",
+      bucket: "must",
+      note: "Pinned by Albin. 86th floor open-air deck at 350 Fifth Ave — open late (until ~11 PM-midnight), so it works as a night view any evening. Included in CityPASS as the AM/PM experience (day + same-night re-entry).",
+      url: "https://www.esbnyc.com/tickets",
+      reservation: true
+    },
+    {
       id: "mercer-labs",
       title: "Mercer Labs",
       area: "FiDi, Manhattan",
-      bucket: "want",
+      bucket: "must",
       note: "Correct location is 21 Dey St in FiDi, not Brooklyn. Sun-Thu 10-8, Fri-Sat 10-10; timed tickets.",
       url: "https://mercerlabs.com/",
       reservation: true
