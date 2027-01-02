@@ -110,22 +110,26 @@ const TRIP = {
       day: "Saturday",
       base: "New York",
       stay: "Matthew's place (likely, not confirmed)",
-      theme: "Astoria museum & indoor Williamsburg",
-      notes: "Light rain/snow forecast (34-43°F), so everything today is indoors. Museum of the Moving Image is open 11 AM-6 PM; Artists & Fleas is indoors 11 AM-7 PM.",
+      theme: "Ceres lunch, sample sales & Nepali dinner in Jackson Heights",
+      notes: "Live rebuild for a 1 PM SoHo start. Rain/snow all day, so everything is indoors. Pinned items fit the afternoon perfectly: sample sales close at 7 PM (Hugo Boss final day is tomorrow), then Nepali dinner in Jackson Heights. MoMI got squeezed out — it closes at 6 PM and is closed Mon-Wed, so Sunday 11 AM is the only remaining slot.",
       checklist: [
-        { t: "11:00", task: "Museum of the Moving Image (Astoria, open 11 AM-6 PM)." },
-        { t: "13:30", task: "Lunch in Astoria." },
-        { t: "15:00", task: "Artists & Fleas Williamsburg (70 N 7th St, indoors 11 AM-7 PM)." },
-        { t: "16:30", task: "Pick up disposable/film cameras at Kubus Photo (Williamsburg)." },
-        { t: "18:00", task: "Pizza dinner at L'Industrie (254 S 2nd St, Williamsburg) — the burrata & fig jam + bacon slices are must-orders." }
+        { t: "13:15", task: "Lunch at Ceres (164 Mott St, Little Italy — walk-in whole pies, nduja+burrata or vodka). ~10 min from SoHo.", must: true },
+        { t: "14:45", task: "Subway to NoMad (~20 min)." },
+        { t: "15:15", task: "Sample sales: Hugo Boss (261 Fifth Ave) + 260 Edit (260 Fifth Ave, across the street) — both open until 7 PM.", must: true },
+        { t: "17:15", task: "Subway to Jackson Heights (~35-40 min, N/W to 74th St or E/F/7 transfer)." },
+        { t: "18:00", task: "Dinner at Nepali Bhanchha Ghar (74-15 Roosevelt Ave — momo, thali).", must: true },
+        { t: "19:15", task: "Momo crawl on Roosevelt Ave + Little India shops on 74th St." },
+        { t: "20:00", task: "Optional: 7 train back to Bryant Park Winter Village — shops open until 9 PM (final day is tomorrow Jan 3), rink until midnight." }
       ],
       suggestions: [
+        "Museum of the Moving Image — squeezed out today; only remaining slot is Sun Jan 3 at 11 AM (open 11-6) if you swap out Grand Bazaar, otherwise it drops this trip",
+        "L'Industrie Pizzeria (Williamsburg) moved — you already had pizza at lunch; keep as backup dinner if plans change",
+        "Artists & Fleas Williamsburg + Kubus Photo moved — indoor 11 AM-7 PM, fits any Brooklyn gap Sun-Tue",
         "Genesis House First Snow Exhibition — free immersive winter art installation with real-time snowfall & Korean cultural programming (Meatpacking, Tue-Sun 10 AM-5 PM, closed Mon; runs through Feb 2027)",
         "Grand Central Holiday Train Show — free model trains in the Main Concourse, open until 1 AM",
         "50 Norman (Greenpoint) — Japanese design, ceramics & coffee hangout",
         "AMNH has extended Saturday hours until 8 PM tonight (great rainy-day backup)",
         "Bathhouse Williamsburg if you want an indoor rain-day spa instead of Tue",
-        "Hugo Boss Sample Sale (261 Fifth Ave, NoMad — open Sat Jan 2, 11 AM-7 PM; final day is Sun Jan 3) + 260 Edit Sample Sale (260 Fifth Ave, Jan 2-9, 11 AM-7 PM) — easy subway stop on the way to/from Queens"
       ]
     },
     {
